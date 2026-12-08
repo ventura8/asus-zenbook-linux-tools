@@ -776,7 +776,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `docker-utils-parallel.sh`, sourced by `docker-utils.sh`) so the first failing release/coverage/compat lane terminates
   sibling **process groups** (`setsid` workers + `kill -TERM -- "-$pid"`) instead
   of running every matrix to completion.
-  CI workflow concurrency uses `group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}` with
+  CI workflow concurrency uses `group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}` with
   `cancel-in-progress: true` so a new push/PR sync **cancels** that ref's prior CI run
   (does not queue behind it); other PRs' runs are never cancelled. PPA release keeps `cancel-in-progress: false`.
   **Host orchestrates only:** the machine that runs `--full` / CI job steps must

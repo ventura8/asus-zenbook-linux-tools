@@ -15,7 +15,7 @@ concurrency:
   # cancel that ref's previous run — never queue behind it. Keyed by ref so
   # concurrent PRs (e.g. a Dependabot batch) do not cancel each other.
   # (ppa-release.yml keeps cancel-in-progress: false on purpose.)
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
