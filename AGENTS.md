@@ -776,9 +776,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `docker-utils-parallel.sh`, sourced by `docker-utils.sh`) so the first failing release/coverage/compat lane terminates
   sibling **process groups** (`setsid` workers + `kill -TERM -- "-$pid"`) instead
   of running every matrix to completion.
-  CI workflow concurrency uses `group: ${{ github.workflow }}` with
-  `cancel-in-progress: true` so a new push/PR sync **cancels** any prior CI run
-  (does not queue behind it). PPA release keeps `cancel-in-progress: false`.
+  CI workflow concurrency uses `group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}` with
+  `cancel-in-progress: true` so a new push/PR sync **cancels** that ref's prior CI run
+  (does not queue behind it); other PRs' runs are never cancelled. PPA release keeps `cancel-in-progress: false`.
   **Host orchestrates only:** the machine that runs `--full` / CI job steps must
   never execute `run-lints.sh`, product unit/e2e, or coverage *collection* on the
   host — those run only inside Docker (`lint-in-docker.sh`, coverage shard

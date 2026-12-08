@@ -11,10 +11,11 @@ permissions:
   contents: read
 
 concurrency:
-  # One in-flight CI run for this workflow (any branch/PR). A new push or PR
-  # synchronize must cancel the previous run — never queue behind it.
+  # One in-flight CI run per branch/PR. A new push or PR synchronize must
+  # cancel that ref's previous run — never queue behind it. Keyed by ref so
+  # concurrent PRs (e.g. a Dependabot batch) do not cancel each other.
   # (ppa-release.yml keeps cancel-in-progress: false on purpose.)
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
