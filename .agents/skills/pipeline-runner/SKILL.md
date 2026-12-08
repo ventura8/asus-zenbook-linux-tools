@@ -113,7 +113,7 @@ Use this skill to validate project code quality, formatting, unit tests, and end
    `python e2e tests`; distro jobs are family-split
    (`distro-tests-*` / `distro-full-de-*`).
    CI concurrency: `group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}`
-   + `cancel-in-progress: true` (new push cancels that ref's previous run; other PRs are untouched).
+   - `cancel-in-progress: true` (new push cancels that ref's previous run; other PRs are untouched).
    Full-DE cells use **runtime** `install-de-family.sh` on stub images (F1).
    Arch/Manjaro image `pacman -Syu`/`-S` (and Full-DE `_install_pacman`) retry via
    `docker/images/tests/scripts/pacman-retry.sh`. Arch CI images pin
