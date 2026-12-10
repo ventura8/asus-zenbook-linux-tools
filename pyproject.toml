@@ -11,7 +11,7 @@ evdev = "==2.0.0"
 dbus-python = "==1.5.1"
 
 [tool.poetry.group.dev.dependencies]
-PyYAML = "==6.0.3"
+PyYAML = "==6.0.4"
 anybadge = "==1.18.0"
 coverage = "==7.18.0"
 pylint = "==4.1.3"
