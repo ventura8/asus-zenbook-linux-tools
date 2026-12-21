@@ -182,13 +182,15 @@ class TelemetryDeliveryTests(unittest.TestCase):
             def run():
                 telemetry.report_helper("/private/asus-fan-toggle.sh", "success", 0)
                 telemetry.report_helper("/private/asus-fan-toggle.sh", "failed", 0)
+                reporter.emit(logging.LogRecord("asus_hotkey_daemon", logging.WARNING, __file__, 1, "%s", ("secret",), None))
+                self.assertEqual(len(transport.envelopes), 1)
                 arguments = threading.ExceptHookArgs((ValueError, ValueError("secret"), None, threading.current_thread()))
                 threading.excepthook(arguments)
                 return 42
 
             self.assertEqual(telemetry.run_observed(reporter, run, (), {}), 42)
             old_hook.assert_called_once()
-        self.assertEqual(reporter.logs.delivered, 4)
+        self.assertEqual(reporter.logs.delivered, 5)
         self.assertEqual(len(transport.envelopes), 2)
         self.assertNotIn("private", str(connection.request.call_args_list))
         telemetry.report_helper("private", "success", 0)

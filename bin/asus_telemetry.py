@@ -129,8 +129,6 @@ def report_helper(path, outcome, started):
         return
     feature = os.path.basename(path).removeprefix("asus-").removesuffix(".sh")
     reporter.event("helper.completed", feature=feature, outcome=outcome, duration_ms=(time.monotonic() - started) * 1000)
-    if outcome != "success":
-        reporter.failure("runtime.warning")
 
 
 def start(component):

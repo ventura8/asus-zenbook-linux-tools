@@ -10,7 +10,7 @@ _LOG = logging.getLogger(__name__)
 
 def safe_symbol(value):
     """Only source identifiers are eligible for outbound diagnostic metadata."""
-    return value if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.<>]{0,119}", value) else "unknown"
+    return value if isinstance(value, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.<>]{0,119}", value) else "unknown"
 
 
 def safe_frames(error):
