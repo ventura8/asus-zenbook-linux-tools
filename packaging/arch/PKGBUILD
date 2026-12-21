@@ -15,6 +15,7 @@ depends=(
   alsa-utils
 )
 optdepends=(
+  'python-sentry-sdk: optional Better Stack error reporting'
   'ydotool: Wayland display toggle injection'
   'alsa-tools: system hda-verb helper'
   'xdotool: X11 fallback helpers'

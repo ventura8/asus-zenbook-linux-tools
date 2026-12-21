@@ -10,6 +10,7 @@ import time
 from dataclasses import dataclass, replace
 
 import evdev
+from asus_telemetry import observed_daemon, report_helper
 from evdev import ecodes
 
 try:
@@ -44,6 +45,7 @@ def _screenshot_helper_path():
 
 def _run_screenshot_helper(helper):
     """Run the screenshot helper subprocess and log failures."""
+    started = time.monotonic()
     try:
         completed = subprocess.run(
             [helper],
@@ -53,11 +55,14 @@ def _run_screenshot_helper(helper):
             check=False,
         )
     except subprocess.TimeoutExpired:
+        report_helper(helper, "timeout", started)
         _logger.warning("Screenshot helper timed out (%s)", helper)
         return
     except OSError as exc:
+        report_helper(helper, "unavailable", started)
         _logger.warning("Screenshot helper failed (%s): %s", helper, exc)
         return
+    report_helper(helper, "failed" if completed.returncode else "success", started)
     if completed.returncode:
         _logger.warning(
             "Screenshot helper exited with status %s: %s",
@@ -304,6 +309,7 @@ def _release_input_resources(dev):
     close_input_device(dev)
 
 
+@observed_daemon("touchpad")
 def main():
     """Main event loop for processing touchpad share gesture events."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")

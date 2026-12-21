@@ -171,6 +171,13 @@ which condition failed):
 Do **not** tag, push, or `gh release create` unless the user explicitly asks in
 the same turn.
 
+## Telemetry release verification
+
+For v1.0.13 and later, check Better Stack Errors application `3006554` and Logs source `3006553`
+independently. Record the release/time filters and distinguish synthetic component `verification`
+from production. Keep credentials outside git and packages. Resolve only verified synthetic errors;
+do not call a blank production chart healthy. See `docs/OBSERVABILITY.md` for limits and privacy.
+
 ## Checklist
 
 ```text

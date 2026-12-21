@@ -502,3 +502,12 @@
   `tools/`, `scripts/`, `gnome/`, `docker/`, root installers, Debian maintainer scripts).
   Oversized files must be **split** (helpers, sibling modules, narrower test files). Never delete
   comments, docstrings, or spacing only to pass the gate.
+
+## Telemetry boundaries
+
+`bin/asus_telemetry.py` owns daemon lifecycle hooks and the fixed event catalog.
+`asus_telemetry_config.py` validates opt-in destinations and reads VERSION.
+`asus_telemetry_errors.py` creates safe exception envelopes through the isolated SDK.
+`asus_telemetry_transport.py` bounds background Logs delivery.
+The hotkey and touchpad deployment manifests install all four modules.
+See [observability](../OBSERVABILITY.md) for privacy, operation and known coverage limits.

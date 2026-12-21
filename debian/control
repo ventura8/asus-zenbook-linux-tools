@@ -11,7 +11,8 @@ Build-Depends-Indep:
  python3-evdev (>= 1.6.0),
  python3-dbus,
  python3-gi,
- python3-yaml
+ python3-yaml,
+ python3-sentry-sdk
 Maintainer: ventura8 <alexandrescu.sergiu@gmail.com>
 Vcs-Git: https://github.com/ventura8/asus-zenbook-linux-tools.git
 Vcs-Browser: https://github.com/ventura8/asus-zenbook-linux-tools
@@ -29,6 +30,7 @@ Depends:
  whiptail,
  alsa-utils
 Recommends:
+ python3-sentry-sdk,
  adwaita-icon-theme,
  alsa-tools,
  xdotool,

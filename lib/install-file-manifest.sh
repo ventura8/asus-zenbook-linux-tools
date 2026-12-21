@@ -28,6 +28,11 @@ _asus_manifest_bin_basenames() {
         asus_hotkey_daemon_window_swap.py \
         asus_hotkey_daemon_xrandr.py \
         asus_hotkey_daemon_state.py \
+        asus_telemetry.py \
+        asus_telemetry_config.py \
+        asus_telemetry_errors.py \
+        asus_telemetry_transport.py \
+        asus-zenbook-version \
         asus_common.py \
         asus_i18n.py \
         shared_imports.py \
@@ -69,6 +74,10 @@ _asus_manifest_wmi_src_relpaths() {
         bin/asus_hotkey_daemon_window_swap.py \
         bin/asus_hotkey_daemon_xrandr.py \
         bin/asus_hotkey_daemon_state.py \
+        bin/asus_telemetry.py \
+        bin/asus_telemetry_config.py \
+        bin/asus_telemetry_errors.py \
+        bin/asus_telemetry_transport.py \
         bin/asus_common.py \
         bin/asus_i18n.py \
         shared_imports.py \

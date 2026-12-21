@@ -76,7 +76,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.0.12 && cd "$(mktemp -d)" &&
+TAG=v1.0.13 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -456,3 +456,5 @@ connected outputs (not a fixed two-display assumption).
 
 Preferred path remains sticky native OSD (`ydotool`/`xdotool`); Mutter cycling and
 DE settings apps are fallbacks. Esc cancels an open sticky OSD without applying.
+
+Optional error reporting and coarse helper analytics: [Better Stack setup](docs/OBSERVABILITY.md).

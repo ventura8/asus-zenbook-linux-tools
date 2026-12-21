@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.0.12`, displayed as `v1.0.12`). After bumping `VERSION`, run
+  (currently `1.0.13`, displayed as `v1.0.13`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -2213,3 +2213,14 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `lib/install-components-units.sh`, and the asus-uinput group / udev helpers live in
   `lib/install-components-uinput.sh`; keep both sibling sources wired when changing component
   activation.
+
+## Better Stack telemetry
+
+- Telemetry is operator opt-in through the root-owned `telemetry.env` EnvironmentFile; never embed tokens or team API credentials.
+- Errors use an isolated Sentry SDK client; analytics use separate HTTPS Logs ingestion. Never send successful events to Errors.
+- Keep `asus_telemetry*` in both component deployment lists and the uninstall manifest. Native payload staging copies these modules.
+- Only fixed event/feature/outcome catalogs and numeric timings leave the device. Never serialize input events, log arguments,
+  exception text, locals, user paths, host identity or screenshot content. Preserve safe exception type, errno and frame locations.
+- Hardware event paths only enqueue telemetry; network I/O runs on bounded workers. Keep bounded queue, retry and shutdown budgets.
+- Verify both ingestion destinations independently before release. Missing laptop telemetry is not a service outage.
+- Maintain `docs/OBSERVABILITY.md` and the telemetry contract/network tests when changing schemas or reporting behavior.

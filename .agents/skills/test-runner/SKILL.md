@@ -55,6 +55,13 @@ before finishing.
 1. Skip tests only for non-logic assets (icons, static packaging templates) — document in the PR
    when the omission is intentional.
 
+## Telemetry contracts
+
+Run `test_asus_telemetry.py` and `test_asus_telemetry_transport.py` inside Docker with the real Sentry SDK.
+Patch only HTTPS/SDK transport boundaries; assert no sensitive text, local paths or host context leaves.
+Exercise opt-in, independent destinations, deduplication, numeric timing, bounded retry/queue and hook cleanup.
+Keep opt-in disabled in ordinary hardware tests. Synthetic live probes use component `verification`.
+
 ## Instructions
 
 1. **Live Output & Persistent Logs**:
