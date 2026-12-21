@@ -4,9 +4,9 @@ FROM fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6
 # the repos move on. Fedora 44 ships Python 3.14 as python3.
 RUN dnf -y install --setopt=install_weak_deps=False --nodocs \
     bash-5.3.9 \
-    python3-3.14.10 \
+    python3-3.14.11 \
     python3-pip-26.0.1 \
-    python3-devel-3.14.10 \
+    python3-devel-3.14.11 \
     gcc-16.2.1 \
     git-2.56.1 \
     curl-8.18.0 \
@@ -14,7 +14,7 @@ RUN dnf -y install --setopt=install_weak_deps=False --nodocs \
     ca-certificates-2026.2.92_v9.0.319 \
     systemd-259.10 \
     kcov-43 \
-    which-2.25 \
+    which-2.26 \
     dbus-daemon-1.16.2 \
     dbus-devel-1.16.2 \
     pkgconf-pkg-config-2.5.1 \
@@ -30,7 +30,7 @@ RUN dnf -y install --setopt=install_weak_deps=False --nodocs \
     ydotool-1.0.4 \
     xdotool-3.20211022.1 \
     xfconf-4.20.0 \
-    kf6-kconfig-6.32.0 \
+    kf6-kconfig-6.33.0 \
     && dnf clean all
 
 COPY docker/images/tests/scripts/install-poetry-deps.sh \

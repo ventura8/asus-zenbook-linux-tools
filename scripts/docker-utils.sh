@@ -309,6 +309,19 @@ _docker_release_local_buildx_lock() {
 
 # Prepend cmd to any existing handler for each sig (own cleanup always runs
 # first, even when the prior handler calls exit before returning).
+_docker_run_trap() {
+    local status="$1" cmd="$2" previous="$3"
+    eval "$cmd"
+    # Each branch starts with the original status in $?, even after cleanup.
+    if (exit "$status"); then
+        eval "$previous"
+        return 0
+    else
+        eval "$previous"
+        return "$status"
+    fi
+}
+
 _docker_trap_add() {
     local cmd="$1" sig="" existing="" combined=""
     shift
@@ -316,7 +329,7 @@ _docker_trap_add() {
         existing="$(trap -p "$sig" 2>/dev/null)"
         if [[ -n "$existing" ]]; then
             existing="$(printf '%s\n' "$existing" | sed -E "s/^trap -- '(.*)' (SIG)?${sig}\$/\\1/")"
-            printf -v combined '%s; %s' "$cmd" "$existing"
+            printf -v combined '_docker_run_trap "$?" %q %q' "$cmd" "$existing"
         else
             combined="$cmd"
         fi

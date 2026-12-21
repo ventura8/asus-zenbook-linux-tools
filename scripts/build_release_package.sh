@@ -121,6 +121,7 @@ _build_rpm_opensuse() {
         opensuse/tumbleweed@sha256:6e40218854d0ef063cfbd0a05898c04d8cb7e4ec823f40cfe19f0c60ddb317e0 \
         "$(_rpm_docker_body \
         "zypper --non-interactive refresh
+zypper --non-interactive dup --no-recommends
 zypper --non-interactive install rpm-build gettext-tools alsa-utils python3 python313-evdev python313-dbus-python python313-gobject hda-verb" \
         'zypper --non-interactive install --allow-unsigned-rpm "$installed_rpm"' \
         'zypper --non-interactive remove -y "$pkg_name"')"

@@ -41,6 +41,7 @@ from asus_hotkey_daemon_runtime import (
     prime_desktop_user_cache,
     run_script_if_exists,
 )
+from asus_telemetry import observed_daemon
 from evdev import UInput, ecodes
 
 _logger = logging.getLogger(__name__)
@@ -407,6 +408,7 @@ def _run_event_loop(wmi_dev, kb_dev, ui, kb_ui, *, options=None):
             raise SystemExit("WMI hotkey device lost; exiting for systemd restart")
 
 
+@observed_daemon("hotkey")
 def main():
     """Main event loop for processing hardware hotkeys."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")

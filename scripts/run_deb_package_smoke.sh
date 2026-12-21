@@ -46,7 +46,7 @@ _install_packaging_deps() {
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
         build-essential debhelper dpkg-dev gettext \
-        python3-evdev python3-dbus python3-gi python3-yaml
+        python3-evdev python3-dbus python3-gi python3-yaml python3-sentry-sdk
 }
 
 _cleanup_debian_build_tree() {

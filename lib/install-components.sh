@@ -74,6 +74,14 @@ _copy_install_relpaths() {
     done
 }
 
+_copy_daemon_files() {
+    local src_dir="$1"
+    shift
+    _copy_install_relpaths "$src_dir" "$BIN_DIR/" "$@" || return 1
+    _copy_install_file "$src_dir/VERSION" "$BIN_DIR/asus-zenbook-version"
+    return $?
+}
+
 _is_systemd_unit_active() {
     local unit_name="$1"
     _run_command_with_timeout "${INSTALL_COMMAND_TIMEOUT:-5}" "$SYSTEMCTL" is-active "$unit_name" 2>/dev/null | grep -qx 'active'
@@ -243,7 +251,7 @@ _deploy_wmi_binaries() {
     local src_dir="$1"
     local -a wmi_rels=()
     mapfile -t wmi_rels < <(_asus_manifest_wmi_src_relpaths)
-    _copy_install_relpaths "$src_dir" "$BIN_DIR/" ${wmi_rels[@]+"${wmi_rels[@]}"} || return 1
+    _copy_daemon_files "$src_dir" ${wmi_rels[@]+"${wmi_rels[@]}"} || return 1
     local -a wmi_bins=()
     local -a wmi_chmod_rels=()
     local relpath
@@ -315,8 +323,10 @@ _report_touchpad_unit_result() {
 
 deploy_touchpad_component() {
     local src_dir="$1"
-    _copy_install_relpaths "$src_dir" "$BIN_DIR/" \
+    _copy_daemon_files "$src_dir" \
         bin/asus-touchpad-share.py bin/asus_touchpad_share.py bin/asus_touchpad_share_bounds.py bin/asus_common.py \
+        bin/asus_telemetry.py bin/asus_telemetry_config.py \
+        bin/asus_telemetry_errors.py bin/asus_telemetry_transport.py \
         shared_imports.py bin/asus-screenshot.sh || return 1
     if [[ -n "${BIN_DIR:-}" ]]; then
         chmod +x "$BIN_DIR/asus-touchpad-share.py" "$BIN_DIR/asus_touchpad_share.py" \

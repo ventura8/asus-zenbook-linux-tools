@@ -32,37 +32,37 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d kanpoko pantaila soilik"
 msgstr[1] "%d kanpoko pantailak soilik"
 
-#: lib/install-gnome.sh:282 lib/install-kde.sh:169 lib/install-kde.sh:258
+#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS pantaila modua"
 
-#: lib/install-kde.sh:171 lib/install-kde.sh:260
+#: lib/install-kde.sh:181 lib/install-kde.sh:272
 msgid "ASUS Screenshot"
 msgstr "ASUS pantaila-argazkia"
 
-#: lib/asus-common.sh:349
+#: lib/asus-common.sh:358
 msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
-#: lib/install-selection-tui.sh:8 lib/install-shared.sh:110
+#: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
 #, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux konfigurazioa %s"
 
-#: install.sh:308
+#: install.sh:311
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools erabiltzeko prest dago."
 
-#: lib/install-gnome.sh:292 lib/install-kde.sh:170 lib/install-kde.sh:259
+#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook ezarpenak"
 
-#: lib/install-selection.sh:163
+#: lib/install-selection.sh:169
 msgid "ASUS ZenBook hardware features are installed as optional components."
 msgstr ""
 "ASUS ZenBook hardwarearen eginbideak aukerako osagai gisa instalatzen dira."
 
-#: lib/install-selection.sh:175
+#: lib/install-selection.sh:181
 msgid ""
 "Adds Display Toggle, MyASUS Settings, and Share keyboard shortcuts for "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
@@ -75,15 +75,15 @@ msgstr ""
 msgid "All displays (%s)"
 msgstr "Pantaila guztiak (%s)"
 
-#: lib/asus-display-mutter.sh:83
+#: lib/asus-display-mutter.sh:84
 msgid "All displays (Main + ScreenPad)"
 msgstr "Pantaila guztiak (Nagusia + ScreenPad)"
 
-#: lib/install-selection.sh:166
+#: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Eskuragarri dauden osagaiak:"
 
-#: bin/asus-fan-toggle.sh:93 bin/asus-fan-toggle.sh:96
+#: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Orekatua"
 
@@ -99,44 +99,44 @@ msgstr "Kamera gaituta"
 msgid "Camera privacy"
 msgstr "Kameraren pribatutasuna"
 
-#: install.sh:275
+#: install.sh:278
 msgid "Choose components"
 msgstr "Aukeratu osagaiak"
 
-#: lib/install-cinnamon.sh:285
+#: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
 msgstr "Kanela lasterbideak konfiguratuta."
 
-#: lib/install-selection.sh:243
+#: lib/install-selection.sh:253
 msgid "Components [default: all]:"
 msgstr "Osagaiak [lehenetsia: all]:"
 
-#: lib/install-gnome.sh:557
+#: lib/install-gnome.sh:580
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Konfiguratu GNOME lasterbideak %s-rako"
 
-#: lib/install-kde.sh:327
+#: lib/install-kde.sh:339
 #, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Konfiguratu KDE Plasma lasterbideak %s-rako"
 
-#: lib/install-cinnamon.sh:268
+#: lib/install-cinnamon.sh:281
 #, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Konfiguratu Cinnamon lasterbideak %s-rako..."
 
-#: lib/install-lxqt.sh:572
+#: lib/install-lxqt.sh:361
 #, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Konfiguratu LXQt Global Keys lasterbideak %s-rako..."
 
-#: lib/install-mate.sh:192
+#: lib/install-mate.sh:198
 #, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Konfiguratu MATE lasterbideak %s-rako..."
 
-#: lib/install-xfce.sh:171
+#: lib/install-xfce.sh:177
 #, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konfiguratu XFCE lasterbideak %s-rako..."
@@ -146,52 +146,52 @@ msgstr "Konfiguratu XFCE lasterbideak %s-rako..."
 msgid "Current display layout"
 msgstr "Uneko pantaila-diseinua"
 
-#: lib/asus-display-mutter.sh:146
+#: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Bistaratzeko modua"
 
-#: lib/install-selection.sh:188
+#: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Sartu osagaien zenbakiak edo izenak, komaz bereizita."
 
-#: bin/asus-fan-toggle.sh:229
+#: bin/asus-fan-toggle.sh:248
 msgid "Fan profile"
 msgstr "Zaleen profila"
 
-#: lib/install-gnome.sh:514
+#: lib/install-gnome.sh:537
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap luzapena instalatuta."
 
-#: lib/install-gnome.sh:565
+#: lib/install-gnome.sh:588
 msgid "GNOME shortcuts configured."
 msgstr "GNOMEren lasterbideak konfiguratuta."
 
-#: lib/install-shared.sh:111
+#: lib/install-shared.sh:123
 msgid "Hardware features for your Linux desktop"
 msgstr "Zure Linux mahaigainerako hardware-eginbideak"
 
-#: install.sh:302
+#: install.sh:305
 msgid "Install scripts and services"
 msgstr "Instalatu scriptak eta zerbitzuak"
 
-#: lib/install-os-detection.sh:565
+#: lib/install-os-detection.sh:584
 msgid "Install system dependencies"
 msgstr "Instalatu sistemaren menpekotasunak"
 
-#: lib/install-selection-tui.sh:147
+#: lib/install-selection-tui.sh:151
 msgid "Installation cancelled by user."
 msgstr "Erabiltzaileak bertan behera utzi du instalazioa."
 
-#: install.sh:307
+#: install.sh:310
 msgid "Installation complete."
 msgstr "Instalazioa amaituta."
 
-#: bin/asus_install_selection_tui.py:526
+#: bin/asus_install_selection_tui.py:516
 #, python-format
 msgid "Installing ASUS ZenBook Linux Tools %s."
 msgstr "ASUS ZenBook Linux tresnak instalatzen %s."
 
-#: lib/install-selection.sh:169
+#: lib/install-selection.sh:175
 msgid ""
 "Installs the WMI hotkey daemon for ScreenPad brightness, fan Quiet/Balanced/"
 "Performance, camera privacy, and window swap across monitors."
@@ -200,7 +200,7 @@ msgstr ""
 "Balanced/Performance haizagailurako, kameraren pribatutasunerako eta "
 "monitoreen arteko leiho-trukarako."
 
-#: lib/install-selection.sh:173
+#: lib/install-selection.sh:179
 msgid ""
 "Installs the speaker amplifier fix and a suspend/resume hook so supported "
 "ZenBook audio recovers after boot and after sleep."
@@ -208,7 +208,7 @@ msgstr ""
 "Bozgorailu-anplifikadorearen konponketa eta suspend/resume kakoa instalatzen "
 "ditu, onartutako ZenBook audioa abiarazi eta loaren ondoren berreskura dadin."
 
-#: lib/install-selection.sh:171
+#: lib/install-selection.sh:177
 msgid ""
 "Installs the touchpad Share gesture listener so a top-left corner tap opens "
 "your desktop screenshot tool (GNOME, Spectacle, and peers)."
@@ -217,7 +217,7 @@ msgstr ""
 "izkinako ukitu batek mahaigaineko pantaila-argazki tresna irek dezan (GNOME, "
 "Spectacle eta antzekoak)."
 
-#: lib/install-selection.sh:197
+#: lib/install-selection.sh:205
 #, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
@@ -226,15 +226,15 @@ msgstr ""
 "Hautaketa baliogabea: %s. Sartu zenbakiak (1,2,3,4), osagai-izenak edo all, "
 "edo none."
 
-#: lib/install-kde.sh:309
+#: lib/install-kde.sh:321
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma lasterbideak konfiguratuta."
 
-#: lib/install-lxqt.sh:586
+#: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt gako globalak konfiguratuta."
 
-#: lib/install-mate.sh:209
+#: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
 msgstr "MATE lasterbideak konfiguratuta."
 
@@ -243,57 +243,57 @@ msgstr "MATE lasterbideak konfiguratuta."
 msgid "Main display"
 msgstr "Pantaila nagusia"
 
-#: lib/asus-display-mutter.sh:81
+#: lib/asus-display-mutter.sh:82
 msgid "Main display only"
 msgstr "Pantaila nagusia soilik"
 
-#: bin/asus-fan-toggle.sh:230
+#: bin/asus-fan-toggle.sh:249
 #, sh-format
 msgid "Mode: %s"
 msgstr "Modua: %s"
 
-#: install.sh:281
+#: install.sh:284
 msgid "No components were selected. Nothing was installed."
 msgstr "Ez da osagairik hautatu. Ez da ezer instalatu."
 
-#: bin/asus-screenpad-toggle.sh:64
+#: bin/asus-screenpad-toggle.sh:67
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Desaktibatuta"
 
-#: bin/asus-screenpad-toggle.sh:68
+#: bin/asus-screenpad-toggle.sh:71
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Piztuta"
 
-#: bin/asus-fan-toggle.sh:94
+#: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Errendimendua (Boost)"
 
-#: lib/install-selection.sh:190
+#: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr ""
 "Sakatu Enter gomendatutako osagai guztiak instalatzeko, edo idatzi 'all' edo "
 "'none'."
 
-#: bin/asus-fan-toggle.sh:95
+#: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Isilik (isil)"
 
-#: bin/asus-screenpad-toggle.sh:72
+#: bin/asus-screenpad-toggle.sh:75
 msgid "ScreenPad backlight"
 msgstr "ScreenPad atzeko argia"
 
-#: lib/asus-screenpad.sh:456
+#: lib/asus-screenpad.sh:530
 msgid "ScreenPad brightness"
 msgstr "ScreenPad distira"
 
-#: lib/asus-display-mutter.sh:82
+#: lib/asus-display-mutter.sh:83
 msgid "ScreenPad only"
 msgstr "ScreenPad soilik"
 
-#: bin/asus_install_selection_tui.py:528
+#: bin/asus_install_selection_tui.py:518
 #, python-format
 msgid ""
 "Select only the components you use. Unselected services and shortcuts will "
@@ -302,13 +302,13 @@ msgstr ""
 "Hautatu bakarrik erabiltzen dituzun osagaiak. Aukeratu gabeko zerbitzuak eta "
 "lasterbideak ez dira instalatuko."
 
-#: lib/install-selection.sh:164
+#: lib/install-selection.sh:170
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "Hautatu bakarrik erabiltzen duzuna alferrikako zerbitzuak eta lasterbideak "
 "saihesteko."
 
-#: lib/install-gnome.sh:333
+#: lib/install-gnome.sh:348
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -316,32 +316,32 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools eta XF86Display-etarako "
 "erregistratutako lasterbideak (F8 aldatu gabe geratu da)."
 
-#: lib/install-components.sh:543
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Soinu konponketa eseki eta berrezartzeko kako batekin instalatu da."
 
-#: lib/install-selection-tui.sh:25
+#: lib/install-selection-tui.sh:26
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr ""
 "Space-k osagai bat hautatzen du. Enter-ek berresten du. Esc-ek bertan behera "
 "uzten du."
 
-#: lib/install-selection.sh:186
+#: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Testua aukeratzeko modua."
 
-#: lib/install-selection.sh:177
+#: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
 msgstr "Interfazearen hizkuntza zure mahaigaineko saioari jarraitzen dio."
 
-#: lib/install-os-detection.sh:566
+#: lib/install-os-detection.sh:585
 msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr ""
 "Minutu batzuk behar izan ditzake paketeak deskargatu eta instalatzen diren "
 "bitartean."
 
-#: lib/install-components.sh:425
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -349,26 +349,26 @@ msgstr ""
 "Touchpad Share keinu-entzulea instalatuta (egoera aktiboa ez da egiaztatu "
 "ingurune honetan)."
 
-#: lib/install-components.sh:420
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share keinu-entzulea instalatuta eta aktibo."
 
-#: lib/install-components.sh:68
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr ""
 "WMI Hotkey daemon instalatuta (egoera aktiboa ez da egiaztatu ingurune "
 "honetan)."
 
-#: lib/install-components.sh:63
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr "WMI Hotkey daemon instalatuta eta aktibo."
 
-#: lib/install-selection.sh:161
+#: lib/install-selection.sh:167
 msgid "Why this dialog?"
 msgstr "Zergatik elkarrizketa hau?"
 
-#: lib/install-xfce.sh:186
+#: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE lasterbideak konfiguratuta."
 

@@ -68,6 +68,17 @@ class TestDockerMatrixCiAndImages(DockerMatrixFixture):
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("Invalid ASUS_CI_UID", proc.stderr)
 
+    def test_cleanup_trap_preserves_previous_exit_status(self):
+        """Build-cache cleanup must not turn a failed Docker lane into a pass."""
+        script = shlex.quote(str(self.repo_root / "scripts/docker-utils.sh"))
+        for status in (0, 23):
+            with self.subTest(status=status):
+                result = run_shell_argv(
+                    ["bash", "-ec", f"source {script}; trap 'exit $?' EXIT; _docker_trap_add ':' EXIT; exit {status}"],
+                    env=self.env,
+                )
+                self.assertEqual(result.returncode, status, result.stderr)
+
     def test_compat_smoke_wired_only_in_compat_only_pipeline(self):
         """Install smoke runs on matrix --compat-only, not coverage-gate tests-only."""
         compat = self._run_docker_matrix("--dry-run", "--compat-only", "--distro", "ubuntu:26.04")

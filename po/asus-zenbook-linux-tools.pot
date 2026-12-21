@@ -295,7 +295,7 @@ msgid ""
 "XF86Display (F8 left unchanged)."
 msgstr ""
 
-#: lib/install-components.sh:429
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 
@@ -316,22 +316,22 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr ""
 
-#: lib/install-components.sh:309
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr ""
 
-#: lib/install-components.sh:304
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 
-#: lib/install-components.sh:90
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr ""
 
-#: lib/install-components.sh:85
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr ""
 

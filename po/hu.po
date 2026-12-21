@@ -32,37 +32,37 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d csak külső kijelző"
 msgstr[1] "%d csak külső kijelzők"
 
-#: lib/install-gnome.sh:282 lib/install-kde.sh:169 lib/install-kde.sh:258
+#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS kijelző mód"
 
-#: lib/install-kde.sh:171 lib/install-kde.sh:260
+#: lib/install-kde.sh:181 lib/install-kde.sh:272
 msgid "ASUS Screenshot"
 msgstr "Asus-képernyőkép"
 
-#: lib/asus-common.sh:349
+#: lib/asus-common.sh:358
 msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
-#: lib/install-selection-tui.sh:8 lib/install-shared.sh:110
+#: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
 #, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux beállítás %s"
 
-#: install.sh:308
+#: install.sh:311
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Az ASUS ZenBook Linux Tools használatra kész."
 
-#: lib/install-gnome.sh:292 lib/install-kde.sh:170 lib/install-kde.sh:259
+#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook beállítások"
 
-#: lib/install-selection.sh:163
+#: lib/install-selection.sh:169
 msgid "ASUS ZenBook hardware features are installed as optional components."
 msgstr ""
 "Az ASUS ZenBook hardverfunkciói opcionális összetevőként vannak telepítve."
 
-#: lib/install-selection.sh:175
+#: lib/install-selection.sh:181
 msgid ""
 "Adds Display Toggle, MyASUS Settings, and Share keyboard shortcuts for "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
@@ -75,15 +75,15 @@ msgstr ""
 msgid "All displays (%s)"
 msgstr "Minden kijelző (%s)"
 
-#: lib/asus-display-mutter.sh:83
+#: lib/asus-display-mutter.sh:84
 msgid "All displays (Main + ScreenPad)"
 msgstr "Minden kijelző (fő + ScreenPad)"
 
-#: lib/install-selection.sh:166
+#: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Elérhető komponensek:"
 
-#: bin/asus-fan-toggle.sh:93 bin/asus-fan-toggle.sh:96
+#: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Kiegyensúlyozott"
 
@@ -99,44 +99,44 @@ msgstr "Kamera engedélyezve"
 msgid "Camera privacy"
 msgstr "Kamera adatvédelem"
 
-#: install.sh:275
+#: install.sh:278
 msgid "Choose components"
 msgstr "Válasszon összetevőket"
 
-#: lib/install-cinnamon.sh:285
+#: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
 msgstr "Cinnamon parancsikonok konfigurálva."
 
-#: lib/install-selection.sh:243
+#: lib/install-selection.sh:253
 msgid "Components [default: all]:"
 msgstr "Összetevők [alapértelmezett: all]:"
 
-#: lib/install-gnome.sh:557
+#: lib/install-gnome.sh:580
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Konfigurálja a GNOME parancsikonokat a következőhöz: %s"
 
-#: lib/install-kde.sh:327
+#: lib/install-kde.sh:339
 #, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "KDE Plasma parancsikonok beállítása a következőhöz: %s"
 
-#: lib/install-cinnamon.sh:268
+#: lib/install-cinnamon.sh:281
 #, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Konfigurálja a Cinnamon parancsikonokat a következőhöz: %s..."
 
-#: lib/install-lxqt.sh:572
+#: lib/install-lxqt.sh:361
 #, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Konfigurálja a LXQt Global Keys parancsikonokat a következőhöz: %s..."
 
-#: lib/install-mate.sh:192
+#: lib/install-mate.sh:198
 #, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Konfigurálja a MATE parancsikonokat a következőhöz: %s..."
 
-#: lib/install-xfce.sh:171
+#: lib/install-xfce.sh:177
 #, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konfigurálja a XFCE parancsikonokat a következőhöz: %s..."
@@ -146,52 +146,52 @@ msgstr "Konfigurálja a XFCE parancsikonokat a következőhöz: %s..."
 msgid "Current display layout"
 msgstr "Jelenlegi megjelenítési elrendezés"
 
-#: lib/asus-display-mutter.sh:146
+#: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Megjelenítési mód"
 
-#: lib/install-selection.sh:188
+#: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Írja be az összetevők számát vagy nevét, vesszővel elválasztva."
 
-#: bin/asus-fan-toggle.sh:229
+#: bin/asus-fan-toggle.sh:248
 msgid "Fan profile"
 msgstr "Rajongói profil"
 
-#: lib/install-gnome.sh:514
+#: lib/install-gnome.sh:537
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap bővítmény telepítve."
 
-#: lib/install-gnome.sh:565
+#: lib/install-gnome.sh:588
 msgid "GNOME shortcuts configured."
 msgstr "GNOME parancsikonok konfigurálva."
 
-#: lib/install-shared.sh:111
+#: lib/install-shared.sh:123
 msgid "Hardware features for your Linux desktop"
 msgstr "Hardverfunkciók Linux asztali számítógépéhez"
 
-#: install.sh:302
+#: install.sh:305
 msgid "Install scripts and services"
 msgstr "Szkriptek és szolgáltatások telepítése"
 
-#: lib/install-os-detection.sh:565
+#: lib/install-os-detection.sh:584
 msgid "Install system dependencies"
 msgstr "Telepítse a rendszerfüggőségeket"
 
-#: lib/install-selection-tui.sh:147
+#: lib/install-selection-tui.sh:151
 msgid "Installation cancelled by user."
 msgstr "A telepítést a felhasználó megszakította."
 
-#: install.sh:307
+#: install.sh:310
 msgid "Installation complete."
 msgstr "A telepítés kész."
 
-#: bin/asus_install_selection_tui.py:526
+#: bin/asus_install_selection_tui.py:516
 #, python-format
 msgid "Installing ASUS ZenBook Linux Tools %s."
 msgstr "Az ASUS ZenBook Linux Tools telepítése %s."
 
-#: lib/install-selection.sh:169
+#: lib/install-selection.sh:175
 msgid ""
 "Installs the WMI hotkey daemon for ScreenPad brightness, fan Quiet/Balanced/"
 "Performance, camera privacy, and window swap across monitors."
@@ -200,7 +200,7 @@ msgstr ""
 "Balanced/Performance ventilátorhoz, a kamera adatvédelméhez és a monitorok "
 "közötti ablakcseréhez."
 
-#: lib/install-selection.sh:173
+#: lib/install-selection.sh:179
 msgid ""
 "Installs the speaker amplifier fix and a suspend/resume hook so supported "
 "ZenBook audio recovers after boot and after sleep."
@@ -208,7 +208,7 @@ msgstr ""
 "Telepíti a hangszóróerősítő javítást és egy suspend/resume horgot, hogy a "
 "támogatott ZenBook hang indulás és alvás után helyreálljon."
 
-#: lib/install-selection.sh:171
+#: lib/install-selection.sh:177
 msgid ""
 "Installs the touchpad Share gesture listener so a top-left corner tap opens "
 "your desktop screenshot tool (GNOME, Spectacle, and peers)."
@@ -217,7 +217,7 @@ msgstr ""
 "történő koppintás megnyissa az asztal képernyőkép-eszközét (GNOME, Spectacle "
 "és hasonlók)."
 
-#: lib/install-selection.sh:197
+#: lib/install-selection.sh:205
 #, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
@@ -226,15 +226,15 @@ msgstr ""
 "Érvénytelen kiválasztás: %s. Adjon meg számokat (1,2,3,4), "
 "összetevőneveketvagy all, vagy none értéket."
 
-#: lib/install-kde.sh:309
+#: lib/install-kde.sh:321
 msgid "KDE Plasma shortcuts configured."
 msgstr "A KDE Plasma parancsikonjai beállítva."
 
-#: lib/install-lxqt.sh:586
+#: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt globális kulcsok konfigurálva."
 
-#: lib/install-mate.sh:209
+#: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
 msgstr "A MATE parancsikonok konfigurálva."
 
@@ -243,57 +243,57 @@ msgstr "A MATE parancsikonok konfigurálva."
 msgid "Main display"
 msgstr "Fő kijelző"
 
-#: lib/asus-display-mutter.sh:81
+#: lib/asus-display-mutter.sh:82
 msgid "Main display only"
 msgstr "Csak a fő kijelző"
 
-#: bin/asus-fan-toggle.sh:230
+#: bin/asus-fan-toggle.sh:249
 #, sh-format
 msgid "Mode: %s"
 msgstr "Mód: %s"
 
-#: install.sh:281
+#: install.sh:284
 msgid "No components were selected. Nothing was installed."
 msgstr "Nincsenek komponensek kiválasztva. Semmi sem lett telepítve."
 
-#: bin/asus-screenpad-toggle.sh:64
+#: bin/asus-screenpad-toggle.sh:67
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Ki"
 
-#: bin/asus-screenpad-toggle.sh:68
+#: bin/asus-screenpad-toggle.sh:71
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Be"
 
-#: bin/asus-fan-toggle.sh:94
+#: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Teljesítmény (Boost)"
 
-#: lib/install-selection.sh:190
+#: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr ""
 "Nyomja meg az Enter billentyűt az összes ajánlott összetevő telepítéséhez, "
 "vagy írja be: 'all' vagy 'none'."
 
-#: bin/asus-fan-toggle.sh:95
+#: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Csendes (néma)"
 
-#: bin/asus-screenpad-toggle.sh:72
+#: bin/asus-screenpad-toggle.sh:75
 msgid "ScreenPad backlight"
 msgstr "ScreenPad háttérvilágítás"
 
-#: lib/asus-screenpad.sh:456
+#: lib/asus-screenpad.sh:530
 msgid "ScreenPad brightness"
 msgstr "A ScreenPad fényereje"
 
-#: lib/asus-display-mutter.sh:82
+#: lib/asus-display-mutter.sh:83
 msgid "ScreenPad only"
 msgstr "Csak ScreenPad"
 
-#: bin/asus_install_selection_tui.py:528
+#: bin/asus_install_selection_tui.py:518
 #, python-format
 msgid ""
 "Select only the components you use. Unselected services and shortcuts will "
@@ -302,13 +302,13 @@ msgstr ""
 "Csak a használt összetevőket válassza ki. A ki nem választott szolgáltatások "
 "és parancsikonok nem lesznek telepítve."
 
-#: lib/install-selection.sh:164
+#: lib/install-selection.sh:170
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "Csak azt válassza ki, amit használ, hogy elkerülje a szükségtelen "
 "szolgáltatásokat és parancsikonokat."
 
-#: lib/install-gnome.sh:333
+#: lib/install-gnome.sh:348
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -316,29 +316,29 @@ msgstr ""
 "A Print/Super-Shift-s, az XF86Launch1/XF86Tools és az XF86Display "
 "parancsikonok regisztrálva vannak (az F8 változatlan marad)."
 
-#: lib/install-components.sh:543
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Hangjavítás felfüggesztés és folytatás horoggal telepítve."
 
-#: lib/install-selection-tui.sh:25
+#: lib/install-selection-tui.sh:26
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space kijelöl egy összetevőt. Enter megerősít. Esc megszakít."
 
-#: lib/install-selection.sh:186
+#: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Szövegkiválasztás mód."
 
-#: lib/install-selection.sh:177
+#: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
 msgstr "A felület nyelve követi az asztali munkamenetet."
 
-#: lib/install-os-detection.sh:566
+#: lib/install-os-detection.sh:585
 msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr ""
 "Ez néhány percet igénybe vehet, amíg a csomagok letöltődnek és települnek."
 
-#: lib/install-components.sh:425
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -346,26 +346,26 @@ msgstr ""
 "Érintőpad Megosztási kézmozdulatfigyelő telepítve (az aktív állapot nincs "
 "ellenőrizve ebben a környezetben)."
 
-#: lib/install-components.sh:420
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Érintőpad Megosztási kézmozdulatfigyelő telepítve és aktív."
 
-#: lib/install-components.sh:68
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr ""
 "WMI Hotkey démon telepítve (az aktív állapot nincs ellenőrizve ebben a "
 "környezetben)."
 
-#: lib/install-components.sh:63
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr "WMI Hotkey démon telepítve és aktív."
 
-#: lib/install-selection.sh:161
+#: lib/install-selection.sh:167
 msgid "Why this dialog?"
 msgstr "Miért ez a párbeszéd?"
 
-#: lib/install-xfce.sh:186
+#: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE parancsikonok konfigurálva."
 

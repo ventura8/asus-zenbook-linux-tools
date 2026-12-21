@@ -28,6 +28,11 @@ _asus_manifest_bin_basenames() {
         asus_hotkey_daemon_window_swap.py \
         asus_hotkey_daemon_xrandr.py \
         asus_hotkey_daemon_state.py \
+        asus_telemetry.py \
+        asus_telemetry_config.py \
+        asus_telemetry_errors.py \
+        asus_telemetry_transport.py \
+        asus-zenbook-version \
         asus_common.py \
         asus_i18n.py \
         shared_imports.py \
@@ -69,6 +74,10 @@ _asus_manifest_wmi_src_relpaths() {
         bin/asus_hotkey_daemon_window_swap.py \
         bin/asus_hotkey_daemon_xrandr.py \
         bin/asus_hotkey_daemon_state.py \
+        bin/asus_telemetry.py \
+        bin/asus_telemetry_config.py \
+        bin/asus_telemetry_errors.py \
+        bin/asus_telemetry_transport.py \
         bin/asus_common.py \
         bin/asus_i18n.py \
         shared_imports.py \
@@ -273,4 +282,16 @@ _asus_remove_manifest_share_files() {
     _asus_remove_manifest_icon_files "$failed_var_name" "$share"
     _asus_remove_manifest_locale_files "$failed_var_name" "$share"
     return $?
+}
+
+_asus_remove_shared_install_files() {
+    local failed=0
+    local icon_theme="${PREFIX:-}/usr/local/share/icons/hicolor"
+    _asus_remove_manifest_share_files failed
+    _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools/icons" 2>/dev/null
+    _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools" 2>/dev/null
+    if [[ -d "$icon_theme" ]] && command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        _asus_soft gtk-update-icon-cache -f -t "$icon_theme"
+    fi
+    return "$failed"
 }

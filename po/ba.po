@@ -30,36 +30,36 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d тышҡы дисплей ғына"
 
-#: lib/install-gnome.sh:282 lib/install-kde.sh:169 lib/install-kde.sh:258
+#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS дисплей режимы"
 
-#: lib/install-kde.sh:171 lib/install-kde.sh:260
+#: lib/install-kde.sh:181 lib/install-kde.sh:272
 msgid "ASUS Screenshot"
 msgstr "ASUS скриншоты"
 
-#: lib/asus-common.sh:349
+#: lib/asus-common.sh:358
 msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
-#: lib/install-selection-tui.sh:8 lib/install-shared.sh:110
+#: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
 #, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux көйләүе %s"
 
-#: install.sh:308
+#: install.sh:311
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux ҡоралдары ҡулланырға әҙер."
 
-#: lib/install-gnome.sh:292 lib/install-kde.sh:170 lib/install-kde.sh:259
+#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook параметрҙары"
 
-#: lib/install-selection.sh:163
+#: lib/install-selection.sh:169
 msgid "ASUS ZenBook hardware features are installed as optional components."
 msgstr "ASUS ZenBook аппарат функциялары өҫтәмә компоненттар булараҡ ҡуйыла."
 
-#: lib/install-selection.sh:175
+#: lib/install-selection.sh:181
 msgid ""
 "Adds Display Toggle, MyASUS Settings, and Share keyboard shortcuts for "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
@@ -72,15 +72,15 @@ msgstr ""
 msgid "All displays (%s)"
 msgstr "Бөтә дисплейҙар (%s)"
 
-#: lib/asus-display-mutter.sh:83
+#: lib/asus-display-mutter.sh:84
 msgid "All displays (Main + ScreenPad)"
 msgstr "Бөтә дисплейҙар (Төп + СкринПад)"
 
-#: lib/install-selection.sh:166
+#: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Доступные компоненты:"
 
-#: bin/asus-fan-toggle.sh:93 bin/asus-fan-toggle.sh:96
+#: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Баланслы"
 
@@ -96,44 +96,44 @@ msgstr "Камера эшләй"
 msgid "Camera privacy"
 msgstr "Камера хосусилығы"
 
-#: install.sh:275
+#: install.sh:278
 msgid "Choose components"
 msgstr "Компоненттарҙы һайлау"
 
-#: lib/install-cinnamon.sh:285
+#: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
 msgstr "Корица ярлыҡтары настроенный."
 
-#: lib/install-selection.sh:243
+#: lib/install-selection.sh:253
 msgid "Components [default: all]:"
 msgstr "Компоненттар [ғәҙәттәге: all]:"
 
-#: lib/install-gnome.sh:557
+#: lib/install-gnome.sh:580
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s өсөн GNOME ярлыҡтарын көйләү"
 
-#: lib/install-kde.sh:327
+#: lib/install-kde.sh:339
 #, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "%s өсөн KDE Plasma ярлыҡтарын көйләү"
 
-#: lib/install-cinnamon.sh:268
+#: lib/install-cinnamon.sh:281
 #, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "%s өсөн Cinnamon ярлыҡтарын көйләү..."
 
-#: lib/install-lxqt.sh:572
+#: lib/install-lxqt.sh:361
 #, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "%s өсөн LXQt Global Keys ярлыҡтарын көйләү..."
 
-#: lib/install-mate.sh:192
+#: lib/install-mate.sh:198
 #, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "%s өсөн MATE ярлыҡтарын көйләү..."
 
-#: lib/install-xfce.sh:171
+#: lib/install-xfce.sh:177
 #, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s өсөн XFCE ярлыҡтарын көйләү..."
@@ -143,53 +143,53 @@ msgstr "%s өсөн XFCE ярлыҡтарын көйләү..."
 msgid "Current display layout"
 msgstr "Ағымдағы дисплей макеты"
 
-#: lib/asus-display-mutter.sh:146
+#: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Күрһәтеү режимы"
 
-#: lib/install-selection.sh:188
+#: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr ""
 "Компонент һандарын йәки исемдәрен индерегеҙ, уларҙы өтөрҙәр менән айырығыҙ."
 
-#: bin/asus-fan-toggle.sh:229
+#: bin/asus-fan-toggle.sh:248
 msgid "Fan profile"
 msgstr "Көйәрмән профиле"
 
-#: lib/install-gnome.sh:514
+#: lib/install-gnome.sh:537
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS тәҙрә алмаштырыу киңәйтеүе ҡуйылған."
 
-#: lib/install-gnome.sh:565
+#: lib/install-gnome.sh:588
 msgid "GNOME shortcuts configured."
 msgstr "GNOME ярлыҡтары конфигурацияланған."
 
-#: lib/install-shared.sh:111
+#: lib/install-shared.sh:123
 msgid "Hardware features for your Linux desktop"
 msgstr "Һеҙҙең Linux өҫтәле өсөн аппарат функциялары"
 
-#: install.sh:302
+#: install.sh:305
 msgid "Install scripts and services"
 msgstr "Сценарийҙар һәм хеҙмәттәр ҡуйыу ."
 
-#: lib/install-os-detection.sh:565
+#: lib/install-os-detection.sh:584
 msgid "Install system dependencies"
 msgstr "Система бәйлелектәрен ҡуйыу"
 
-#: lib/install-selection-tui.sh:147
+#: lib/install-selection-tui.sh:151
 msgid "Installation cancelled by user."
 msgstr "Ҡулланыусы тарафынан ҡуйыу туҡтатыла."
 
-#: install.sh:307
+#: install.sh:310
 msgid "Installation complete."
 msgstr "Установка тамамланды."
 
-#: bin/asus_install_selection_tui.py:526
+#: bin/asus_install_selection_tui.py:516
 #, python-format
 msgid "Installing ASUS ZenBook Linux Tools %s."
 msgstr "%s ASUS ZenBook Linux ҡоралдарын ҡуйыу."
 
-#: lib/install-selection.sh:169
+#: lib/install-selection.sh:175
 msgid ""
 "Installs the WMI hotkey daemon for ScreenPad brightness, fan Quiet/Balanced/"
 "Performance, camera privacy, and window swap across monitors."
@@ -197,7 +197,7 @@ msgstr ""
 "ScreenPad яҡтылығы, Quiet/Balanced/Performance елкенсек, камера хосусилеге "
 "һәм мониторҙар араһында тәҙрә алмаштырыу өсөн WMI ҡайнар төймә демонын ҡуя."
 
-#: lib/install-selection.sh:173
+#: lib/install-selection.sh:179
 msgid ""
 "Installs the speaker amplifier fix and a suspend/resume hook so supported "
 "ZenBook audio recovers after boot and after sleep."
@@ -205,7 +205,7 @@ msgstr ""
 "Яҡлауланған ZenBook аудиоһы эшләтеп ебәреүҙән һәм йоҡонан һуң тергеҙелһен "
 "өсөн динамик көсәйткес төҙәтеүен һәм suspend/resume эләктереүен ҡуя."
 
-#: lib/install-selection.sh:171
+#: lib/install-selection.sh:177
 msgid ""
 "Installs the touchpad Share gesture listener so a top-left corner tap opens "
 "your desktop screenshot tool (GNOME, Spectacle, and peers)."
@@ -213,7 +213,7 @@ msgstr ""
 "Һул өҫкө мөйөштә баҫыу эш өҫтәле скриншот ҡоралын (GNOME, Spectacle һәм "
 "оҡшаш) асһын өсөн тачпад Share ишара тыңлаусыһын ҡуя."
 
-#: lib/install-selection.sh:197
+#: lib/install-selection.sh:205
 #, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
@@ -222,15 +222,15 @@ msgstr ""
 "Яраҡһыҙ һайлау: %s. Һандар (1,2,3,4), компонент исемдәре йәки all, йәки none "
 "яҙығыҙ."
 
-#: lib/install-kde.sh:309
+#: lib/install-kde.sh:321
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Плазма ярлыҡтары конфигурацияланған."
 
-#: lib/install-lxqt.sh:586
+#: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Глобаль асҡыстар конфигурацияланған."
 
-#: lib/install-mate.sh:209
+#: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
 msgstr "MATE ярлыҡтары конфигурацияланған."
 
@@ -239,58 +239,58 @@ msgstr "MATE ярлыҡтары конфигурацияланған."
 msgid "Main display"
 msgstr "Төп дисплей"
 
-#: lib/asus-display-mutter.sh:81
+#: lib/asus-display-mutter.sh:82
 msgid "Main display only"
 msgstr "Төп дисплей ғына"
 
-#: bin/asus-fan-toggle.sh:230
+#: bin/asus-fan-toggle.sh:249
 #, sh-format
 msgid "Mode: %s"
 msgstr "Режим: %s"
 
-#: install.sh:281
+#: install.sh:284
 msgid "No components were selected. Nothing was installed."
 msgstr ""
 "Бер ниндәй ҙә компонент һайланмаған. Бер ниндәй ҙә нәмә урынлаштырылманы."
 
-#: bin/asus-screenpad-toggle.sh:64
+#: bin/asus-screenpad-toggle.sh:67
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Һүндерелгән"
 
-#: bin/asus-screenpad-toggle.sh:68
+#: bin/asus-screenpad-toggle.sh:71
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Өҫтөндә"
 
-#: bin/asus-fan-toggle.sh:94
+#: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Һөҙөмтәлелек (Буст)"
 
-#: lib/install-selection.sh:190
+#: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr ""
 "Бөтә тәҡдим ителгән компоненттарҙы ҡуйыу өсөн Enter баҫығыҙ йәки 'all' йәки "
 "'none' яҙығыҙ."
 
-#: bin/asus-fan-toggle.sh:95
+#: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Тыныс (Тын)"
 
-#: bin/asus-screenpad-toggle.sh:72
+#: bin/asus-screenpad-toggle.sh:75
 msgid "ScreenPad backlight"
 msgstr "СкринПадтың артҡы яҡтыртыуы"
 
-#: lib/asus-screenpad.sh:456
+#: lib/asus-screenpad.sh:530
 msgid "ScreenPad brightness"
 msgstr "СкринПадтың яҡтылығы"
 
-#: lib/asus-display-mutter.sh:82
+#: lib/asus-display-mutter.sh:83
 msgid "ScreenPad only"
 msgstr "СкринПэд ҡына"
 
-#: bin/asus_install_selection_tui.py:528
+#: bin/asus_install_selection_tui.py:518
 #, python-format
 msgid ""
 "Select only the components you use. Unselected services and shortcuts will "
@@ -299,13 +299,13 @@ msgstr ""
 "Һеҙ ҡулланған компоненттарҙы ғына һайлағыҙ. Һайланмаған хеҙмәттәр һәм "
 "ярлыҡтар ҡуйылмаясаҡ."
 
-#: lib/install-selection.sh:164
+#: lib/install-selection.sh:170
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "Кәрәкмәгән хеҙмәттәрҙән һәм ярлыҡтарҙан ҡотолоу өсөн ҡулланған нәмәләрҙе "
 "генә һайлағыҙ."
 
-#: lib/install-gnome.sh:333
+#: lib/install-gnome.sh:348
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -313,28 +313,28 @@ msgstr ""
 "Ярлыҡтар өсөн теркәлгән Баҫма/Супер-Смещение-s, XF86Launch1/XF86Ҡоралдар, "
 "һәм XF86Дисплей (F8 үҙгәрешһеҙ ҡалдырылған)."
 
-#: lib/install-components.sh:543
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Тауыш төҙәтеү менән ҡуйылған туҡтатыу һәм резюме ҡармаҡ."
 
-#: lib/install-selection-tui.sh:25
+#: lib/install-selection-tui.sh:26
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space компонент һайлай. Enter раҫлай. Esc кире ҡаға."
 
-#: lib/install-selection.sh:186
+#: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Текст һайлау режимы."
 
-#: lib/install-selection.sh:177
+#: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
 msgstr "Интерфейс теле һеҙҙең өҫтәл сеансы эҙләй."
 
-#: lib/install-os-detection.sh:566
+#: lib/install-os-detection.sh:585
 msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Пакеттар йөкләнеп ҡуйылғанда был бер нисә минут алыуы мөмкин."
 
-#: lib/install-components.sh:425
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -342,24 +342,24 @@ msgstr ""
 "Сенсорлы панелдә ым-ишара тыңлаусыһы ҡуйылған (был мөхиттә әүҙем хәл "
 "раҫланмаған)."
 
-#: lib/install-components.sh:420
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорный панель бүлешергә ым тыңлаусы ҡуйылған һәм әүҙем."
 
-#: lib/install-components.sh:68
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr "WMI Hotkey демоны ҡуйылған (был мөхиттә әүҙем хәл раҫланмаған)."
 
-#: lib/install-components.sh:63
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr "WMI Hotkey демоны ҡуйылған һәм әүҙем."
 
-#: lib/install-selection.sh:161
+#: lib/install-selection.sh:167
 msgid "Why this dialog?"
 msgstr "Ни өсөн был диалог?"
 
-#: lib/install-xfce.sh:186
+#: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ярлыҡтары конфигурацияланған."
 

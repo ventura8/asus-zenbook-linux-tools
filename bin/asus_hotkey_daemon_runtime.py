@@ -18,6 +18,7 @@ from asus_hotkey_daemon_session import (
     run_in_desktop_session,
 )
 from asus_hotkey_daemon_topology_detect import detect_swap_topology_map
+from asus_telemetry import report_helper
 
 _logger = logging.getLogger(__name__)
 
@@ -80,6 +81,7 @@ def _is_debounced(script_path):
 
 def _exec_script(script_path, script_args=None):
     """Run a helper script and log failures."""
+    started = time.monotonic()
     command = [script_path]
     if script_args:
         command.extend(script_args)
@@ -92,11 +94,16 @@ def _exec_script(script_path, script_args=None):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
+        outcome = "success"
         if result.returncode:
+            outcome = "failed"
             _logger.warning("Helper script exited with status %d: %s", result.returncode, script_path)
+        report_helper(script_path, outcome, started)
     except subprocess.TimeoutExpired:
+        report_helper(script_path, "timeout", started)
         _logger.warning("Helper script timed out after 5 s: %s", script_path)
     except OSError as exc:
+        report_helper(script_path, "unavailable", started)
         _logger.warning("Helper script failed to execute %s: %s", script_path, exc)
 
 
