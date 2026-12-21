@@ -2230,7 +2230,8 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 Tumbleweed release containers run `zypper dup --no-recommends` after refresh, before installing dependencies.
 A pinned base image and live rolling repositories otherwise mix incompatible RPM/Lua libraries.
 
-Uninstall refreshes the hicolor icon cache only when its directory exists; headless package installs may never deploy it.
+Shared-file uninstall cleanup lives in `lib/install-file-manifest.sh` to keep the entrypoint below 600 lines.
+It refreshes the hicolor icon cache only when its directory exists; headless package installs may never deploy it.
 
 Docker cleanup trap composition must preserve the incoming exit status before invoking an existing handler.
 A successful cache-lock cleanup must never turn a failed coverage or compatibility lane into a pass.

@@ -308,18 +308,6 @@ _reload_udev_after_remove() {
     fi
 }
 
-_remove_shared_install_files() {
-    local failed=0
-    local icon_theme="${PREFIX:-}/usr/local/share/icons/hicolor"
-    _asus_remove_manifest_share_files failed
-    _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools/icons" 2>/dev/null
-    _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools" 2>/dev/null
-    if [[ -d "$icon_theme" ]] && command -v gtk-update-icon-cache >/dev/null 2>&1; then
-        _asus_soft gtk-update-icon-cache -f -t "$icon_theme"
-    fi
-    return "$failed"
-}
-
 _remove_empty_install_dirs() {
     if [[ -d "$LIB_DIR" ]] && ! rmdir "$LIB_DIR" 2>/dev/null; then
         echo "Warning: $LIB_DIR is not empty; leaving residual entries in place." >&2
@@ -335,7 +323,7 @@ remove_installed_files() {
     echo "Removing installed binaries and systemd units..."
     _remove_manifest_installed_files || failed=1
     _reload_udev_after_remove
-    _remove_shared_install_files || failed=1
+    _asus_remove_shared_install_files || failed=1
     _remove_empty_install_dirs
     if ! _run_systemctl_daemon_reload; then
         echo "Warning: daemon-reload after file removal failed; continuing." >&2
