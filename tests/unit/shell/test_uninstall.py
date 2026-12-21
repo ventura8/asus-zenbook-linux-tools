@@ -143,6 +143,18 @@ class TestUninstallScriptUnit(unittest.TestCase):
         self.assertNotIn("not empty", proc.stderr)
         self.assertFalse(self.state_dir.exists())
 
+    def test_icon_cache_refresh_requires_installed_theme(self):
+        """Headless package removal must not refresh an icon directory never installed."""
+        log_path = Path(self.tmp_dir) / "icon-cache.log"
+        write_stubs({"gtk-update-icon-cache": f"#!/bin/sh\necho refreshed >> {shlex.quote(str(log_path))}\n"}, self._mock_bin_path())
+        for present in (False, True):
+            with self.subTest(present=present):
+                if present:
+                    (self.dest_dir / "usr/local/share/icons/hicolor").mkdir(parents=True)
+                result = run_shell_script(str(self.SCRIPT_PATH), env=self._build_uninstall_env())
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(log_path.exists(), present)
+
     def test_uninstall_warns_when_restore_bus_missing(self):
         """Verify uninstaller warns and continues when state directory exists but D-Bus socket is missing."""
         environment = self._build_uninstall_env()

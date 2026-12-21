@@ -310,11 +310,12 @@ _reload_udev_after_remove() {
 
 _remove_shared_install_files() {
     local failed=0
+    local icon_theme="${PREFIX:-}/usr/local/share/icons/hicolor"
     _asus_remove_manifest_share_files failed
     _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools/icons" 2>/dev/null
     _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools" 2>/dev/null
-    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-        _asus_soft gtk-update-icon-cache -f -t "${PREFIX:-}/usr/local/share/icons/hicolor"
+    if [[ -d "$icon_theme" ]] && command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        _asus_soft gtk-update-icon-cache -f -t "$icon_theme"
     fi
     return "$failed"
 }

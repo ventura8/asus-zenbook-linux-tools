@@ -2229,3 +2229,5 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 
 Tumbleweed release containers run `zypper dup --no-recommends` after refresh, before installing dependencies.
 A pinned base image and live rolling repositories otherwise mix incompatible RPM/Lua libraries.
+
+Uninstall refreshes the hicolor icon cache only when its directory exists; headless package installs may never deploy it.
