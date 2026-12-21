@@ -30,36 +30,36 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d mung tampilan njaba"
 
-#: lib/install-gnome.sh:282 lib/install-kde.sh:169 lib/install-kde.sh:258
+#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Mode Tampilan ASUS"
 
-#: lib/install-kde.sh:171 lib/install-kde.sh:260
+#: lib/install-kde.sh:181 lib/install-kde.sh:272
 msgid "ASUS Screenshot"
 msgstr "Screenshot ASUS"
 
-#: lib/asus-common.sh:349
+#: lib/asus-common.sh:358
 msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
-#: lib/install-selection-tui.sh:8 lib/install-shared.sh:110
+#: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
 #, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Panyiapan ASUS ZenBook Linux %s"
 
-#: install.sh:308
+#: install.sh:311
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools siap digunakake."
 
-#: lib/install-gnome.sh:292 lib/install-kde.sh:170 lib/install-kde.sh:259
+#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Setelan ASUS ZenBook"
 
-#: lib/install-selection.sh:163
+#: lib/install-selection.sh:169
 msgid "ASUS ZenBook hardware features are installed as optional components."
 msgstr "Fitur hardware ASUS ZenBook diinstal minangka komponen opsional."
 
-#: lib/install-selection.sh:175
+#: lib/install-selection.sh:181
 msgid ""
 "Adds Display Toggle, MyASUS Settings, and Share keyboard shortcuts for "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
@@ -72,15 +72,15 @@ msgstr ""
 msgid "All displays (%s)"
 msgstr "Kabeh tampilan (%s)"
 
-#: lib/asus-display-mutter.sh:83
+#: lib/asus-display-mutter.sh:84
 msgid "All displays (Main + ScreenPad)"
 msgstr "Kabeh tampilan (Utama + ScreenPad)"
 
-#: lib/install-selection.sh:166
+#: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Komponen sing kasedhiya:"
 
-#: bin/asus-fan-toggle.sh:93 bin/asus-fan-toggle.sh:96
+#: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Imbang"
 
@@ -96,44 +96,44 @@ msgstr "Kamera diaktifake"
 msgid "Camera privacy"
 msgstr "Privasi kamera"
 
-#: install.sh:275
+#: install.sh:278
 msgid "Choose components"
 msgstr "Pilih komponen"
 
-#: lib/install-cinnamon.sh:285
+#: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
 msgstr "Trabasan kayu manis dikonfigurasi."
 
-#: lib/install-selection.sh:243
+#: lib/install-selection.sh:253
 msgid "Components [default: all]:"
 msgstr "Komponen [gawan: all]:"
 
-#: lib/install-gnome.sh:557
+#: lib/install-gnome.sh:580
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Konfigurasi trabasan GNOME kanggo %s"
 
-#: lib/install-kde.sh:327
+#: lib/install-kde.sh:339
 #, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Konfigurasi trabasan KDE Plasma kanggo %s"
 
-#: lib/install-cinnamon.sh:268
+#: lib/install-cinnamon.sh:281
 #, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Konfigurasi trabasan Cinnamon kanggo %s..."
 
-#: lib/install-lxqt.sh:572
+#: lib/install-lxqt.sh:361
 #, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Konfigurasi trabasan LXQt Global Keys kanggo %s..."
 
-#: lib/install-mate.sh:192
+#: lib/install-mate.sh:198
 #, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Konfigurasi trabasan MATE kanggo %s..."
 
-#: lib/install-xfce.sh:171
+#: lib/install-xfce.sh:177
 #, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konfigurasi trabasan XFCE kanggo %s..."
@@ -143,52 +143,52 @@ msgstr "Konfigurasi trabasan XFCE kanggo %s..."
 msgid "Current display layout"
 msgstr "Tata letak tampilan saiki"
 
-#: lib/asus-display-mutter.sh:146
+#: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Mode tampilan"
 
-#: lib/install-selection.sh:188
+#: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Ketik nomer utawa jeneng komponen, dipisahake karo koma."
 
-#: bin/asus-fan-toggle.sh:229
+#: bin/asus-fan-toggle.sh:248
 msgid "Fan profile"
 msgstr "Profil penggemar"
 
-#: lib/install-gnome.sh:514
+#: lib/install-gnome.sh:537
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Ekstensi GNOME ASUS Window Swap diinstal."
 
-#: lib/install-gnome.sh:565
+#: lib/install-gnome.sh:588
 msgid "GNOME shortcuts configured."
 msgstr "Trabasan GNOME dikonfigurasi."
 
-#: lib/install-shared.sh:111
+#: lib/install-shared.sh:123
 msgid "Hardware features for your Linux desktop"
 msgstr "Fitur hardware kanggo desktop Linux sampeyan"
 
-#: install.sh:302
+#: install.sh:305
 msgid "Install scripts and services"
 msgstr "Instal skrip lan layanan"
 
-#: lib/install-os-detection.sh:565
+#: lib/install-os-detection.sh:584
 msgid "Install system dependencies"
 msgstr "Instal dependensi sistem"
 
-#: lib/install-selection-tui.sh:147
+#: lib/install-selection-tui.sh:151
 msgid "Installation cancelled by user."
 msgstr "Instalasi dibatalake dening pangguna."
 
-#: install.sh:307
+#: install.sh:310
 msgid "Installation complete."
 msgstr "Instalasi rampung."
 
-#: bin/asus_install_selection_tui.py:526
+#: bin/asus_install_selection_tui.py:516
 #, python-format
 msgid "Installing ASUS ZenBook Linux Tools %s."
 msgstr "Nginstal ASUS ZenBook Linux Tools %s."
 
-#: lib/install-selection.sh:169
+#: lib/install-selection.sh:175
 msgid ""
 "Installs the WMI hotkey daemon for ScreenPad brightness, fan Quiet/Balanced/"
 "Performance, camera privacy, and window swap across monitors."
@@ -196,7 +196,7 @@ msgstr ""
 "Nginstal daemon hotkey WMI kanggo padhange ScreenPad, kipas Quiet/Balanced/"
 "Performance, privasi kamera, lan ijolan jendhela antarane monitor."
 
-#: lib/install-selection.sh:173
+#: lib/install-selection.sh:179
 msgid ""
 "Installs the speaker amplifier fix and a suspend/resume hook so supported "
 "ZenBook audio recovers after boot and after sleep."
@@ -204,7 +204,7 @@ msgstr ""
 "Nginstal ndandani amplifier speaker lan hook suspend/resume supaya audio "
 "ZenBook sing didhukung bisa pulih sawise boot lan sawise turu."
 
-#: lib/install-selection.sh:171
+#: lib/install-selection.sh:177
 msgid ""
 "Installs the touchpad Share gesture listener so a top-left corner tap opens "
 "your desktop screenshot tool (GNOME, Spectacle, and peers)."
@@ -212,7 +212,7 @@ msgstr ""
 "Nginstal listener gesture Share touchpad supaya tutul pojok kiwa ndhuwur "
 "mbukak piranti screenshot desktop sampeyan (GNOME, Spectacle, lan sejene)."
 
-#: lib/install-selection.sh:197
+#: lib/install-selection.sh:205
 #, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
@@ -221,15 +221,15 @@ msgstr ""
 "Pilihan ora sah: %s. Lebokake angka (1,2,3,4), jeneng komponen, utawa all, "
 "utawa none."
 
-#: lib/install-kde.sh:309
+#: lib/install-kde.sh:321
 msgid "KDE Plasma shortcuts configured."
 msgstr "Trabasan KDE Plasma dikonfigurasi."
 
-#: lib/install-lxqt.sh:586
+#: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys diatur."
 
-#: lib/install-mate.sh:209
+#: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
 msgstr "Trabasan MATE dikonfigurasi."
 
@@ -238,57 +238,57 @@ msgstr "Trabasan MATE dikonfigurasi."
 msgid "Main display"
 msgstr "Tampilan utama"
 
-#: lib/asus-display-mutter.sh:81
+#: lib/asus-display-mutter.sh:82
 msgid "Main display only"
 msgstr "Mung tampilan utama"
 
-#: bin/asus-fan-toggle.sh:230
+#: bin/asus-fan-toggle.sh:249
 #, sh-format
 msgid "Mode: %s"
 msgstr "Modus: %s"
 
-#: install.sh:281
+#: install.sh:284
 msgid "No components were selected. Nothing was installed."
 msgstr "Ora ana komponen sing dipilih. Ora ana sing diinstal."
 
-#: bin/asus-screenpad-toggle.sh:64
+#: bin/asus-screenpad-toggle.sh:67
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Mati"
 
-#: bin/asus-screenpad-toggle.sh:68
+#: bin/asus-screenpad-toggle.sh:71
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Murub"
 
-#: bin/asus-fan-toggle.sh:94
+#: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Kinerja (Ngundhakake)"
 
-#: lib/install-selection.sh:190
+#: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr ""
 "Pencet Enter kanggo nginstal kabeh komponen sing disaranake, utawa tulis "
 "'all' utawa 'none'."
 
-#: bin/asus-fan-toggle.sh:95
+#: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Sepi (Senyap)"
 
-#: bin/asus-screenpad-toggle.sh:72
+#: bin/asus-screenpad-toggle.sh:75
 msgid "ScreenPad backlight"
 msgstr "Lampu latar ScreenPad"
 
-#: lib/asus-screenpad.sh:456
+#: lib/asus-screenpad.sh:530
 msgid "ScreenPad brightness"
 msgstr "padhange ScreenPad"
 
-#: lib/asus-display-mutter.sh:82
+#: lib/asus-display-mutter.sh:83
 msgid "ScreenPad only"
 msgstr "ScreenPad mung"
 
-#: bin/asus_install_selection_tui.py:528
+#: bin/asus_install_selection_tui.py:518
 #, python-format
 msgid ""
 "Select only the components you use. Unselected services and shortcuts will "
@@ -297,13 +297,13 @@ msgstr ""
 "Pilih mung komponen sing sampeyan gunakake. Layanan lan trabasan sing ora "
 "dipilih ora bakal diinstal."
 
-#: lib/install-selection.sh:164
+#: lib/install-selection.sh:170
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "Pilih mung sing sampeyan gunakake kanggo ngindhari layanan lan trabasan sing "
 "ora perlu."
 
-#: lib/install-gnome.sh:333
+#: lib/install-gnome.sh:348
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -311,28 +311,28 @@ msgstr ""
 "Trabasan sing didaftar kanggo Print/Super-Shift-s, XF86Launch1/XF86Tools, "
 "lan XF86Display (F8 ora diganti)."
 
-#: lib/install-components.sh:543
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Swara fix dipasang karo penundaan lan nerusake pancing."
 
-#: lib/install-selection-tui.sh:25
+#: lib/install-selection-tui.sh:26
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space milih komponen. Enter ngonfirmasi. Esc mbatalake."
 
-#: lib/install-selection.sh:186
+#: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Mode pilihan teks."
 
-#: lib/install-selection.sh:177
+#: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
 msgstr "Basa antarmuka ngetutake sesi desktop sampeyan."
 
-#: lib/install-os-detection.sh:566
+#: lib/install-os-detection.sh:585
 msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Iki bisa mbutuhake sawetara menit nalika paket diundhuh lan diinstal."
 
-#: lib/install-components.sh:425
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -340,26 +340,26 @@ msgstr ""
 "Touchpad Share gesture listener diinstal (kahanan aktif ora diverifikasi ing "
 "lingkungan iki)."
 
-#: lib/install-components.sh:420
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener diinstal lan aktif."
 
-#: lib/install-components.sh:68
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr ""
 "WMI Hotkey daemon diinstal (negara aktif ora diverifikasi ing lingkungan "
 "iki)."
 
-#: lib/install-components.sh:63
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr "WMI Hotkey daemon diinstal lan aktif."
 
-#: lib/install-selection.sh:161
+#: lib/install-selection.sh:167
 msgid "Why this dialog?"
 msgstr "Kenapa dialog iki?"
 
-#: lib/install-xfce.sh:186
+#: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Trabasan XFCE dikonfigurasi."
 

@@ -30,36 +30,36 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d 仅外接显示器"
 
-#: lib/install-gnome.sh:282 lib/install-kde.sh:169 lib/install-kde.sh:258
+#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "华硕显示模式"
 
-#: lib/install-kde.sh:171 lib/install-kde.sh:260
+#: lib/install-kde.sh:181 lib/install-kde.sh:272
 msgid "ASUS Screenshot"
 msgstr "华硕截图"
 
-#: lib/asus-common.sh:349
+#: lib/asus-common.sh:358
 msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
-#: lib/install-selection-tui.sh:8 lib/install-shared.sh:110
+#: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
 #, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux 安装 %s"
 
-#: install.sh:308
+#: install.sh:311
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "华硕 ZenBook Linux Tools 即可使用。"
 
-#: lib/install-gnome.sh:292 lib/install-kde.sh:170 lib/install-kde.sh:259
+#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "华硕 ZenBook 设置"
 
-#: lib/install-selection.sh:163
+#: lib/install-selection.sh:169
 msgid "ASUS ZenBook hardware features are installed as optional components."
 msgstr "华硕 ZenBook 硬件功能作为可选组件安装。"
 
-#: lib/install-selection.sh:175
+#: lib/install-selection.sh:181
 msgid ""
 "Adds Display Toggle, MyASUS Settings, and Share keyboard shortcuts for "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
@@ -72,15 +72,15 @@ msgstr ""
 msgid "All displays (%s)"
 msgstr "所有显示 (%s)"
 
-#: lib/asus-display-mutter.sh:83
+#: lib/asus-display-mutter.sh:84
 msgid "All displays (Main + ScreenPad)"
 msgstr "所有显示屏（主屏 + ScreenPad）"
 
-#: lib/install-selection.sh:166
+#: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "可用组件："
 
-#: bin/asus-fan-toggle.sh:93 bin/asus-fan-toggle.sh:96
+#: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "平衡"
 
@@ -96,44 +96,44 @@ msgstr "相机已启用"
 msgid "Camera privacy"
 msgstr "相机隐私"
 
-#: install.sh:275
+#: install.sh:278
 msgid "Choose components"
 msgstr "选择组件"
 
-#: lib/install-cinnamon.sh:285
+#: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
 msgstr "配置了 Cinnamon 快捷方式。"
 
-#: lib/install-selection.sh:243
+#: lib/install-selection.sh:253
 msgid "Components [default: all]:"
 msgstr "组件 [默认: all]："
 
-#: lib/install-gnome.sh:557
+#: lib/install-gnome.sh:580
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "配置 %s 的 GNOME 快捷方式"
 
-#: lib/install-kde.sh:327
+#: lib/install-kde.sh:339
 #, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "配置 KDE Plasma 快捷方式%s"
 
-#: lib/install-cinnamon.sh:268
+#: lib/install-cinnamon.sh:281
 #, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "配置 %s 的 Cinnamon 快捷方式..."
 
-#: lib/install-lxqt.sh:572
+#: lib/install-lxqt.sh:361
 #, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "配置 %s 的 LXQt Global Keys 快捷方式..."
 
-#: lib/install-mate.sh:192
+#: lib/install-mate.sh:198
 #, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "配置 %s 的 MATE 快捷方式..."
 
-#: lib/install-xfce.sh:171
+#: lib/install-xfce.sh:177
 #, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "配置 %s 的 XFCE 快捷方式..."
@@ -143,52 +143,52 @@ msgstr "配置 %s 的 XFCE 快捷方式..."
 msgid "Current display layout"
 msgstr "当前显示布局"
 
-#: lib/asus-display-mutter.sh:146
+#: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "显示方式"
 
-#: lib/install-selection.sh:188
+#: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "输入组件编号或名称，以逗号分隔。"
 
-#: bin/asus-fan-toggle.sh:229
+#: bin/asus-fan-toggle.sh:248
 msgid "Fan profile"
 msgstr "粉丝简介"
 
-#: lib/install-gnome.sh:514
+#: lib/install-gnome.sh:537
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "安装了 GNOME 华硕 Window Swap 扩展。"
 
-#: lib/install-gnome.sh:565
+#: lib/install-gnome.sh:588
 msgid "GNOME shortcuts configured."
 msgstr "配置 GNOME 快捷方式。"
 
-#: lib/install-shared.sh:111
+#: lib/install-shared.sh:123
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux 桌面的硬件功能"
 
-#: install.sh:302
+#: install.sh:305
 msgid "Install scripts and services"
 msgstr "安装脚本和服务"
 
-#: lib/install-os-detection.sh:565
+#: lib/install-os-detection.sh:584
 msgid "Install system dependencies"
 msgstr "安装系统依赖项"
 
-#: lib/install-selection-tui.sh:147
+#: lib/install-selection-tui.sh:151
 msgid "Installation cancelled by user."
 msgstr "安装被用户取消。"
 
-#: install.sh:307
+#: install.sh:310
 msgid "Installation complete."
 msgstr "安装完成。"
 
-#: bin/asus_install_selection_tui.py:526
+#: bin/asus_install_selection_tui.py:516
 #, python-format
 msgid "Installing ASUS ZenBook Linux Tools %s."
 msgstr "安装华硕 ZenBook Linux 工具%s。"
 
-#: lib/install-selection.sh:169
+#: lib/install-selection.sh:175
 msgid ""
 "Installs the WMI hotkey daemon for ScreenPad brightness, fan Quiet/Balanced/"
 "Performance, camera privacy, and window swap across monitors."
@@ -196,7 +196,7 @@ msgstr ""
 "安装 WMI 热键守护进程，用于 ScreenPad 亮度、风扇 Quiet/Balanced/Performance、"
 "摄像头隐私以及跨显示器窗口交换。"
 
-#: lib/install-selection.sh:173
+#: lib/install-selection.sh:179
 msgid ""
 "Installs the speaker amplifier fix and a suspend/resume hook so supported "
 "ZenBook audio recovers after boot and after sleep."
@@ -204,7 +204,7 @@ msgstr ""
 "安装扬声器放大器修复以及挂起/恢复钩子，使受支持的 ZenBook 音频在开机后和休眠"
 "后恢复正常。"
 
-#: lib/install-selection.sh:171
+#: lib/install-selection.sh:177
 msgid ""
 "Installs the touchpad Share gesture listener so a top-left corner tap opens "
 "your desktop screenshot tool (GNOME, Spectacle, and peers)."
@@ -212,22 +212,22 @@ msgstr ""
 "安装触控板 Share 手势监听器，使左上角轻触可打开桌面截图工具（GNOME、"
 "Spectacle 及同类工具）。"
 
-#: lib/install-selection.sh:197
+#: lib/install-selection.sh:205
 #, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
 msgstr "无效选择：%s。请输入数字 (1,2,3,4)、组件名称或 all 或 none 。"
 
-#: lib/install-kde.sh:309
+#: lib/install-kde.sh:321
 msgid "KDE Plasma shortcuts configured."
 msgstr "配置 KDE Plasma 快捷方式。"
 
-#: lib/install-lxqt.sh:586
+#: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt 全局键已配置。"
 
-#: lib/install-mate.sh:209
+#: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
 msgstr "MATE 快捷键已配置。"
 
@@ -236,66 +236,66 @@ msgstr "MATE 快捷键已配置。"
 msgid "Main display"
 msgstr "主显示"
 
-#: lib/asus-display-mutter.sh:81
+#: lib/asus-display-mutter.sh:82
 msgid "Main display only"
 msgstr "仅主显示屏"
 
-#: bin/asus-fan-toggle.sh:230
+#: bin/asus-fan-toggle.sh:249
 #, sh-format
 msgid "Mode: %s"
 msgstr "模式：%s"
 
-#: install.sh:281
+#: install.sh:284
 msgid "No components were selected. Nothing was installed."
 msgstr "未选择任何组件。未安装任何内容。"
 
-#: bin/asus-screenpad-toggle.sh:64
+#: bin/asus-screenpad-toggle.sh:67
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "关闭"
 
-#: bin/asus-screenpad-toggle.sh:68
+#: bin/asus-screenpad-toggle.sh:71
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "开"
 
-#: bin/asus-fan-toggle.sh:94
+#: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "性能（提升）"
 
-#: lib/install-selection.sh:190
+#: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr "按 Enter 安装所有推荐组件，或输入 'all' 或 'none' 。"
 
-#: bin/asus-fan-toggle.sh:95
+#: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "安静（安静）"
 
-#: bin/asus-screenpad-toggle.sh:72
+#: bin/asus-screenpad-toggle.sh:75
 msgid "ScreenPad backlight"
 msgstr "ScreenPad背光"
 
-#: lib/asus-screenpad.sh:456
+#: lib/asus-screenpad.sh:530
 msgid "ScreenPad brightness"
 msgstr "屏幕板亮度"
 
-#: lib/asus-display-mutter.sh:82
+#: lib/asus-display-mutter.sh:83
 msgid "ScreenPad only"
 msgstr "仅屏幕板"
 
-#: bin/asus_install_selection_tui.py:528
+#: bin/asus_install_selection_tui.py:518
 #, python-format
 msgid ""
 "Select only the components you use. Unselected services and shortcuts will "
 "not be installed."
 msgstr "仅选择您使用的组件。未选择的服务和快捷方式将不会安装。"
 
-#: lib/install-selection.sh:164
+#: lib/install-selection.sh:170
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr "仅选择您使用的内容以避免不必要的服务和快捷方式。"
 
-#: lib/install-gnome.sh:333
+#: lib/install-gnome.sh:348
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -303,51 +303,51 @@ msgstr ""
 "为 Print/Super-Shift-s、XF86Launch1/XF86Tools 和 XF86Display 注册的快捷方式"
 "（F8 保持不变）。"
 
-#: lib/install-components.sh:543
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "使用挂起和恢复挂钩安装声音修复。"
 
-#: lib/install-selection-tui.sh:25
+#: lib/install-selection-tui.sh:26
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space 选择组件。Enter 确认。Esc 取消。"
 
-#: lib/install-selection.sh:186
+#: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "文本选择模式。"
 
-#: lib/install-selection.sh:177
+#: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
 msgstr "界面语言遵循您的桌面会话。"
 
-#: lib/install-os-detection.sh:566
+#: lib/install-os-detection.sh:585
 msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "下载并安装软件包可能需要几分钟。"
 
-#: lib/install-components.sh:425
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "已安装触摸板共享手势侦听器（在此环境中未验证活动状态）。"
 
-#: lib/install-components.sh:420
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "触摸板共享手势侦听器已安装并处于活动状态。"
 
-#: lib/install-components.sh:68
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr "已安装 WMI 热键守护程序（在此环境中未验证活动状态）。"
 
-#: lib/install-components.sh:63
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr "WMI 热键守护程序已安装并处于活动状态。"
 
-#: lib/install-selection.sh:161
+#: lib/install-selection.sh:167
 msgid "Why this dialog?"
 msgstr "为什么会出现这个对话框？"
 
-#: lib/install-xfce.sh:186
+#: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE 快捷方式已配置。"
 

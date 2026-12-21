@@ -380,3 +380,10 @@ Full-DE XFCE builds pinned `xfconf` from source (`_install_xfconf_from_source`).
   sudo E2E_REAL_ALLOW_SYSTEM_CHANGES=1 ./scripts/run_real_e2e.sh \
     2>&1 | tee reports/distro-logs/real-e2e-tests.log
   ```
+
+## Docker exit-status integrity
+
+Build-cache cleanup traps must preserve the incoming exit status before invoking an existing handler.
+Run the `test_cleanup_trap_preserves_previous_exit_status` regression when changing trap composition.
+Treat missing test or coverage summaries as an incomplete run even if a wrapper prints a pass message.
+For local sudo orchestration, ensure the reports directory remains writable by the non-root container UID.

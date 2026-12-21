@@ -32,37 +32,37 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d hōʻike waho wale nō"
 msgstr[1] "%d hōʻike waho wale nō"
 
-#: lib/install-gnome.sh:282 lib/install-kde.sh:169 lib/install-kde.sh:258
+#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ʻAno Hōʻike ASUS"
 
-#: lib/install-kde.sh:171 lib/install-kde.sh:260
+#: lib/install-kde.sh:181 lib/install-kde.sh:272
 msgid "ASUS Screenshot"
 msgstr "Kiʻi kiʻi ASUS"
 
-#: lib/asus-common.sh:349
+#: lib/asus-common.sh:358
 msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
-#: lib/install-selection-tui.sh:8 lib/install-shared.sh:110
+#: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
 #, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Hoʻonohonoho ASUS ZenBook Linux %s"
 
-#: install.sh:308
+#: install.sh:311
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Ua mākaukau nā mea hana ASUS ZenBook Linux e hoʻohana."
 
-#: lib/install-gnome.sh:292 lib/install-kde.sh:170 lib/install-kde.sh:259
+#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Nā hoʻonohonoho ASUS ZenBook"
 
-#: lib/install-selection.sh:163
+#: lib/install-selection.sh:169
 msgid "ASUS ZenBook hardware features are installed as optional components."
 msgstr ""
 "Hoʻokomo ʻia nā hiʻohiʻona hāmeʻa ASUS ZenBook ma ke ʻano he koho koho."
 
-#: lib/install-selection.sh:175
+#: lib/install-selection.sh:181
 msgid ""
 "Adds Display Toggle, MyASUS Settings, and Share keyboard shortcuts for "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
@@ -75,15 +75,15 @@ msgstr ""
 msgid "All displays (%s)"
 msgstr "Nā hōʻike a pau (%s)"
 
-#: lib/asus-display-mutter.sh:83
+#: lib/asus-display-mutter.sh:84
 msgid "All displays (Main + ScreenPad)"
 msgstr "Nā hōʻike a pau (Main + ScreenPad)"
 
-#: lib/install-selection.sh:166
+#: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Nā ʻāpana i loaʻa:"
 
-#: bin/asus-fan-toggle.sh:93 bin/asus-fan-toggle.sh:96
+#: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Kaulike"
 
@@ -99,44 +99,44 @@ msgstr "Hoʻohana ʻia ka pahupaʻikiʻi"
 msgid "Camera privacy"
 msgstr "Palekana pahupaʻikiʻi"
 
-#: install.sh:275
+#: install.sh:278
 msgid "Choose components"
 msgstr "E koho i nā ʻāpana"
 
-#: lib/install-cinnamon.sh:285
+#: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā ʻaoʻao pōkole kinamona."
 
-#: lib/install-selection.sh:243
+#: lib/install-selection.sh:253
 msgid "Components [default: all]:"
 msgstr "Nā ʻāpana [paʻamau: all]:"
 
-#: lib/install-gnome.sh:557
+#: lib/install-gnome.sh:580
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "E hoʻonohonoho i nā pōkole GNOME no %s"
 
-#: lib/install-kde.sh:327
+#: lib/install-kde.sh:339
 #, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Hoʻonohonoho i nā pōkole KDE Plasma no %s"
 
-#: lib/install-cinnamon.sh:268
+#: lib/install-cinnamon.sh:281
 #, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "E hoʻonohonoho i nā pōkole Cinnamon no %s..."
 
-#: lib/install-lxqt.sh:572
+#: lib/install-lxqt.sh:361
 #, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "E hoʻonohonoho i nā pōkole LXQt Global Keys no %s..."
 
-#: lib/install-mate.sh:192
+#: lib/install-mate.sh:198
 #, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "E hoʻonohonoho i nā pōkole MATE no %s..."
 
-#: lib/install-xfce.sh:171
+#: lib/install-xfce.sh:177
 #, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "E hoʻonohonoho i nā pōkole XFCE no %s..."
@@ -146,52 +146,52 @@ msgstr "E hoʻonohonoho i nā pōkole XFCE no %s..."
 msgid "Current display layout"
 msgstr "Hoʻolālā hōʻike o kēia manawa"
 
-#: lib/asus-display-mutter.sh:146
+#: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "ʻano hōʻike"
 
-#: lib/install-selection.sh:188
+#: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "E hoʻokomo i nā helu a i ʻole nā inoa, i hoʻokaʻawale ʻia e nā koma."
 
-#: bin/asus-fan-toggle.sh:229
+#: bin/asus-fan-toggle.sh:248
 msgid "Fan profile"
 msgstr "Hōʻike pā"
 
-#: lib/install-gnome.sh:514
+#: lib/install-gnome.sh:537
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Hoʻokomo ʻia ka hoʻonui ʻia ʻo GNOME ASUS Window Swap."
 
-#: lib/install-gnome.sh:565
+#: lib/install-gnome.sh:588
 msgid "GNOME shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā pōkole GNOME."
 
-#: lib/install-shared.sh:111
+#: lib/install-shared.sh:123
 msgid "Hardware features for your Linux desktop"
 msgstr "Nā hiʻohiʻona paʻa no kāu papapihi Linux"
 
-#: install.sh:302
+#: install.sh:305
 msgid "Install scripts and services"
 msgstr "E hoʻouka i nā palapala a me nā lawelawe"
 
-#: lib/install-os-detection.sh:565
+#: lib/install-os-detection.sh:584
 msgid "Install system dependencies"
 msgstr "E hoʻouka i nā mea hilinaʻi ʻōnaehana"
 
-#: lib/install-selection-tui.sh:147
+#: lib/install-selection-tui.sh:151
 msgid "Installation cancelled by user."
 msgstr "Hoʻopau ʻia ke kau ʻana e ka mea hoʻohana."
 
-#: install.sh:307
+#: install.sh:310
 msgid "Installation complete."
 msgstr "Paʻa ka hoʻokomo ʻana."
 
-#: bin/asus_install_selection_tui.py:526
+#: bin/asus_install_selection_tui.py:516
 #, python-format
 msgid "Installing ASUS ZenBook Linux Tools %s."
 msgstr "Ke hoʻokomo nei i nā mea hana ASUS ZenBook Linux %s."
 
-#: lib/install-selection.sh:169
+#: lib/install-selection.sh:175
 msgid ""
 "Installs the WMI hotkey daemon for ScreenPad brightness, fan Quiet/Balanced/"
 "Performance, camera privacy, and window swap across monitors."
@@ -200,7 +200,7 @@ msgstr ""
 "Balanced/Performance, ka pilikino kāmela, a me ka hoʻololi puka ma waena o "
 "nā monitor."
 
-#: lib/install-selection.sh:173
+#: lib/install-selection.sh:179
 msgid ""
 "Installs the speaker amplifier fix and a suspend/resume hook so supported "
 "ZenBook audio recovers after boot and after sleep."
@@ -209,7 +209,7 @@ msgstr ""
 "hiki ai i ke kani ZenBook i kākoʻo ʻia ke ola hou ma hope o ka boot a ma "
 "hope o ka hiamoe."
 
-#: lib/install-selection.sh:171
+#: lib/install-selection.sh:177
 msgid ""
 "Installs the touchpad Share gesture listener so a top-left corner tap opens "
 "your desktop screenshot tool (GNOME, Spectacle, and peers)."
@@ -218,7 +218,7 @@ msgstr ""
 "ke kihi hema luna i kāu mea hana screenshot desktop (GNOME, Spectacle, a me "
 "nā hoa)."
 
-#: lib/install-selection.sh:197
+#: lib/install-selection.sh:205
 #, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
@@ -227,15 +227,15 @@ msgstr ""
 "Koho hewa: %s. E hoʻokomo i nā helu (1,2,3,4), nā inoa ʻāpana, a i ʻole all, "
 "a i ʻole none."
 
-#: lib/install-kde.sh:309
+#: lib/install-kde.sh:321
 msgid "KDE Plasma shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā pōkole KDE Plasma."
 
-#: lib/install-lxqt.sh:586
+#: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys i hoʻonohonoho ʻia."
 
-#: lib/install-mate.sh:209
+#: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā pōkole MATE."
 
@@ -244,57 +244,57 @@ msgstr "Hoʻonohonoho ʻia nā pōkole MATE."
 msgid "Main display"
 msgstr "Hōʻike nui"
 
-#: lib/asus-display-mutter.sh:81
+#: lib/asus-display-mutter.sh:82
 msgid "Main display only"
 msgstr "Hōʻike nui wale nō"
 
-#: bin/asus-fan-toggle.sh:230
+#: bin/asus-fan-toggle.sh:249
 #, sh-format
 msgid "Mode: %s"
 msgstr "Ke ano: %s"
 
-#: install.sh:281
+#: install.sh:284
 msgid "No components were selected. Nothing was installed."
 msgstr "ʻAʻohe mea i koho ʻia. ʻAʻole i hoʻokomo ʻia kekahi mea."
 
-#: bin/asus-screenpad-toggle.sh:64
+#: bin/asus-screenpad-toggle.sh:67
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Paʻa"
 
-#: bin/asus-screenpad-toggle.sh:68
+#: bin/asus-screenpad-toggle.sh:71
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Ma ka"
 
-#: bin/asus-fan-toggle.sh:94
+#: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Hana (Hoʻonui)"
 
-#: lib/install-selection.sh:190
+#: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr ""
 "E kaomi iā Enter e hoʻokomo i nā ʻāpana āpau i manaʻo ʻia, a i ʻole "
 "ekikokiko iā 'all' a i ʻole 'none'."
 
-#: bin/asus-fan-toggle.sh:95
+#: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Hamau (Silent)"
 
-#: bin/asus-screenpad-toggle.sh:72
+#: bin/asus-screenpad-toggle.sh:75
 msgid "ScreenPad backlight"
 msgstr "Kukui hope pale pale"
 
-#: lib/asus-screenpad.sh:456
+#: lib/asus-screenpad.sh:530
 msgid "ScreenPad brightness"
 msgstr "Olinolino pale pale"
 
-#: lib/asus-display-mutter.sh:82
+#: lib/asus-display-mutter.sh:83
 msgid "ScreenPad only"
 msgstr "ScreenPad wale nō"
 
-#: bin/asus_install_selection_tui.py:528
+#: bin/asus_install_selection_tui.py:518
 #, python-format
 msgid ""
 "Select only the components you use. Unselected services and shortcuts will "
@@ -303,13 +303,13 @@ msgstr ""
 "E koho wale i nā ʻāpana āu e hoʻohana ai. ʻAʻole e hoʻokomo ʻia nā lawelawe "
 "i koho ʻole ʻia a me nā pōkole."
 
-#: lib/install-selection.sh:164
+#: lib/install-selection.sh:170
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "E koho wale i ka mea āu e hoʻohana ai e pale aku i nā lawelawe pono ʻole a "
 "me nā pōkole."
 
-#: lib/install-gnome.sh:333
+#: lib/install-gnome.sh:348
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -317,29 +317,29 @@ msgstr ""
 "Hoʻopaʻa ʻia nā ʻaoʻao pōkole no Print/Super-Shift-s, XF86Launch1/XF86Tools, "
 "a me XF86Display (F8 waiho ʻole ʻia)."
 
-#: lib/install-components.sh:543
+#: lib/install-components.sh:439
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Hoʻokomo ʻia ka hoʻoponopono leo me ka makau hoʻomaha a hoʻomau."
 
-#: lib/install-selection-tui.sh:25
+#: lib/install-selection-tui.sh:26
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Koho ʻo Space i kahi ʻāpana. Hōʻoia ʻo Enter. Hoʻopau ʻo Esc."
 
-#: lib/install-selection.sh:186
+#: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "ʻAno koho kikokikona."
 
-#: lib/install-selection.sh:177
+#: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
 msgstr "Ke hahai nei ka ʻōlelo interface i kāu kau pākaukau."
 
-#: lib/install-os-detection.sh:566
+#: lib/install-os-detection.sh:585
 msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr ""
 "Hiki ke lawe i kekahi mau minuke i ka wā e hoʻoili a hoʻokomo ʻia nā pūʻolo."
 
-#: lib/install-components.sh:425
+#: lib/install-components.sh:317
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -347,26 +347,26 @@ msgstr ""
 "Hoʻokomo ʻia ʻo Touchpad Share gesture listener (ʻaʻole i hōʻoia ʻia ke "
 "kūlana hana ma kēia kaiapuni)."
 
-#: lib/install-components.sh:420
+#: lib/install-components.sh:312
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Hoʻokomo ʻia ʻo Touchpad Share gesture listener a paʻa."
 
-#: lib/install-components.sh:68
+#: lib/install-components.sh:98
 msgid ""
 "WMI Hotkey daemon installed (active state not verified in this environment)."
 msgstr ""
 "Ua hoʻokomo ʻia ka daemon WMI Hotkey (ʻaʻole i hōʻoia ʻia ke kūlana hana ma "
 "kēia kaiapuni)."
 
-#: lib/install-components.sh:63
+#: lib/install-components.sh:93
 msgid "WMI Hotkey daemon installed and active."
 msgstr "Ua hoʻokomo ʻia ka daemon WMI Hotkey a ua hana."
 
-#: lib/install-selection.sh:161
+#: lib/install-selection.sh:167
 msgid "Why this dialog?"
 msgstr "No ke aha kēia kamaʻilio?"
 
-#: lib/install-xfce.sh:186
+#: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā pōkole XFCE."
 
