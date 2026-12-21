@@ -10,7 +10,7 @@ from collections import deque
 
 from asus_telemetry_config import load_settings
 from asus_telemetry_errors import create_client, error_event
-from asus_telemetry_transport import LogTransport
+from asus_telemetry_transport import create_transport
 
 _LOG = logging.getLogger(__name__)
 _STATE = {"active": None}
@@ -26,12 +26,12 @@ class Telemetry(logging.Handler):
     def __init__(self, settings):
         super().__init__(level=logging.WARNING)
         self.settings = settings
-        self.logs = LogTransport(settings) if settings.endpoint else None
-        self.errors = create_client(settings)
         self.seen = deque(maxlen=64)
         self.budget = {}
         self.lifecycle = {"finished": False, "window": time.monotonic()}
         self.guard = threading.Lock()
+        self.logs = create_transport(settings)
+        self.errors = create_client(settings)
 
     def allowed(self, key):
         """At most 60 events/minute and three repeats per error stage/class."""

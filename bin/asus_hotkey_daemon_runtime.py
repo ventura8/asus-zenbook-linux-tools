@@ -94,9 +94,11 @@ def _exec_script(script_path, script_args=None):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-        report_helper(script_path, "failed" if result.returncode else "success", started)
+        outcome = "success"
         if result.returncode:
+            outcome = "failed"
             _logger.warning("Helper script exited with status %d: %s", result.returncode, script_path)
+        report_helper(script_path, outcome, started)
     except subprocess.TimeoutExpired:
         report_helper(script_path, "timeout", started)
         _logger.warning("Helper script timed out after 5 s: %s", script_path)

@@ -215,6 +215,15 @@ class TestReleasePackageBuilders(unittest.TestCase):
         self.assertIn("zypper --non-interactive install --allow-unsigned-rpm", text)
         self.assertIn("python313-evdev", text)
 
+    def test_tumbleweed_release_container_upgrades_before_install(self) -> None:
+        """Pinned bases must align with rolling repositories before adding RPM tooling."""
+        text = _BUILDER.read_text(encoding="utf-8")
+        refresh = text.index("zypper --non-interactive refresh")
+        upgrade = text.index("zypper --non-interactive dup --no-recommends", refresh)
+        install = text.index("zypper --non-interactive install", refresh)
+        self.assertLess(refresh, upgrade)
+        self.assertLess(upgrade, install)
+
     def test_builder_reports_release_failure_not_unknown_kind(self) -> None:
         """Failed portable builds must not fall through to Unknown package kind."""
         text = _BUILDER.read_text(encoding="utf-8")

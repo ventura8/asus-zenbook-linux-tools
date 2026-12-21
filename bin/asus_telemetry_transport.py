@@ -10,6 +10,17 @@ from urllib.parse import urlsplit
 _LOG = logging.getLogger(__name__)
 
 
+def create_transport(settings):
+    """An unavailable worker disables Logs independently from error reporting."""
+    if not settings.endpoint:
+        return None
+    try:
+        return LogTransport(settings)
+    except (RuntimeError, OSError):
+        _LOG.error("Better Stack Logs unavailable: background worker could not start")
+        return None
+
+
 class LogTransport:
     """Drop overload instead of blocking hardware input or accumulating on disk."""
 

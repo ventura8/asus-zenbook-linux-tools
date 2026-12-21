@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from bin.asus_telemetry_config import Settings
-from bin.asus_telemetry_transport import LogTransport
+from bin.asus_telemetry_transport import LogTransport, create_transport
 
 SETTINGS = Settings("verification", "1.0.13", "https://s1.eu.betterstackdata.com", "secret")
 
@@ -91,3 +91,17 @@ class LogTransportTests(unittest.TestCase):
             finally:
                 release.set()
                 transport.close()
+
+
+class LogStartupTests(unittest.TestCase):
+    """Failure to allocate a background worker must not abort hardware startup."""
+
+    def test_worker_start_failure_is_reported_locally(self):
+        """Use the real transport with only the threading boundary failing."""
+        with (
+            patch.object(threading.Thread, "start", side_effect=RuntimeError("private detail")),
+            self.assertLogs("bin.asus_telemetry_transport", level="ERROR") as captured,
+        ):
+            self.assertIsNone(create_transport(SETTINGS))
+        self.assertNotIn("private", str(captured.output))
+        self.assertIsNone(create_transport(Settings("hotkey", "1.0.13")))

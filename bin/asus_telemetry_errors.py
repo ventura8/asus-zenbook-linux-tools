@@ -61,7 +61,7 @@ def create_client(settings):
             shutdown_timeout=2,
             transport_queue_size=64,
         )
-    except (ImportError, ValueError, TypeError):
+    except (ImportError, ValueError, TypeError, RuntimeError, OSError):
         _LOG.error("Better Stack Errors unavailable: install a supported sentry-sdk and check configuration")
         return None
 

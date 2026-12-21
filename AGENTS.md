@@ -2222,5 +2222,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 - Only fixed event/feature/outcome catalogs and numeric timings leave the device. Never serialize input events, log arguments,
   exception text, locals, user paths, host identity or screenshot content. Preserve safe exception type, errno and frame locations.
 - Hardware event paths only enqueue telemetry; network I/O runs on bounded workers. Keep bounded queue, retry and shutdown budgets.
+- Transport or SDK startup failures must remain local diagnostics and never prevent hardware daemons from starting.
 - Verify both ingestion destinations independently before release. Missing laptop telemetry is not a service outage.
 - Maintain `docs/OBSERVABILITY.md` and the telemetry contract/network tests when changing schemas or reporting behavior.
+
+Tumbleweed release containers run `zypper dup --no-recommends` after refresh, before installing dependencies.
+A pinned base image and live rolling repositories otherwise mix incompatible RPM/Lua libraries.
