@@ -1,11 +1,13 @@
 """Network boundary tests for bounded delivery, backoff and shutdown."""
 
 import http.client
+import json
 import threading
 import unittest
 from unittest.mock import MagicMock, patch
 
 from bin.asus_telemetry_config import Settings
+from bin.asus_telemetry_errors import create_client
 from bin.asus_telemetry_transport import LogTransport, create_transport
 
 SETTINGS = Settings("verification", "1.0.13", "https://s1.eu.betterstackdata.com", "secret")
@@ -105,3 +107,70 @@ class LogStartupTests(unittest.TestCase):
             self.assertIsNone(create_transport(SETTINGS))
         self.assertNotIn("private", str(captured.output))
         self.assertIsNone(create_transport(Settings("hotkey", "1.0.13")))
+
+
+class PublicDsnTests(unittest.TestCase):
+    """Default reporting works without a private Logs token or optional SDK."""
+
+    def test_structured_logs_preserve_numeric_types_without_error_items(self):
+        """The actual worker emits protocol-valid analytics and accepts HTTP 200."""
+        settings = Settings("verification", "1.0.13", dsn="https://public@s1.eu.betterstackdata.com/1")
+        event = {"dt": 123.5, "message": "helper.completed", "duration_ms": 12.5, "schema_version": 1, "component": "verification"}
+        connection = MagicMock()
+        connection.getresponse.return_value.status = 200
+        with patch.object(http.client, "HTTPSConnection", return_value=connection):
+            transport = create_transport(settings)
+            self.assertTrue(transport.submit(event))
+            transport.pending.join()
+            transport.close()
+        self.assertEqual(transport.delivered, 1)
+        method, path, body, headers = connection.request.call_args.args
+        self.assertEqual((method, path), ("POST", "/api/1/envelope/"))
+        self.assertNotIn("Authorization", headers)
+        self.assertIn("sentry_key=public", headers["X-Sentry-Auth"])
+        _, item, payload = body.splitlines()
+        self.assertEqual(json.loads(item)["type"], "log")
+        self.assertEqual(json.loads(item)["length"], len(payload))
+        log = json.loads(payload)["items"][0]
+        self.assertEqual(log["attributes"]["duration_ms"], {"type": "double", "value": 12.5})
+        self.assertEqual(log["attributes"]["schema_version"], {"type": "integer", "value": 1})
+        self.assertEqual(log["attributes"]["component"], {"type": "string", "value": "verification"})
+        self.assertEqual(log["body"], "helper.completed")
+
+    def test_optional_sdk_absence_uses_independent_error_envelope(self):
+        """A custom Logs source cannot redirect fallback errors or leak its token."""
+        settings = Settings("verification", "1.0.13", SETTINGS.endpoint, SETTINGS.token, "https://public@s1.eu.betterstackdata.com/1")
+        connection = MagicMock()
+        connection.getresponse.return_value.status = 200
+        with (
+            patch("bin.asus_telemetry_errors.importlib.import_module", side_effect=ImportError),
+            patch.object(http.client, "HTTPSConnection", return_value=connection),
+        ):
+            client = create_client(settings)
+            self.assertTrue(client.capture_event({"message": "verification.failed", "level": "error"}))
+            client.pending.join()
+            client.close(timeout=2)
+        _, path, body, headers = connection.request.call_args.args
+        self.assertEqual(path, "/api/1/envelope/")
+        self.assertNotIn("Authorization", headers)
+        self.assertNotIn(b"secret", body)
+        envelope, item, payload = [json.loads(line) for line in body.splitlines()]
+        self.assertEqual(item["type"], "event")
+        self.assertEqual(envelope["event_id"], payload["event_id"])
+        self.assertEqual(payload["environment"], "verification")
+        self.assertEqual(payload["platform"], "python")
+
+    def test_logs_can_be_disabled_while_errors_remain_configured(self):
+        """Disabling one channel must not silently restore its public default."""
+        settings = Settings("hotkey", "1.0.13", dsn="https://public@s1.eu.betterstackdata.com/1", logs_enabled=False)
+        self.assertIsNone(create_transport(settings))
+
+    def test_fallback_worker_failure_does_not_break_hardware_startup(self):
+        """No SDK and no worker remains a visible local failure, not a daemon crash."""
+        with (
+            patch("bin.asus_telemetry_errors.importlib.import_module", side_effect=ImportError),
+            patch.object(threading.Thread, "start", side_effect=RuntimeError("private detail")),
+            self.assertLogs("bin.asus_telemetry_errors", level="ERROR") as captured,
+        ):
+            self.assertIsNone(create_client(Settings("hotkey", "1.0.13", dsn="https://public@s1.eu.betterstackdata.com/1")))
+        self.assertNotIn("private", str(captured.output))

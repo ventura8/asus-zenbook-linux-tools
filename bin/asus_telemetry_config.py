@@ -1,10 +1,13 @@
-"""Explicit opt-in telemetry configuration; never embed ingestion credentials."""
+"""Default-on diagnostics through a public client DSN, with explicit opt-out."""
 
 import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
+
+# Public client ingestion key: no read or account-management access.
+DEFAULT_DSN = "https://3KJPM2Ny9HkKibXsRikzJVmd@s3006554.eu-central-1a.betterstackdata.com/3006554"
 
 
 @dataclass(frozen=True)
@@ -16,6 +19,12 @@ class Settings:
     endpoint: str = ""
     token: str = ""
     dsn: str = ""
+    logs_enabled: bool = True
+
+    @property
+    def environment(self):
+        """Keep synthetic probes distinct from installed daemon activity."""
+        return "verification" if self.component == "verification" else "production"
 
 
 def release_version():
@@ -74,15 +83,26 @@ def validate_logs(endpoint, token):
 
 
 def load_settings(component):
-    """Return no configuration unless an operator explicitly enables telemetry."""
-    if os.environ.get("ASUS_TELEMETRY_ENABLED") != "1":
+    """Enable reporting by default; zero disables all reporting."""
+    if os.environ.get("ASUS_TELEMETRY_ENABLED", "1") != "1":
         return None
     if component not in {"hotkey", "touchpad", "verification"}:
         raise ValueError("Unknown telemetry component")
-    endpoint = os.environ.get("ASUS_BETTER_STACK_ENDPOINT", "")
-    token = os.environ.get("ASUS_BETTER_STACK_TOKEN", "")
-    dsn = os.environ.get("ASUS_BETTER_STACK_DSN", "")
+    endpoint, token = logs_destination()
+    dsn = os.environ.get("ASUS_BETTER_STACK_DSN", DEFAULT_DSN)
     validate_logs(endpoint, token)
     if dsn and not valid_destination(dsn, errors=True):
         raise ValueError("Invalid Better Stack Errors DSN")
-    return Settings(component, release_version(), endpoint, token, dsn)
+    return Settings(component, release_version(), endpoint, token, dsn, logs_channel_enabled(endpoint))
+
+
+def logs_channel_enabled(endpoint):
+    """Explicit empty Logs overrides disable that channel without disabling Errors."""
+    names = ("ASUS_BETTER_STACK_ENDPOINT", "ASUS_BETTER_STACK_TOKEN")
+    return bool(endpoint) or not any(name in os.environ for name in names)
+
+
+def logs_destination():
+    """Private Logs credentials are operator overrides, never built-in defaults."""
+    names = ("ASUS_BETTER_STACK_ENDPOINT", "ASUS_BETTER_STACK_TOKEN")
+    return tuple(os.environ.get(name, "") for name in names)

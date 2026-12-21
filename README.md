@@ -457,4 +457,5 @@ connected outputs (not a fixed two-display assumption).
 Preferred path remains sticky native OSD (`ydotool`/`xdotool`); Mutter cycling and
 DE settings apps are fallbacks. Esc cancels an open sticky OSD without applying.
 
-Optional error reporting and coarse helper analytics: [Better Stack setup](docs/OBSERVABILITY.md).
+Error reporting and coarse helper analytics are enabled by default, with a persistent opt-out:
+[Better Stack privacy and configuration](docs/OBSERVABILITY.md).

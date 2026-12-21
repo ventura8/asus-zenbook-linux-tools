@@ -5,6 +5,8 @@ import json
 import logging
 import queue
 import threading
+import time
+import uuid
 from urllib.parse import urlsplit
 
 _LOG = logging.getLogger(__name__)
@@ -12,13 +14,73 @@ _LOG = logging.getLogger(__name__)
 
 def create_transport(settings):
     """An unavailable worker disables Logs independently from error reporting."""
-    if not settings.endpoint:
+    if not settings.logs_enabled or not (settings.endpoint or settings.dsn):
         return None
     try:
         return LogTransport(settings)
     except (RuntimeError, OSError):
         _LOG.error("Better Stack Logs unavailable: background worker could not start")
         return None
+
+
+def encode_json(value):
+    """Use UTF-8 bytes for exact envelope lengths and reject non-finite numbers."""
+    return json.dumps(value, separators=(",", ":"), allow_nan=False).encode()
+
+
+def log_envelope(settings, event):
+    """Send analytics as structured logs, never as error issues."""
+    types = {str: "string", int: "integer", float: "double"}
+    attributes = {key: {"type": types[type(value)], "value": value} for key, value in event.items() if key not in {"dt", "message"}}
+    payload = encode_json(
+        {
+            "items": [
+                {
+                    "timestamp": event["dt"],
+                    "trace_id": uuid.uuid4().hex,
+                    "level": "info",
+                    "body": event["message"],
+                    "attributes": attributes,
+                }
+            ]
+        }
+    )
+    header = {"type": "log", "item_count": 1, "content_type": "application/vnd.sentry.items.log+json", "length": len(payload)}
+    return envelope(settings.dsn, payload, header)
+
+
+def envelope(dsn, payload, header, event_id=None):
+    """Frame one item without adding host, user or SDK context."""
+    return b"\n".join((encode_json({"event_id": event_id or uuid.uuid4().hex, "dsn": dsn}), encode_json(header), payload, b""))
+
+
+def envelope_request(dsn, body):
+    """Use only the public key for the application's Sentry-compatible endpoint."""
+    parsed = urlsplit(dsn)
+    return (
+        parsed.hostname,
+        f"/api{parsed.path}/envelope/",
+        body,
+        {
+            "Content-Type": "application/x-sentry-envelope",
+            "X-Sentry-Auth": f"Sentry sentry_version=7, sentry_key={parsed.username}",
+        },
+    )
+
+
+def log_request(settings, event):
+    """Prefer an explicit private Logs destination; otherwise use the public DSN."""
+    if settings.endpoint:
+        return (
+            urlsplit(settings.endpoint).hostname,
+            "/",
+            encode_json(event),
+            {
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {settings.token}",
+            },
+        )
+    return envelope_request(settings.dsn, log_envelope(settings, event))
 
 
 class LogTransport:
@@ -47,31 +109,30 @@ class LogTransport:
 
     def post(self, event):
         """Use a fixed two-second timeout and never follow HTTP redirects."""
-        host = urlsplit(self.settings.endpoint).hostname
+        host, path, body, headers = self.request(event)
         connection = http.client.HTTPSConnection(host, timeout=2)
         try:
-            connection.request(
-                "POST",
-                "/",
-                json.dumps(event, allow_nan=False).encode(),
-                {"Content-Type": "application/json", "Authorization": f"Bearer {self.settings.token}"},
-            )
+            connection.request("POST", path, body, headers)
             return connection.getresponse().status
         finally:
             connection.close()
+
+    def request(self, event):
+        """Build the selected analytics protocol without changing worker behavior."""
+        return log_request(self.settings, event)
 
     def deliver(self, event):
         """Retry transient failures at most twice, with interruptible backoff."""
         for attempt in range(3):
             status = self.attempt(event)
-            if status == 202:
+            if status in (200, 202):
                 self.delivered += 1
                 return
             if not self.retry(status, attempt):
                 break
         self.failed += 1
         if self.failed == 1:
-            _LOG.warning("Better Stack Logs delivery failed; see telemetry counters")
+            _LOG.warning("Better Stack delivery failed; see telemetry counters")
 
     def attempt(self, event):
         """Map network failures onto the same bounded server-error retry policy."""
@@ -100,7 +161,23 @@ class LogTransport:
             finally:
                 self.pending.task_done()
 
-    def close(self):
+    def close(self, timeout=2):
         """Bound shutdown waiting even when the network is unavailable."""
         self.stopping.set()
-        self.worker.join(timeout=2)
+        self.worker.join(timeout=min(timeout, 2))
+
+
+class ErrorTransport(LogTransport):
+    """Dependency-free error fallback using the same bounded HTTPS worker."""
+
+    def capture_event(self, event):
+        """Add protocol metadata to an already sanitized diagnostic event."""
+        packet = {**event, "event_id": uuid.uuid4().hex, "timestamp": time.time(), "platform": "python"}
+        packet["environment"] = self.settings.environment
+        return self.submit(packet)
+
+    def request(self, event):
+        """Errors always use the DSN, even when analytics uses a custom Logs source."""
+        payload = encode_json(event)
+        body = envelope(self.settings.dsn, payload, {"type": "event", "length": len(payload)}, event["event_id"])
+        return envelope_request(self.settings.dsn, body)

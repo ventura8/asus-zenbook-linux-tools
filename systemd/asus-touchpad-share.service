@@ -10,7 +10,7 @@ Type=simple
 # NoNewPrivileges and ProtectSystem=full/strict break runuser (pam_keyinit).
 User=root
 Environment=PYTHONDONTWRITEBYTECODE=1
-# Operator opt-in; file must be root-owned and mode 0600.
+# Optional opt-out and destination overrides; root-owned, mode 0600.
 EnvironmentFile=-/etc/asus-zenbook-linux-tools/telemetry.env
 ExecStart=/usr/local/bin/asus-touchpad-share.py
 Restart=always

@@ -2216,8 +2216,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 
 ## Better Stack telemetry
 
-- Telemetry is operator opt-in through the root-owned `telemetry.env` EnvironmentFile; never embed tokens or team API credentials.
-- Errors use an isolated Sentry SDK client; analytics use separate HTTPS Logs ingestion. Never send successful events to Errors.
+- Telemetry uses a public client DSN by default without setup; `ASUS_TELEMETRY_ENABLED=0` disables both clients.
+- Keep overrides in the root-owned `telemetry.env` EnvironmentFile. Never embed private Logs tokens or team API credentials.
+- Errors use an isolated SDK with a stdlib fallback; default analytics use DSN log envelopes. Never send successful events to Errors.
 - Helper completion emits analytics only; its existing warning supplies the error report. Do not report the same failure twice.
 - Keep `asus_telemetry*` in both component deployment lists and the uninstall manifest. Native payload staging copies these modules.
 - Only fixed event/feature/outcome catalogs and numeric timings leave the device. Never serialize input events, log arguments,

@@ -1,4 +1,4 @@
-"""Opt-in failure diagnostics and coarse outcomes, isolated from input events."""
+"""Default-on failure diagnostics and coarse outcomes, isolated from input events."""
 
 import functools
 import logging
@@ -132,7 +132,7 @@ def report_helper(path, outcome, started):
 
 
 def start(component):
-    """Invalid opt-in configuration is visible locally but cannot break hardware."""
+    """Invalid telemetry configuration is visible locally but cannot break hardware."""
     try:
         settings = load_settings(component)
         return Telemetry(settings) if settings else None

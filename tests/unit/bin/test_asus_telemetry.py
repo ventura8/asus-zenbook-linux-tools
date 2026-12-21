@@ -1,4 +1,4 @@
-"""Privacy, opt-in and lifetime contracts for hardware telemetry."""
+"""Privacy, opt-out and lifetime contracts for hardware telemetry."""
 
 import http.client
 import logging
@@ -29,10 +29,14 @@ class RecordingTransport(sentry_sdk.transport.Transport):
 class TelemetryContractsTests(unittest.TestCase):
     """Exercise the real reporter with only network and environment boundaries replaced."""
 
-    def test_opt_in_and_destination_validation(self):
-        """No credentials or destinations can silently enable reporting."""
+    def test_default_on_and_destination_validation(self):
+        """Reporting is enabled without an opt-in flag; destinations remain validated."""
         with patch.dict(os.environ, {}, clear=True):
-            self.assertIsNone(load_settings("hotkey"))
+            settings = load_settings("hotkey")
+            self.assertEqual(settings.component, "hotkey")
+            self.assertTrue(valid_destination(settings.dsn, errors=True))
+            self.assertEqual(settings.token, "")
+            self.assertTrue(settings.logs_enabled)
         with patch.dict(os.environ, {"ASUS_TELEMETRY_ENABLED": "1"}, clear=True):
             self.assertEqual(load_settings("hotkey").component, "hotkey")
             with self.assertRaises(ValueError):
@@ -47,6 +51,16 @@ class TelemetryContractsTests(unittest.TestCase):
             self.assertFalse(valid_destination(value), value)
         self.assertTrue(valid_destination("https://s1.eu.betterstackdata.com"))
         self.assertTrue(valid_destination("https://abc@s1.eu.betterstackdata.com/1", errors=True))
+
+    def test_explicit_destination_overrides_and_disabling(self):
+        """Operators can disable either destination without restoring defaults."""
+        fields = {"ASUS_BETTER_STACK_ENDPOINT": "", "ASUS_BETTER_STACK_TOKEN": "", "ASUS_BETTER_STACK_DSN": ""}
+        with patch.dict(os.environ, fields, clear=True):
+            settings = load_settings("hotkey")
+            self.assertEqual((settings.endpoint, settings.token, settings.dsn), ("", "", ""))
+            self.assertFalse(settings.logs_enabled)
+        with patch.dict(os.environ, {"ASUS_TELEMETRY_ENABLED": "0", "ASUS_BETTER_STACK_DSN": "invalid"}, clear=True):
+            self.assertIsNone(load_settings("hotkey"))
 
     def test_partial_or_invalid_config_fails_locally(self):
         """No token contents appear in configuration diagnostics."""
@@ -100,6 +114,7 @@ class TelemetryContractsTests(unittest.TestCase):
         payload = transport.envelopes[0].items[0].get_event()
         self.assertNotIn("secret", str(payload))
         self.assertNotIn("server_name", payload)
+        self.assertEqual(payload["environment"], "verification")
         location = logging.LogRecord(
             "asus_hotkey_daemon", logging.WARNING, "/home/private/asus_hotkey_daemon.py", 9, "%s", ("secret",), None, func="main"
         )
@@ -126,9 +141,10 @@ class TelemetryContractsTests(unittest.TestCase):
     def test_disabled_wrapper_preserves_return_and_hooks(self):
         """Disabled reporting does not allocate a reporter or alter thread hooks."""
         original = threading.excepthook
-        with patch.dict(os.environ, {}, clear=True):
+        with patch.dict(os.environ, {"ASUS_TELEMETRY_ENABLED": "0"}, clear=True), patch.object(telemetry, "Telemetry") as reporter:
             wrapped = telemetry.observed_daemon("hotkey")(lambda: 7)
             self.assertEqual(wrapped(), 7)
+            reporter.assert_not_called()
         self.assertIs(threading.excepthook, original)
 
     def test_enabled_wrapper_restores_hooks_and_exit_status(self):
@@ -139,10 +155,10 @@ class TelemetryContractsTests(unittest.TestCase):
             def fail(failure=error):
                 raise failure
 
-            with patch.dict(os.environ, {"ASUS_TELEMETRY_ENABLED": "1"}, clear=True), self.assertRaises(type(error)):
+            with patch.object(telemetry, "load_settings", return_value=Settings("hotkey", "1.0.13")), self.assertRaises(type(error)):
                 telemetry.observed_daemon("hotkey")(fail)()
             self.assertIs(threading.excepthook, original)
-        with patch.dict(os.environ, {"ASUS_TELEMETRY_ENABLED": "1"}, clear=True):
+        with patch.object(telemetry, "load_settings", return_value=Settings("hotkey", "1.0.13")):
             self.assertEqual(telemetry.observed_daemon("hotkey")(lambda: 9)(), 9)
 
     def test_warning_filter_does_not_format_sensitive_arguments(self):
@@ -216,7 +232,7 @@ class TelemetryLoggingTests(unittest.TestCase):
         original_level = root.level
         root.handlers = []
         try:
-            with patch.dict(os.environ, {"ASUS_TELEMETRY_ENABLED": "1"}, clear=True):
+            with patch.object(telemetry, "load_settings", return_value=Settings("hotkey", "1.0.13")):
                 telemetry.observed_daemon("hotkey")(lambda: None)()
             self.assertTrue(any(isinstance(handler, logging.StreamHandler) for handler in root.handlers))
         finally:

@@ -13,7 +13,7 @@ Type=simple
 # helper scripts that write sysfs nodes owned by root (leds, asus-wmi).
 User=root
 Environment=PYTHONDONTWRITEBYTECODE=1
-# Operator opt-in; file must be root-owned and mode 0600.
+# Optional opt-out and destination overrides; root-owned, mode 0600.
 EnvironmentFile=-/etc/asus-zenbook-linux-tools/telemetry.env
 # Re-apply the last persisted ScreenPad brightness before the daemon starts
 # (the kernel driver resets it at boot). Best-effort: "-" ignores a missing

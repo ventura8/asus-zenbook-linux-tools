@@ -5,6 +5,8 @@ import logging
 import re
 import traceback
 
+from asus_telemetry_transport import ErrorTransport
+
 _LOG = logging.getLogger(__name__)
 
 
@@ -56,13 +58,24 @@ def create_client(settings):
             auto_enabling_integrations=False,
             before_send=scrub_event,
             release=settings.release,
-            environment="verification" if settings.component == "verification" else "production",
+            environment=settings.environment,
             server_name="asus-zenbook-linux-tools",
             shutdown_timeout=2,
             transport_queue_size=64,
         )
-    except (ImportError, ValueError, TypeError, RuntimeError, OSError):
+    except ImportError:
+        return fallback_client(settings)
+    except (ValueError, TypeError, RuntimeError, OSError):
         _LOG.error("Better Stack Errors unavailable: install a supported sentry-sdk and check configuration")
+        return None
+
+
+def fallback_client(settings):
+    """Keep default error reporting available without an optional distro SDK."""
+    try:
+        return ErrorTransport(settings)
+    except (RuntimeError, OSError):
+        _LOG.error("Better Stack Errors unavailable: background worker could not start")
         return None
 
 
@@ -72,6 +85,7 @@ def error_event(settings, stage, error=None, location=None):
         "level": "error",
         "message": stage,
         "release": settings.release,
+        "environment": settings.environment,
         "tags": {"component": settings.component, "stage": stage},
     }
     if location is not None:
