@@ -30,7 +30,12 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d chỉ hiển thị bên ngoài"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Giới hạn thấp hơn giúp pin bền lâu hơn."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Chế độ hiển thị ASUS"
 
@@ -43,15 +48,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Cài đặt ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Công cụ ASUS ZenBook Linux đã sẵn sàng để sử dụng."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Cài đặt ASUS ZenBook"
 
@@ -69,6 +74,21 @@ msgstr ""
 "Thêm các phím tắt Display Toggle, MyASUS Settings và Share cho GNOME, KDE "
 "Plasma, XFCE, LXQt, Cinnamon hoặc MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Sau 1 phút"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Sau 30 giây"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Sau 5 phút"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -78,13 +98,33 @@ msgstr "Tất cả màn hình (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Tất cả màn hình (Chính + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Ở 95 °C, quạt luôn chạy ở tốc độ tối đa."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Các thành phần có sẵn:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Đèn nền"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Cân bằng"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Pin"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Tình trạng pin"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -98,9 +138,24 @@ msgstr "Đã bật máy ảnh"
 msgid "Camera privacy"
 msgstr "Quyền riêng tư của máy ảnh"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Số chu kỳ sạc: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Giới hạn sạc"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Chọn thành phần"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Chọn mức làm mát theo nhiệt độ bộ xử lý"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -110,58 +165,94 @@ msgstr "Phím tắt quế được cấu hình."
 msgid "Components [default: all]:"
 msgstr "Thành phần [mặc định: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Định cấu hình phím tắt Gnome cho %s"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Định cấu hình phím tắt KDE Plasma cho %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Định cấu hình phím tắt Cinnamon cho %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Định cấu hình phím tắt LXQt Global Keys cho %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Định cấu hình phím tắt MATE cho %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Định cấu hình phím tắt XFCE cho %s..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Làm mát"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Bố cục hiển thị hiện tại"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Đường cong tùy chỉnh"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Chế độ hiển thị"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Màn hình, âm thanh, mạng và mọi thứ khác"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Sửa đường cong"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Nhập số hoặc tên thành phần, phân tách bằng dấu phẩy."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Hồ sơ người hâm mộ"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Tốc độ quạt"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Tốc độ tối đa"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Sạc đầy một lần"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Đã cài đặt tiện ích mở rộng Hoán đổi cửa sổ ASUS Gnome."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Các phím tắt Gnome được định cấu hình."
 
@@ -169,7 +260,12 @@ msgstr "Các phím tắt Gnome được định cấu hình."
 msgid "Hardware features for your Linux desktop"
 msgstr "Các tính năng phần cứng cho máy tính để bàn Linux của bạn"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Cao"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Cài đặt tập lệnh và dịch vụ"
 
@@ -181,9 +277,13 @@ msgstr "Cài đặt phụ thuộc hệ thống"
 msgid "Installation cancelled by user."
 msgstr "Người dùng đã hủy cài đặt."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Cài đặt hoàn tất."
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "Đã cập nhật các thành phần đã cài đặt."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -215,7 +315,7 @@ msgstr ""
 "công cụ chụp màn hình desktop (GNOME, Spectacle và tương tự)."
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -227,9 +327,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Đã định cấu hình các phím tắt KDE Plasma."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Bàn phím"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "Khóa toàn cầu LXQt được định cấu hình."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Thấp"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -244,28 +354,51 @@ msgstr "Màn hình chính"
 msgid "Main display only"
 msgstr "Chỉ hiển thị chính"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Trung bình"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "Chế độ: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Không bao giờ"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Không có thành phần nào được chọn. Không có gì được cài đặt."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Tắt"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Bật"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Hiệu năng"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Hiệu suất (Tăng cường)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Chế độ Hiệu năng cũng cho phép bộ xử lý tiêu thụ nhiều điện hơn, nên có thể "
+"nóng hơn."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -274,15 +407,35 @@ msgstr ""
 "Nhấn Enter để cài đặt tất cả thành phần được đề xuất, hoặc nhập 'all' hoặc "
 "'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Nhiệt độ bộ xử lý"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Yên tĩnh"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Im lặng (Im lặng)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Trở về giới hạn khi pin đầy hoặc sau 24 giờ."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Đèn nền ScreenPad"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Độ sáng của ScreenPad"
 
@@ -305,7 +458,12 @@ msgstr ""
 "Chỉ chọn những gì bạn sử dụng để tránh các dịch vụ và phím tắt không cần "
 "thiết."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Cài đặt không khả dụng"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -313,7 +471,7 @@ msgstr ""
 "Các phím tắt đã đăng ký cho Print/Super-Shift-s, XF86Launch1/XF86Tools và "
 "XF86Display (F8 không thay đổi)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Sửa lỗi âm thanh được cài đặt bằng móc tạm dừng và tiếp tục."
 
@@ -321,9 +479,34 @@ msgstr "Sửa lỗi âm thanh được cài đặt bằng móc tạm dừng và 
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space chọn một thành phần. Enter xác nhận. Esc hủy."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Bắt đầu ở (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Cài đặt hệ thống"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Không thể mở Cài đặt hệ thống."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Chế độ chọn văn bản."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Dịch vụ cài đặt ASUS không chạy."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Không thể áp dụng thay đổi."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -336,7 +519,7 @@ msgstr ""
 "Quá trình này có thể mất vài phút trong khi các gói được tải xuống và cài "
 "đặt."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -344,9 +527,14 @@ msgstr ""
 "Đã cài đặt trình nghe cử chỉ Chia sẻ bàn di chuột (trạng thái hoạt động chưa "
 "được xác minh trong môi trường này)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Trình nghe cử chỉ Chia sẻ bàn di chuột đã được cài đặt và hoạt động."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Tắt khi không gõ phím"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -366,6 +554,10 @@ msgstr "Tại sao lại có hộp thoại này?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Các phím tắt XFCE được định cấu hình."
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "Đã cài đặt Cài đặt ZenBook."
 
 #, sh-format
 #~ msgid ""

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Saved settings for the ZenBook settings service, written atomically."""
 
 from __future__ import annotations

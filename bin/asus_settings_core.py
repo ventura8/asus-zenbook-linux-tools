@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
 """Behaviour of the ZenBook settings service, independent of D-Bus."""
 
 from __future__ import annotations
 
 import logging
-import os
 import time
 from collections.abc import Callable
-from pathlib import Path
 
-from asus_fan_curve import CurveController, CurveError, validate_curve
+from asus_fan_curve import CurveError, validate_curve
+from asus_settings_follower import CurveFollower
 from asus_settings_hardware import Hardware, HardwareError
 from asus_settings_idle import KeyboardIdle
 from asus_settings_store import KEYBOARD_TIMEOUTS, SettingsStore
@@ -18,24 +16,10 @@ _logger = logging.getLogger("asus_settings_core")
 
 BATTERY_LIMITS = (60, 80, 100)
 FULL_CHARGE_SECONDS = 24 * 3600
-RUNTIME_DIR = "/run/asus-zenbook-settings"
 
 
 class InvalidRequest(ValueError):
     """The caller asked for a value outside the supported choices."""
-
-
-def curve_marker() -> Path:
-    """File that exists only while the curve is driving the fan."""
-    return Path(os.environ.get("ASUS_SETTINGS_RUNTIME_DIR") or RUNTIME_DIR) / "curve-active"
-
-
-def restore_automatic_fan(hardware: Hardware) -> None:
-    """After a crash, undo a full-speed override the curve left behind."""
-    marker = curve_marker()
-    if marker.exists():
-        hardware.set_automatic_fan()
-        marker.unlink(missing_ok=True)
 
 
 class SettingsCore:
@@ -51,11 +35,8 @@ class SettingsCore:
         self.hardware = hardware
         self.store = store
         self.saved = store.load()
-        self._monotonic = monotonic
         self._wall = wall
-        self._controller: CurveController | None = None
-        self._applied: tuple[int | None, int | None] | None = None
-        self._sensor_lost = False
+        self.fan = CurveFollower(hardware, monotonic)
         self.keyboard = KeyboardIdle(hardware, monotonic)
         self.keyboard.configure(self.saved.keyboard_timeout)
 
@@ -76,16 +57,16 @@ class SettingsCore:
 
     def _restore_curve(self) -> None:
         if self.saved.curve_enabled:
-            self._start_curve()
+            self._end_curve_when(not self.fan.start(self.saved.curve))
 
     def stop(self) -> None:
         """Give the fan back to the firmware before exiting."""
         self.keyboard.configure(0)
-        self._release_fan()
+        self.fan.release()
 
     def suspend(self) -> None:
         """Leave the firmware in charge while the laptop sleeps."""
-        self._release_fan()
+        self.fan.release()
 
     def resume(self) -> None:
         """Start the curve afresh; temperatures changed during sleep."""
@@ -94,77 +75,23 @@ class SettingsCore:
     @property
     def needs_ticks(self) -> bool:
         """Whether periodic work is pending."""
-        pending = (self._controller, self.saved.full_charge_until, self.keyboard.timeout or None)
-        return any(item is not None for item in pending)
+        return self.fan.active or bool(self.keyboard.timeout) or self.saved.full_charge_until is not None
 
     def tick(self) -> None:
         """Periodic work; failures end in the firmware's own fan control."""
-        if self._controller is not None:
-            self._tick_curve(self._controller)
+        if self.fan.active:
+            self._end_curve_when(not self.fan.tick())
         self.keyboard.tick()
         if self._full_charge_done():
             self._end_full_charge()
 
     # Curve -------------------------------------------------------------------
 
-    def _start_curve(self) -> None:
-        marker = curve_marker()
-        marker.parent.mkdir(parents=True, exist_ok=True)
-        marker.touch()
-        self._controller = CurveController(self.saved.curve)
-        self._applied = None
-        self._tick_curve(self._controller)
-
-    def _release_fan(self) -> None:
-        if self._controller is None:
-            return
-        self._controller = None
-        self._applied = None
-        self.hardware.set_automatic_fan()
-        curve_marker().unlink(missing_ok=True)
-
-    def _turn_curve_off(self) -> None:
-        self.saved.curve_enabled = False
-        self.store.save(self.saved)
-
-    def _tick_curve(self, controller: CurveController) -> None:
-        if self._changed_elsewhere():
-            # The fan key or the desktop power menu was used: that choice wins.
-            self._controller = None
-            self._applied = None
-            curve_marker().unlink(missing_ok=True)
-            self._turn_curve_off()
-            return
-        temperature = self.hardware.temperature()
-        if temperature is None:
-            self._sensor_failed()
-            return
-        self._sensor_lost = False
-        self._follow(controller, temperature)
-
-    def _changed_elsewhere(self) -> bool:
-        return self._applied is not None and self.hardware.fan_signature() != self._applied
-
-    def _sensor_failed(self) -> None:
-        if not self._sensor_lost:
-            _logger.warning("CPU temperature is unreadable; the firmware controls the fan.")
-        self._sensor_lost = True
-        self.hardware.set_automatic_fan()
-        self._applied = None
-
-    def _follow(self, controller: CurveController, temperature: float) -> None:
-        previous = controller.level
-        level = controller.decide(temperature, self._monotonic())
-        if level == previous and self._applied is not None:
-            return
-        try:
-            self.hardware.set_fan_mode(level)
-        except HardwareError:
-            _logger.warning("The fan did not accept a curve step.", exc_info=True)
-            self._release_fan()
-            self._turn_curve_off()
-            return
-        self._applied = self.hardware.fan_signature()
+    def _end_curve_when(self, ended: bool) -> None:
+        """Remember that the curve stopped, so it does not return after a restart."""
+        if ended and self.saved.curve_enabled:
+            self.saved.curve_enabled = False
+            self.store.save(self.saved)
 
     # Requests ----------------------------------------------------------------
 
@@ -177,7 +104,7 @@ class SettingsCore:
             "temperature": hardware.temperature(),
             "fan_rpm": hardware.fan_rpm(),
             "curve": self.saved.curve,
-            "curve_enabled": self._controller is not None,
+            "curve_enabled": self.fan.active,
             "battery_limit": self._shown_battery_limit(),
             "full_charge": self.saved.full_charge_until is not None,
             "battery_health": hardware.battery_health(),
@@ -198,9 +125,8 @@ class SettingsCore:
         """A fixed mode replaces the curve."""
         if mode not in self.hardware.fan_modes():
             raise InvalidRequest("fan mode")
-        self._release_fan()
-        if self.saved.curve_enabled:
-            self._turn_curve_off()
+        self.fan.release()
+        self._end_curve_when(True)
         self.hardware.set_fan_mode(mode)
 
     def set_fan_curve(self, enabled: bool, raw: dict[str, int]) -> None:
@@ -214,7 +140,7 @@ class SettingsCore:
         self.saved.curve = curve
         self.saved.curve_enabled = enabled
         self.store.save(self.saved)
-        self._release_fan()
+        self.fan.release()
         self._restore_curve()
 
     def set_battery_limit(self, percent: int) -> None:

@@ -36,7 +36,12 @@ msgstr[0] "%d somente display externo"
 msgstr[1] "%d somente monitores externos"
 msgstr[2] "%d somente monitores externos"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Um limite mais baixo mantém a bateria saudável durante mais tempo."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Modo de exibição ASUS"
 
@@ -49,15 +54,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Configuração ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "As ferramentas ASUS ZenBook Linux estão prontas para uso."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Configurações do ASUS ZenBook"
 
@@ -75,6 +80,21 @@ msgstr ""
 "Adiciona atalhos de teclado Display Toggle, MyASUS Settings e Share para "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ou MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Após 1 minuto"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Após 30 segundos"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Após 5 minutos"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -84,13 +104,33 @@ msgstr "Todos os monitores (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Todos os monitores (Principal + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "A 95 °C, a ventoinha funciona sempre à velocidade máxima."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Componentes disponíveis:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Retroiluminação"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Equilibrado"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Bateria"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Saúde da bateria"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -104,9 +144,24 @@ msgstr "Câmera ativada"
 msgid "Camera privacy"
 msgstr "Privacidade da câmera"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Ciclos de carga: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Limite de carga"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Escolha os componentes"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Escolher o arrefecimento pela temperatura do processador"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -116,58 +171,94 @@ msgstr "Atalhos de canela configurados."
 msgid "Components [default: all]:"
 msgstr "Componentes [predefinição: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Configure atalhos do GNOME para %s"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Configure os atalhos do KDE Plasma para %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Configure atalhos do Cinnamon para %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Configure atalhos do LXQt Global Keys para %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Configure atalhos do MATE para %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Configure atalhos do XFCE para %s..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Arrefecimento"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Layout de exibição atual"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Curva personalizada"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Modo de exibição"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Ecrãs, som, rede e tudo o resto"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Editar curva"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Insira os números ou nomes dos componentes, separados por vírgulas."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Perfil de fã"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Velocidade da ventoinha"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Velocidade máxima"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Carregar totalmente uma vez"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Extensão GNOME ASUS Window Swap instalada."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Atalhos do GNOME configurados."
 
@@ -175,7 +266,12 @@ msgstr "Atalhos do GNOME configurados."
 msgid "Hardware features for your Linux desktop"
 msgstr "Recursos de hardware para seu desktop Linux"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Alto"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Instalar scripts e serviços"
 
@@ -187,9 +283,13 @@ msgstr "Instale dependências do sistema"
 msgid "Installation cancelled by user."
 msgstr "Instalação cancelada pelo usuário."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Instalação concluída."
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "Componentes instalados atualizados."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -224,7 +324,7 @@ msgstr ""
 "trabalho (GNOME, Spectacle e equivalentes)."
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -236,9 +336,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Atalhos do KDE Plasma configurados."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Teclado"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "Chaves globais LXQt configuradas."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Baixo"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -253,28 +363,51 @@ msgstr "Tela principal"
 msgid "Main display only"
 msgstr "Somente display principal"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Médio"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "Modo: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Nunca"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Nenhum componente foi selecionado. Nada foi instalado."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Desligado"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Ligado"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Desempenho"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Desempenho (aumento)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"O modo Desempenho também permite que o processador consuma mais energia, "
+"pelo que pode aquecer mais."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -283,15 +416,35 @@ msgstr ""
 "Prima Enter para instalar todos os componentes recomendados, ou introduza "
 "'all' ou 'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Temperatura do processador"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Silencioso"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Silencioso (silencioso)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Repor"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Volta ao limite quando estiver cheia ou após 24 horas."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Luz de fundo do ScreenPad"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Brilho do ScreenPad"
 
@@ -314,7 +467,12 @@ msgstr ""
 "Selecione apenas o que você usa para evitar serviços e atalhos "
 "desnecessários."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "As definições não estão disponíveis"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -322,7 +480,7 @@ msgstr ""
 "Atalhos registrados para Print/Super-Shift-s, XF86Launch1/XF86Tools e "
 "XF86Display (F8 deixado inalterado)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Correção de som instalada com gancho de suspensão e retomada."
 
@@ -330,9 +488,34 @@ msgstr "Correção de som instalada com gancho de suspensão e retomada."
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space seleciona um componente. Enter confirma. Esc cancela."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Começa a (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Definições do sistema"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Não foi possível abrir as definições do sistema."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Modo de seleção de texto."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "O serviço de definições ASUS não está em execução."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Não foi possível aplicar a alteração."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -345,7 +528,7 @@ msgstr ""
 "Isto pode demorar alguns minutos enquanto os pacotes são descarregados e "
 "instalados."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -353,9 +536,14 @@ msgstr ""
 "Ouvinte de gestos do Touchpad Share instalado (estado ativo não verificado "
 "neste ambiente)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share ouvinte de gestos instalado e ativo."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Desligar quando não estiver a escrever"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -374,6 +562,10 @@ msgstr "Por que esse diálogo?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Atalhos XFCE configurados."
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "Definições do ZenBook instaladas."
 
 #, sh-format
 #~ msgid ""

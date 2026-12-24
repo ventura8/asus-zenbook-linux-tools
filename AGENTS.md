@@ -645,7 +645,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   - `tests/unit/shell/test_docker_matrix.py` and any related installer detection tests
 - **Always-on nine distro lanes** (every PR `distro-tests-{debian,rhel,suse-arch}`,
   local `--full` / default
-  `run_docker_matrix.sh`, compat): `ubuntu:26.04`, `debian:trixie`, `fedora:44`,
+  `run_docker_matrix.sh`, compat): `ubuntu:26.04`, `debian:trixie`, `fedora:45`,
   `rocky:10`, `opensuse/tumbleweed`, `archlinux:latest`, `opensuse/leap:16.0`,
   `almalinux:10` (not `:9`), `manjarolinux/base:latest`. Family lists live in
   `DISTRO_FAMILY_*` / `--distro-family debian|rhel|suse-arch`. No shrink feature flag;
@@ -788,7 +788,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   build/install on the host but always sets `DEB_BUILD_OPTIONS=nocheck` so
   `dh_auto_test` does not run product tests.
 - Pin CI base images with `FROM tag@sha256:…` (keep the floating tag for Dependabot)
-  including `fedora-44.Dockerfile`, `ubuntu-26.04.Dockerfile`, Leap/Alma/Manjaro.
+  including `fedora-45.Dockerfile`, `ubuntu-26.04.Dockerfile`, Leap/Alma/Manjaro.
   Fedora / Rocky / Alma test image `dnf install` lines pin exact `name-version`
   (e.g. `git-2.56.1`, no release, no glob): hadolint DL3041 rejects every trailing
   `*`, including `pkg-*`, `pkg-[0-9]*` and `pkg-3.14*`. Exact names also stop globs
@@ -1844,8 +1844,8 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `asus-screenshot.sh` via `subprocess.Popen` and reaps the child on a daemon
   thread so the touch event loop is not blocked.
   `bin/asus-screenpad-toggle.sh` shows the same system OSD as the brightness keys
-  (`_try_show_screenpad_system_osd`: GNOME, Plasma, Cinnamon) and only when none
-  exists notifies with
+  (`_try_show_screenpad_system_osd`: GNOME, Plasma, Cinnamon) when it turns the panel
+  on. When it turns the panel off (nothing to draw on) or no OSD exists it notifies with
   UX582HS keycap glyphs from `assets/icons/asus-screenpad-*-symbolic.svg`. At notify
   time it reads GNOME Shell `.message .message-header` color (emitting app-name /
   `message-source-title` inherits this) via shared `lib/asus-notif-icons.sh`, tints a
@@ -1890,9 +1890,11 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `_brightness_event_is_duplicate` with Video Bus / WMI). **Do not bind Alt**: ASUS
   layouts put brightness on F4/F5 (Alt+F4 collision). After a successful write,
   feedback order in `_notify_screenpad_brightness`: GNOME extension
-  `ShowOsd(icon, level)` (`showAll` on GNOME 49+, else
-  legacy `show(-1, …)` on ≤48: every screen, like the volume indicator. Do **not**
-  target only the ScreenPad: when it is dim the user sees no feedback at all) → Plasma
+  `ShowOsd(icon, level)` (`showOne(screenpad)` on GNOME 49+, else
+  legacy `show(screenpad, …)` on ≤48; resolve `DP-3` via `get_monitor_for_connector`,
+  else ScreenPad WxH geometry `3840x1100` / logical `1920x550`. **Only on the
+  ScreenPad, never on the main screen**: with no ScreenPad in the layout `ShowOsd`
+  throws and the helper falls back to a notification) → Plasma
   `org.kde.osdService.brightnessChanged(percent)` or
   `showProgress` with bare decimal GVariant args (no `int32:` prefixes) →
   LXQt Spec **`value`**-hint Notify via `lxqt-notificationd`

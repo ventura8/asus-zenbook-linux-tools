@@ -14,6 +14,7 @@ _asus_settings_bin_basenames() {
         asus_settings_app.py \
         asus_settings_client.py \
         asus_settings_core.py \
+        asus_settings_follower.py \
         asus_settings_curve_model.py \
         asus_settings_curve_page.py \
         asus_settings_curve_view.py \

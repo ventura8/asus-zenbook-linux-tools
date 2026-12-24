@@ -15,8 +15,24 @@ from asus_telemetry_transport import create_transport
 
 _LOG = logging.getLogger(__name__)
 _STATE = {"active": None}
-_HELPER_FEATURES = {"screenshot", "screenpad-toggle", "screenpad-brightness", "fan-toggle", "camera-toggle", "display-mode", "control-center"}
-_SETTINGS_FEATURES = {"fan-mode", "fan-curve", "battery-limit", "battery-full-charge", "keyboard-backlight", "keyboard-timeout", "screenpad-level"}
+_HELPER_FEATURES = {
+    "screenshot",
+    "screenpad-toggle",
+    "screenpad-brightness",
+    "fan-toggle",
+    "camera-toggle",
+    "display-mode",
+    "control-center",
+}
+_SETTINGS_FEATURES = {
+    "fan-mode",
+    "fan-curve",
+    "battery-limit",
+    "battery-full-charge",
+    "keyboard-backlight",
+    "keyboard-timeout",
+    "screenpad-level",
+}
 _FEATURES = _HELPER_FEATURES | _SETTINGS_FEATURES
 _EVENTS = {"app.started", "app.stopped", "helper.completed", "runtime.warning", "daemon.failed", "thread.failed", "verification.failed"}
 _ERRORS = {"runtime.warning", "daemon.failed", "thread.failed", "verification.failed"}

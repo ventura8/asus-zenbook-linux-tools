@@ -60,7 +60,9 @@ _apply_screenpad_on() {
 _notify_screenpad_state() {
     local node="$1" max_val="$2" state="$3" status_text="$4" icon
     [[ "${ASUS_SCREENPAD_QUIET:-0}" = "1" ]] && return 0
-    if _try_show_screenpad_system_osd "$(_read_screenpad_value "$node")" "$max_val"; then
+    # A dark panel cannot show its own indicator, so "off" stays a notification.
+    if [[ "$state" = "on" ]] \
+        && _try_show_screenpad_system_osd "$(_read_screenpad_value "$node")" "$max_val"; then
         return 0
     fi
     icon=$(_resolve_screenpad_notification_icon "$state")

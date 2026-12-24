@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d ውጫዊ ማሳያ ብቻ"
 msgstr[1] "%d ውጫዊ ማሳያዎች ብቻ"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "ዝቅተኛ ገደብ ባትሪውን ለረጅም ጊዜ ጤናማ ያደርገዋል።"
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "የ ASUS ማሳያ ሁነታ"
 
@@ -45,15 +50,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "የ ASUS ZenBook Linux ማዋቀር %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools ለመጠቀም ዝግጁ ነው።"
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook ቅንብሮች"
 
@@ -69,6 +74,21 @@ msgstr ""
 "ለ GNOME፣ KDE Plasma፣ XFCE፣ LXQt፣ Cinnamon ወይም MATE የ Display Toggle፣ MyASUS "
 "Settings እና Share የቁልፍ ሰሌዳ አቋራጮችን ያክላል።"
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "ከ1 ደቂቃ በኋላ"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "ከ30 ሰከንዶች በኋላ"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "ከ5 ደቂቃዎች በኋላ"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -78,13 +98,33 @@ msgstr "ሁሉም ማሳያዎች (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "ሁሉም ማሳያዎች (ዋና + ስክሪንፓድ)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "በ95 °C ማራገቢያው ሁልጊዜ በሙሉ ፍጥነት ይሠራል።"
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "የሚገኙ ክፍሎች፡-"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "የጀርባ ብርሃን"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "ሚዛናዊ"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "ባትሪ"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "የባትሪ ጤንነት"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -98,9 +138,24 @@ msgstr "ካሜራ ነቅቷል።"
 msgid "Camera privacy"
 msgstr "የካሜራ ግላዊነት"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "የኃይል መሙያ ዑደቶች: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "የኃይል መሙያ ገደብ"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "ክፍሎችን ይምረጡ"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "ማቀዝቀዣውን በአንጎለ ኮምፒውተር ሙቀት መሠረት ይምረጡ"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -110,58 +165,94 @@ msgstr "የቀረፋ አቋራጮች ተዋቅረዋል።"
 msgid "Components [default: all]:"
 msgstr "አካላት [ነባሪ: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "የGNOME አቋራጮችን ለ%s ያዋቅሩ"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "የKDE Plasma አቋራጮችን ለ%s ያዋቅሩ"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "የCinnamon አቋራጮችን ለ%s ያዋቅሩ..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "የLXQt Global Keys አቋራጮችን ለ%s ያዋቅሩ..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "የMATE አቋራጮችን ለ%s ያዋቅሩ..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "የXFCE አቋራጮችን ለ%s ያዋቅሩ..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "ማቀዝቀዣ"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "የአሁኑ ማሳያ አቀማመጥ"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "ብጁ ኩርባ"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "የማሳያ ሁነታ"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "ማሳያዎች፣ ድምፅ፣ አውታረ መረብ እና ሌሎች ሁሉም"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "ኩርባውን አርትዕ"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "በነጠላ ሰረዞች የተለዩ ክፍሎችን ወይም ስሞችን ያስገቡ።"
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "የደጋፊዎች መገለጫ"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "የማራገቢያ ፍጥነት"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "ሙሉ ፍጥነት"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "አንድ ጊዜ ሙሉ በሙሉ ሙላ"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS መስኮት ስዋፕ ቅጥያ ተጭኗል።"
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "የGNOME አቋራጮች ተዋቅረዋል።"
 
@@ -169,7 +260,12 @@ msgstr "የGNOME አቋራጮች ተዋቅረዋል።"
 msgid "Hardware features for your Linux desktop"
 msgstr "ለሊኑክስ ዴስክቶፕህ የሃርድዌር ባህሪያት"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "ከፍተኛ"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "ስክሪፕቶችን እና አገልግሎቶችን ይጫኑ"
 
@@ -181,9 +277,13 @@ msgstr "የስርዓት ጥገኞችን ጫን"
 msgid "Installation cancelled by user."
 msgstr "መጫኑ በተጠቃሚ ተሰርዟል።"
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "መጫኑ ተጠናቅቋል።"
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "የተጫኑ አካላት ተዘምነዋል።"
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -215,7 +315,7 @@ msgstr ""
 "የታችፓድ Share እንቅስቃሴ ማዳመጫ ይጭናል።"
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -225,9 +325,19 @@ msgstr "ልክ ያልሆነ ምርጫ: %s። ቁጥሮች (1,2,3,4)፣ የአካ
 msgid "KDE Plasma shortcuts configured."
 msgstr "የKDE ፕላዝማ አቋራጮች ተዋቅረዋል።"
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "የቁልፍ ሰሌዳ"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt ግሎባል ቁልፎች ተዋቅረዋል።"
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "ዝቅተኛ"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -242,43 +352,84 @@ msgstr "ዋና ማሳያ"
 msgid "Main display only"
 msgstr "ዋና ማሳያ ብቻ"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "መካከለኛ"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "ሁነታ፡ %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "በጭራሽ"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "ምንም ክፍሎች አልተመረጡም። ምንም አልተጫነም።"
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "ጠፍቷል"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "በርቷል"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "አፈጻጸም"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "አፈጻጸም (ማበልጸግ)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr "አፈጻጸም አንጎለ ኮምፒውተሩ ተጨማሪ ኃይል እንዲጠቀምም ይፈቅዳል፣ ስለዚህ የበለጠ ሊሞቅ ይችላል።"
 
 #: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr "ሁሉንም የሚመከሩ አካላት ለመጫን Enter ይጫኑ፣ ወይም 'all' ወይም 'none' ያስገቡ።"
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "የአንጎለ ኮምፒውተር ሙቀት"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "ጸጥተኛ"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "ጸጥ (ጸጥ ያለ)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "ዳግም አስጀምር"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "ሲሞላ ወይም ከ24 ሰዓታት በኋላ ወደ ገደቡ ይመለሳል።"
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ስክሪንፓድ የጀርባ ብርሃን"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "የስክሪንፓድ ብሩህነት"
 
@@ -297,7 +448,12 @@ msgstr "የሚጠቀሙባቸውን ክፍሎች ብቻ ይምረጡ። ያል�
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr "አላስፈላጊ አገልግሎቶችን እና አቋራጮችን ለማስወገድ የሚጠቀሙትን ብቻ ይምረጡ።"
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "ቅንብሮች አይገኙም"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -305,7 +461,7 @@ msgstr ""
 "ለ Print/Super-Shift-s፣ XF86Launch1/XF86Tools እና XF86Display የተመዘገቡ አቋራጮች (F8 "
 "ሳይለወጥ ቀርቷል)።"
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "የድምጽ ማስተካከያ በተንጠለጠለበት እና ከቆመበት መቀጠል ጋር ተጭኗል።"
 
@@ -313,9 +469,34 @@ msgstr "የድምጽ ማስተካከያ በተንጠለጠለበት እና ከ�
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space አካል ይመርጣል። Enter ያረጋግጣል። Esc ይሰርዛል።"
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "የሚጀምረው በ (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "የሥርዓት ቅንብሮች"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "የሥርዓት ቅንብሮችን መክፈት አልተቻለም።"
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "የጽሑፍ ምርጫ ሁነታ."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "የASUS ቅንብሮች አገልግሎት እየሠራ አይደለም።"
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "ለውጡን መተግበር አልተቻለም።"
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -326,15 +507,20 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ጥቅሎች ሲወርዱ እና ሲጫኑ ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል።"
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "የመዳሰሻ ሰሌዳ አጋራ የእጅ ምልክት አድማጭ ተጭኗል (ገባሪ ሁኔታ በዚህ አካባቢ አልተረጋገጠም)።"
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "የመዳሰሻ ሰሌዳ አጋራ የእጅ ምልክት አድማጭ ተጭኗል እና ንቁ።"
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "በማይተይቡበት ጊዜ አጥፋ"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -352,6 +538,10 @@ msgstr "ለምን ይህ ንግግር?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "የXFCE አቋራጮች ተዋቅረዋል።"
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "የZenBook ቅንብሮች ተጭነዋል።"
 
 #, sh-format
 #~ msgid ""

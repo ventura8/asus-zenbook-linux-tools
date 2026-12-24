@@ -319,8 +319,8 @@
   (not under `/run/user`, which systemd `ProtectHome=` makes read-only).
 - ScreenPad brightness feedback order: GNOME extension `ShowOsd` on
   `/org/gnome/Shell/Extensions/AsusWindowSwap` via `--dest org.gnome.Shell`
-  (bar drawn on every screen, like the volume indicator, so a dim ScreenPad
-  cannot hide it) →
+  (bar drawn on the ScreenPad monitor: connector `DP-3`, else matching
+  `3840x1100` / `1920x550` geometry; never on the main screen) →
   Plasma `org.kde.osdService` (`brightnessChanged` or `showProgress`) →
   LXQt Spec `value`-hint notify via `lxqt-notificationd` (no public LXQt OSD
   D-Bus; panel volume/backlight plugins are private) → Cinnamon
@@ -409,7 +409,7 @@
   not skipped merely because CI images preinstall those packages. Desktop and
   live-pkg helpers are split into `scripts/distro_install_smoke_desktop.sh` and
   `scripts/distro_install_smoke_live_pkg.sh`.
-- **Always-on nine distro lanes:** Ubuntu 26.04, Debian trixie, Fedora 44, Rocky 10,
+- **Always-on nine distro lanes:** Ubuntu 26.04, Debian trixie, Fedora 45, Rocky 10,
   openSUSE Tumbleweed, Arch latest, openSUSE Leap 16.0, AlmaLinux 10, Manjaro base.
   Empty `ASUS_CI_DE_FAMILY` = stub/CLI. Full-DE family variants run in the same
   push/PR CI job (`distro-full-de`), not nightly. Rocky/Alma exclude unpackaged
@@ -478,7 +478,7 @@
   payload (bin/lib/systemd/gnome/udev/assets, gettext `.mo`, configure helper).
 - **RPM**: [`packaging/rpm/asus-zenbook-linux-tools.spec`](../../packaging/rpm/asus-zenbook-linux-tools.spec)
   with Fedora/EL/openSUSE conditional `Requires`; built in tag workflow via Docker
-  (`fedora:44`, `rocky:10`, `opensuse/tumbleweed`).
+  (`fedora:45`, `rocky:10`, `opensuse/tumbleweed`).
 - **Arch**: [`packaging/arch/PKGBUILD`](../../packaging/arch/PKGBUILD) +
   [`asus-zenbook-linux-tools.install`](../../packaging/arch/asus-zenbook-linux-tools.install).
 - **Portable installers** (experimental): AppImage, Flatpak, Snap under

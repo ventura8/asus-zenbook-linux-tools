@@ -72,6 +72,8 @@ def _setup_de_base(tmp: str, de_token: str) -> tuple[dict[str, str], Path, Path,
         XDG_CURRENT_DESKTOP=de_token,
         DESKTOP_SESSION=de_token,
         ASUS_DESKTOP_FAMILY=family,
+        # An installed settings app on the test computer must not open.
+        ASUS_SETTINGS_APP=f"{tmp}/no-settings-app",
     )
     return env, dest_dir, mock_bin, home_dir
 
@@ -193,7 +195,7 @@ def build_cinnamon_mock_env(
         "  list-schemas)\n"
         "    printf 'org.cinnamon.desktop.keybindings\\norg.cinnamon.desktop.keybindings.custom-keybinding\\n'\n"
         "    ;;\n"
-        '  get) echo "['"'"'custom0'"'"']" ;;\n'
+        "  get) echo \"['custom0']\" ;;\n"
         "  set|reset) exit 0 ;;\n"
         "esac\n"
         "exit 0\n",
@@ -217,7 +219,7 @@ def build_mate_mock_env(
         "  list-schemas)\n"
         "    printf 'org.mate.control-center.keybinding\\norg.mate.Marco.global-keybindings\\n'\n"
         "    ;;\n"
-        '  get) echo "['"'"'mock'"'"']" ;;\n'
+        "  get) echo \"['mock']\" ;;\n"
         "  set|reset) exit 0 ;;\n"
         "esac\n"
         "exit 0\n",

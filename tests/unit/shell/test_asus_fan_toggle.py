@@ -21,6 +21,7 @@ def _fan_env(tmpdir: str, **extra: str) -> dict[str, str]:
     """Build env with SYS_PLATFORM_ROOT=tmpdir so ASUS_FAN_NODE passes containment."""
     env = dict(os.environ)
     env["SYS_PLATFORM_ROOT"] = tmpdir
+    env["SYS_CLASS_ROOT"] = os.path.join(tmpdir, "class")
     env["ASUS_FAN_USE_PPD"] = "0"
     env.update(extra)
     return env
@@ -69,6 +70,27 @@ class TestAsusFanToggle(unittest.TestCase):
             )
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("Error: Fan control node is not writable", proc.stderr)
+
+    def _full_speed_node(self, tmpdir, value):
+        """Create the ASUS fan override next to an unrelated sensor."""
+        for number, name in (("1", "coretemp"), ("2", "asus")):
+            directory = Path(tmpdir, "class", "hwmon", f"hwmon{number}")
+            directory.mkdir(parents=True)
+            (directory / "name").write_text(f"{name}\n", encoding="utf-8")
+            (directory / "pwm1_enable").write_text(value, encoding="utf-8")
+        return directory / "pwm1_enable"
+
+    def test_key_ends_full_speed(self):
+        """Full speed overrides every profile, so the key clears it first."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            node = create_writable_node(tmpdir, "throttle_thermal_policy", "0\n")
+            override = self._full_speed_node(tmpdir, "0\n")
+            proc = run_shell_script(SCRIPT, env=_fan_env(tmpdir, ASUS_FAN_NODE=node))
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(override.read_text(encoding="utf-8").strip(), "2")
+            other = Path(tmpdir, "class", "hwmon", "hwmon1", "pwm1_enable")
+            self.assertEqual(other.read_text(encoding="utf-8").strip(), "0")
+            self.assertEqual(read_node_content(node), "1")
 
     def test_mode_0_advances_to_1(self):
         """Fan mode 0 (Normal) advances to 1 (Performance)."""

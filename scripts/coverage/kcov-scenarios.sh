@@ -135,6 +135,8 @@ _run_kcov_fan_scenarios() {
     local kcov_root="$1"
     local tmp mode
     # Force sysfs path: host powerprofilesctl would otherwise succeed with no node.
+    # Never touch the fan override of the computer running the scenarios.
+    local -x SYS_CLASS_ROOT="/tmp/asus-fan-missing-$$/class"
     _kcov_expect_run_env "1" "$kcov_root" fan_no_node \
         ASUS_FAN_USE_PPD=0 SYS_PLATFORM_ROOT="/tmp/asus-fan-missing-$$" \
         ./bin/asus-fan-toggle.sh

@@ -26,15 +26,15 @@ class SettingsWindow(Adw.ApplicationWindow):
         self.set_size_request(360, 320)
         self._client = client
         self._pending = 0
-        self.cooling = CoolingGroup(self.change, lambda: self.navigation.push(self.curve))
-        self.groups = (self.cooling, BatteryGroup(self.change), KeyboardGroup(self.change), ScreenpadGroup(self.change))
+        cooling = CoolingGroup(self.change, lambda: self.navigation.push(self.curve))
+        self.groups = (cooling, BatteryGroup(self.change), KeyboardGroup(self.change), ScreenpadGroup(self.change))
         self.curve = CurvePage(self._on_curve_saved)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         self.navigation = Adw.NavigationView()
         self.toasts = Adw.ToastOverlay(child=self.navigation)
         self._build(title)
         self.refresh()
-        self._timer = GLib.timeout_add_seconds(REFRESH_SECONDS, self._on_timer)
+        GLib.timeout_add_seconds(REFRESH_SECONDS, self._on_timer)
         self.connect("close-request", self._on_close)
 
     def _build(self, title: str) -> None:
@@ -96,6 +96,9 @@ class SettingsWindow(Adw.ApplicationWindow):
 
     def _on_changed(self, applied: bool) -> None:
         self._pending -= 1
+        if not self.get_visible():
+            self.close()
+            return
         if not applied:
             self.toast(gettext_message("The change could not be applied."))
         self.refresh()
@@ -105,17 +108,22 @@ class SettingsWindow(Adw.ApplicationWindow):
         self.toasts.add_toast(Adw.Toast(title=message, timeout=4))
 
     def _on_curve_saved(self, curve: dict[str, int]) -> None:
-        self.cooling.send_curve(self.cooling.curve_row.switch.get_active(), curve)
+        cooling = self.groups[0]
+        cooling.send_curve(cooling.curve_row.switch.get_active(), curve)
 
     # Events ------------------------------------------------------------------
 
     def _on_timer(self) -> bool:
+        if self.get_application() is None:
+            return GLib.SOURCE_REMOVE
         self.refresh()
         return GLib.SOURCE_CONTINUE
 
     def _on_close(self, _window: Gtk.Window) -> bool:
-        GLib.source_remove(self._timer)
-        return False
+        self.curve.flush()
+        self.set_visible(False)
+        # Stay hidden until the service has answered, or the change is lost.
+        return bool(self._pending)
 
     def _on_system_settings(self, _row: Adw.ActionRow) -> None:
         helper = Path(__file__).resolve().parent / "asus-control-center.sh"

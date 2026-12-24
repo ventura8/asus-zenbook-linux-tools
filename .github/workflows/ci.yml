@@ -71,7 +71,7 @@ jobs:
       matrix:
         pkg:
           - deb
-          - rpm-fedora-44
+          - rpm-fedora-45
           - rpm-rocky-10
           - rpm-opensuse-tw
           - arch
@@ -408,7 +408,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [fedora:44, rocky:10, almalinux:10]
+        image: [fedora:45, rocky:10, almalinux:10]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -566,7 +566,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        image: [fedora:44, rocky:10, almalinux:10]
+        image: [fedora:45, rocky:10, almalinux:10]
         de_family: [gnome, kde, xfce, lxqt, cinnamon, mate]
         exclude:
           - image: rocky:10

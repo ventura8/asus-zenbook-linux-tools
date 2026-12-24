@@ -30,7 +30,12 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d whakaatu waho anake"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Mā te tepe iti iho ka roa ake te ora pai o te pākahiko."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Aratau Whakaatu ASUS"
 
@@ -43,15 +48,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Tautuhinga ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Kua reri nga Utauta ASUS ZenBook Linux ki te whakamahi."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Tautuhinga ASUS ZenBook"
 
@@ -68,6 +73,21 @@ msgstr ""
 "Ka tāpiri i ngā pokatata papapātuhi Display Toggle, MyASUS Settings, me "
 "Share mō GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, pe MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "I muri i te 1 meneti"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "I muri i te 30 hēkona"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "I muri i te 5 meneti"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -77,13 +97,33 @@ msgstr "Nga whakaaturanga katoa (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Nga whakaaturanga katoa (Main + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "I te 95 °C, ka rere tonu te kōwhiuwhiu i te tere katoa."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Wāhanga wātea:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Tūrama muri"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Taurite"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Pākahiko"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Hauora pākahiko"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -97,9 +137,24 @@ msgstr "Kua whakahohea te kamera"
 msgid "Camera privacy"
 msgstr "Kaamera tūmataiti"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Hurihanga whakahiko: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Tepe whakahiko"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Whiriwhiria nga waahanga"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Kōwhiria te whakamātao mā te pāmahana o te pūtukatuka"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -109,58 +164,94 @@ msgstr "Kua whirihorahia nga pokatata hinamona."
 msgid "Components [default: all]:"
 msgstr "Ngā wāhanga [taunoa: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Whirihorahia nga pokatata GNOME mo %s"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Whirihorahia nga pokatata KDE Plasma mo %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Whirihorahia nga pokatata Cinnamon mo %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Whirihorahia nga pokatata LXQt Global Keys mo %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Whirihorahia nga pokatata MATE mo %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Whirihorahia nga pokatata XFCE mo %s..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Whakamātao"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Tahora whakaatu o naianei"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Ānau ritenga"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Aratau whakaatu"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Ngā mata, te oro, te whatunga me ērā atu mea katoa"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Whakatika ānau"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Whakauruhia nga nama waahanga, ingoa ranei, ka wehea e nga piko."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Kōtaha pā"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Tere kōwhiuwhiu"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Tere katoa"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Whakakīia katoatia kia kotahi"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Kua whakauruhia te toronga Whakawhiti Matapihi ASUS GNOME."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Kua whirihorahia nga pokatata GNOME."
 
@@ -168,7 +259,12 @@ msgstr "Kua whirihorahia nga pokatata GNOME."
 msgid "Hardware features for your Linux desktop"
 msgstr "Nga waahanga taputapu mo to papamahi Linux"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Teitei"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Tāuta hōtuhi me ngā ratonga"
 
@@ -180,9 +276,13 @@ msgstr "Tāutahia ngā whakawhirinakitanga pūnaha"
 msgid "Installation cancelled by user."
 msgstr "Kua whakakorehia e te kaiwhakamahi te whakaurunga."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Kua oti te whakaurunga."
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "Kua whakahoutia ngā wāhanga kua tāutahia."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -217,7 +317,7 @@ msgstr ""
 "ōna hoa)."
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -229,9 +329,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Kua whirihorahia nga pokatata KDE Plasma."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Papapātuhi"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys kua whirihorahia."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Iti"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -246,28 +356,51 @@ msgstr "Whakaaturanga matua"
 msgid "Main display only"
 msgstr "Whakaaturanga matua anake"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Waenga"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "Aratau: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Kaua rawa"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Kaore he waahanga i tohua. Kāore i whakauruhia he mea."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Wehe"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Kei runga"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Whakatutukinga"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Mahinga (Whakanui)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Mā te aratau Whakatutukinga ka nui ake hoki te hiko ka taea e te pūtukatuka "
+"te whakapau, nō reira ka wera ake pea."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -276,15 +409,35 @@ msgstr ""
 "Pēhia a Enter ki te tāuta i ngā wāhanga katoa e tūtohutia ana, pe tāuruhia "
 "'all' rānei 'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Pāmahana pūtukatuka"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Ngū"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Ata (Wahangu)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Tautuhi anō"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Ka hoki ki te tepe ina kī, i muri rānei i te 24 hāora."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Papamuri rama mata"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Tirohanga Papa Mata"
 
@@ -307,7 +460,12 @@ msgstr ""
 "Tīpakohia te mea e whakamahia ana e koe hei karo i nga ratonga me nga "
 "pokatata kore."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Kāore ngā tautuhinga i te wātea"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -315,7 +473,7 @@ msgstr ""
 "Pokatata kua rēhitatia mo te Tā/Super-Shift-s, XF86Launch1/XF86Tools, me te "
 "XF86Display (F8 karekau i huri)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Ko te whakatika oro kua whakauruhia me te matau whakatārewa me te whakaara "
@@ -326,9 +484,34 @@ msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr ""
 "Ka kōwhiria e Space tētahi wāhanga. Ka whakaae a Enter. Ka whakakore a Esc."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Tīmata i te (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Tautuhinga Pūnaha"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Kāore i taea te huaki i ngā Tautuhinga Pūnaha."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Aratau whiriwhiri kupu."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Kāore te ratonga tautuhinga ASUS i te rere."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Kāore i taea te whakamahi i te huringa."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -341,7 +524,7 @@ msgstr ""
 "Ka taea te tango i ētahi meneti i te wā e tikiuhia ana, e tāutahia ana ngā "
 "mōkihi."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -349,9 +532,14 @@ msgstr ""
 "Kua whakauruhia te kaiwhakarongo tohu tohu Touchpad (kaore i manatokohia te "
 "ahua hohe i tenei taiao)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Kua whakauruhia te kaiwhakarongo tohu a Touchpad Share me te hohe."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Whakawetohia ina kore e patopato"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -371,6 +559,10 @@ msgstr "He aha tenei korero?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Kua whirihorahia nga pokatata XFCE."
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "Kua tāutahia ngā Tautuhinga ZenBook."
 
 #, sh-format
 #~ msgid ""

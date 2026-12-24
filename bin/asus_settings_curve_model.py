@@ -51,11 +51,10 @@ class CurveModel:
 
     def set_enabled(self, level: str, enabled: bool) -> None:
         """Switch a step on or off and make room where needed."""
-        if not enabled and not self.can_disable(level):
-            return
-        chosen = set(self.enabled) - {level} | ({level} if enabled else set())
-        self.enabled = [name for name in self.available if name in chosen]
-        self._make_room()
+        if enabled or self.can_disable(level):
+            chosen = {name: name in self.enabled for name in self.available} | {level: enabled}
+            self.enabled = list(filter(chosen.get, chosen))
+            self._make_room()
 
     def _make_room(self) -> None:
         steps = self.enabled[1:]

@@ -83,8 +83,7 @@ class CurveView(Gtk.Widget):
     def _step_near(self, left: float, top: float) -> str | None:
         """The step whose handle is closest, if close enough to grab."""
         distances = {
-            level: max(abs(self.x_for(self._model.start(level)) - left), abs(self.y_for(level) - top))
-            for level in self._model.enabled[1:]
+            level: max(abs(self.x_for(self._model.start(level)) - left), abs(self.y_for(level) - top)) for level in self._model.enabled[1:]
         }
         nearest = min(distances, key=distances.__getitem__, default=None)
         return nearest if nearest and distances[nearest] <= GRAB_DISTANCE else None
@@ -138,9 +137,7 @@ class CurveView(Gtk.Widget):
         return layout
 
     @staticmethod
-    def _draw_label(
-        snapshot: Gtk.Snapshot, layout: Pango.Layout, position: tuple[float, float], color: Gdk.RGBA
-    ) -> None:
+    def _draw_label(snapshot: Gtk.Snapshot, layout: Pango.Layout, position: tuple[float, float], color: Gdk.RGBA) -> None:
         snapshot.save()
         snapshot.translate(Graphene.Point().init(*position))
         snapshot.append_layout(layout, color)

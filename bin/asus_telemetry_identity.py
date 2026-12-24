@@ -1,5 +1,6 @@
 """Random installation ID: groups reports without identifying the computer."""
 
+import contextlib
 import os
 import re
 import uuid
@@ -50,7 +51,5 @@ def _publish(temporary, path):
 
 
 def _discard(path):
-    try:
+    with contextlib.suppress(OSError):
         path.unlink(missing_ok=True)
-    except OSError:
-        return

@@ -286,7 +286,7 @@ _start_release_smoke_worker() {
 _step_post_lint_release_native_worker() {
     _start_release_smoke_worker "$DISTRO_LOG_DIR/release-package-native-smoke.log" 1 \
         "release-package-native-smoke" \
-        rpm-fedora-44 rpm-rocky-10 rpm-opensuse-tw arch
+        rpm-fedora-45 rpm-rocky-10 rpm-opensuse-tw arch
     return $?
 }
 

@@ -100,7 +100,7 @@ EOF
 
 _build_rpm_fedora() {
     _run_docker_build \
-        fedora:44@sha256:6c75d5bf57cb0fa5aa4b92c6a83c86c791644496d9ac230de7711f5b8ec3b898 \
+        fedora:45@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c \
         "$(_rpm_docker_body \
         "dnf install -y rpm-build gettext" \
         'dnf install -y "$installed_rpm"' \
@@ -143,7 +143,7 @@ _build_portable_package() {
 _build_rpm_kind() {
     local kind="$1"
     case "$kind" in
-        rpm-fedora-44) _build_rpm_fedora ;;
+        rpm-fedora-45) _build_rpm_fedora ;;
         rpm-rocky-10) _build_rpm_rocky ;;
         rpm-opensuse-tw) _build_rpm_opensuse ;;
         *) return 1 ;;

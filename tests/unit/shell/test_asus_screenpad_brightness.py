@@ -335,6 +335,25 @@ exit 0
             self.assertNotIn("Notifications.Notify", logged)
             self.assertTrue(armed.is_file())
 
+    def test_light_key_shows_the_indicator_only_when_turning_on(self):
+        """Turning on uses the ScreenPad's own bar; a dark panel gets a notification."""
+        body = """
+case "$*" in
+  *ShowOsd*) echo '()'; exit 0 ;;
+  *Notifications.Notify*) echo '(uint32 7,)'; exit 0 ;;
+  *) exit 1 ;;
+esac
+"""
+        for start, shown, absent in (("0", "ShowOsd", "Notify"), ("128", "Notify", "ShowOsd")):
+            with self.subTest(start=start), tempfile.TemporaryDirectory() as tmpdir:
+                env, _mock_bin, gdbus_log = self._notify_env(tmpdir, body)
+                Path(env["ASUS_SCREENPAD_NODE"]).write_text(start, encoding="utf-8")
+                proc = run_shell_script(bin_script("asus-screenpad-toggle.sh"), env=env)
+                self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+                logged = gdbus_log.read_text(encoding="utf-8")
+                self.assertIn(shown, logged)
+                self.assertNotIn(absent, logged)
+
     def test_plasma_osd_skips_notification(self):
         """When GNOME ShowOsd fails, Plasma brightnessChanged skips notify."""
         with tempfile.TemporaryDirectory() as tmpdir:

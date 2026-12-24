@@ -303,7 +303,7 @@ Docker image definitions are versioned in this repository under:
 * `docker/images/lint/python-3.13-slim.Dockerfile`
 * `docker/images/tests/ubuntu-26.04.Dockerfile`
 * `docker/images/tests/debian-trixie.Dockerfile`
-* `docker/images/tests/fedora-44.Dockerfile`
+* `docker/images/tests/fedora-45.Dockerfile`
 * `docker/images/tests/rocky-10.Dockerfile`
 * `docker/images/tests/opensuse-tumbleweed.Dockerfile`
 * `docker/images/tests/archlinux-latest.Dockerfile`
@@ -372,7 +372,7 @@ The canonical test wrapper always runs this Docker matrix flow:
 ```
 
 The matrix targets nine always-on lanes: `ubuntu:26.04`, `debian:trixie`,
-`fedora:44`, `rocky:10`, `opensuse/tumbleweed`, `archlinux:latest`,
+`fedora:45`, `rocky:10`, `opensuse/tumbleweed`, `archlinux:latest`,
 `opensuse/leap:16.0`, `almalinux:10`, and `manjarolinux/base:latest`. Full-DE
 family variants (`ASUS_CI_DE_FAMILY`) run in the same CI pipeline
 (`distro-full-de` job), not nightly. Arch/Manjaro image builds retry

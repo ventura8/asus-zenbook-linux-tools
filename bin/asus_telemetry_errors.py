@@ -79,6 +79,14 @@ def fallback_client(settings):
         return None
 
 
+def error_tags(settings, stage):
+    """Fixed names plus the random installation ID, when one is kept."""
+    tags = {"component": settings.component, "stage": stage}
+    if settings.installation_id:
+        tags["installation_id"] = settings.installation_id
+    return tags
+
+
 def error_event(settings, stage, error=None, location=None):
     """Preserve exception class and numeric errno without arbitrary error text."""
     event = {
@@ -86,10 +94,8 @@ def error_event(settings, stage, error=None, location=None):
         "message": stage,
         "release": settings.release,
         "environment": settings.environment,
-        "tags": {"component": settings.component, "stage": stage},
+        "tags": error_tags(settings, stage),
     }
-    if settings.installation_id:
-        event["tags"]["installation_id"] = settings.installation_id
     if location is not None:
         event["stacktrace"] = {"frames": [safe_frame(location.pathname, location.funcName, location.lineno)]}
     if error is not None:

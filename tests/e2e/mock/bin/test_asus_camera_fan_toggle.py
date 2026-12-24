@@ -69,6 +69,7 @@ class TestAsusCameraFanToggleE2E(unittest.TestCase):
 
             env["SYS_PLATFORM_ROOT"] = str(Path(tmp) / "sys" / "devices" / "platform")
             env["ASUS_FAN_USE_PPD"] = "0"
+            env["SYS_CLASS_ROOT"] = os.path.join(tmp, "class")
 
             proc = run_e2e_command(["bash", FAN_SCRIPT], env=env, timeout=25)
             self.assertEqual(proc.returncode, 0, proc.stderr)

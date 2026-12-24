@@ -35,7 +35,13 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d panlabas na display lang"
 msgstr[1] "%d mga panlabas na display lang"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr ""
+"Mas tumatagal ang kalusugan ng baterya kapag mas mababa ang limitasyon."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Mode ng Display ng ASUS"
 
@@ -48,15 +54,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Pag-setup ng ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Handa nang gamitin ang ASUS ZenBook Linux Tools."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Mga Setting ng ASUS ZenBook"
 
@@ -74,6 +80,21 @@ msgstr ""
 "Nagdaragdag ng mga keyboard shortcut na Display Toggle, MyASUS Settings, at "
 "Share para sa GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, o MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Pagkalipas ng 1 minuto"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Pagkalipas ng 30 segundo"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Pagkalipas ng 5 minuto"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -83,13 +104,33 @@ msgstr "Lahat ng display (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Lahat ng display (Main + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Sa 95 °C, laging nasa buong bilis ang bentilador."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Magagamit na mga bahagi:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Ilaw ng keyboard"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Balanseng"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Baterya"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Kalusugan ng baterya"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -103,9 +144,24 @@ msgstr "Pinagana ang camera"
 msgid "Camera privacy"
 msgstr "Pagkapribado ng camera"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Mga siklo ng pag-charge: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Limitasyon ng pag-charge"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Pumili ng mga bahagi"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Piliin ang pagpapalamig ayon sa temperatura ng processor"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -115,59 +171,95 @@ msgstr "Na-configure ang mga shortcut ng cinnamon."
 msgid "Components [default: all]:"
 msgstr "Mga component [default: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "I-configure ang mga shortcut ng GNOME para sa %s"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "I-configure ang KDE Plasma shortcut para sa %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "I-configure ang mga shortcut ng Cinnamon para sa %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "I-configure ang mga shortcut ng LXQt Global Keys para sa %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "I-configure ang mga shortcut ng MATE para sa %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "I-configure ang mga shortcut ng XFCE para sa %s..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Pagpapalamig"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Kasalukuyang layout ng display"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Pasadyang kurba"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Mode ng display"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Mga display, tunog, network at lahat ng iba pa"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "I-edit ang kurba"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr ""
 "Maglagay ng mga numero o pangalan ng bahagi, na pinaghihiwalay ng mga kuwit."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Profile ng fan"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Bilis ng bentilador"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Buong bilis"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "I-charge nang puno nang isang beses"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Naka-install ang GNOME ASUS Window Swap extension."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Na-configure ang mga shortcut ng GNOME."
 
@@ -175,7 +267,12 @@ msgstr "Na-configure ang mga shortcut ng GNOME."
 msgid "Hardware features for your Linux desktop"
 msgstr "Mga feature ng hardware para sa iyong Linux desktop"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Mataas"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Mag-install ng mga script at serbisyo"
 
@@ -187,9 +284,13 @@ msgstr "I-install ang mga dependency ng system"
 msgid "Installation cancelled by user."
 msgstr "Kinansela ng user ang pag-install."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Kumpleto na ang pag-install."
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "Na-update ang mga naka-install na bahagi."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -223,7 +324,7 @@ msgstr ""
 "mga katulad)."
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -235,9 +336,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Na-configure ang mga KDE Plasma shortcut."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Tipaan"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "Na-configure ang LXQt Global Keys."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Mababa"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -252,28 +363,51 @@ msgstr "Pangunahing display"
 msgid "Main display only"
 msgstr "Pangunahing display lamang"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Katamtaman"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "Mode: #%s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Hindi kailanman"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Walang napiling mga bahagi. Walang nai-install."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Naka-off"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Naka-on"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Mataas na pagganap"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Pagganap (Boost)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Hinahayaan din ng Mataas na pagganap na gumamit ng mas maraming kuryente ang "
+"processor, kaya maaari itong mas uminit."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -282,15 +416,35 @@ msgstr ""
 "Pindutin ang Enter para i-install ang lahat ng inirerekomendang component, o "
 "ilagay ang 'all' o 'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Temperatura ng processor"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Tahimik"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Tahimik (Tahimik)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "I-reset"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Bumabalik sa limitasyon kapag puno na o pagkalipas ng 24 na oras."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Backlight ng ScreenPad"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Liwanag ng ScreenPad"
 
@@ -313,7 +467,12 @@ msgstr ""
 "Piliin lamang kung ano ang iyong ginagamit upang maiwasan ang mga hindi "
 "kinakailangang serbisyo at mga shortcut."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Hindi magagamit ang mga setting"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -321,7 +480,7 @@ msgstr ""
 "Mga shortcut na nakarehistro para sa Print/Super-Shift-s, XF86Launch1/"
 "XF86Tools, at XF86Display (F8 ay hindi nababago)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Naka-install ang sound fix na may suspend at resume hook."
 
@@ -329,9 +488,34 @@ msgstr "Naka-install ang sound fix na may suspend at resume hook."
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space pumipili ng component. Enter kumukumpirma. Esc kumakansela."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Nagsisimula sa (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Mga Setting ng System"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Hindi mabuksan ang Mga Setting ng System."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Mode ng pagpili ng teksto."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Hindi tumatakbo ang serbisyo ng mga setting ng ASUS."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Hindi mailapat ang pagbabago."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -344,7 +528,7 @@ msgstr ""
 "Maaaring tumagal ng ilang minuto habang dina-download at ini-install ang mga "
 "package."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -352,9 +536,14 @@ msgstr ""
 "Naka-install ang Touchpad Share gesture listener (hindi na-verify ang "
 "aktibong estado sa environment na ito)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Naka-install at aktibo ang Touchpad Share gesture listener."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Patayin kapag hindi nagta-type"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -374,6 +563,10 @@ msgstr "Bakit ito dialog?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Na-configure ang mga shortcut ng XFCE."
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "Na-install ang Mga Setting ng ZenBook."
 
 #, sh-format
 #~ msgid ""

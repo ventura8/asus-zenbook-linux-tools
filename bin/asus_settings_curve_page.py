@@ -7,7 +7,7 @@ from asus_i18n import gettext_message
 from asus_settings_curve_model import CurveModel
 from asus_settings_curve_view import CurveView
 from asus_settings_gtk import Adw, GLib, Gtk
-from asus_settings_widgets import level_name
+from asus_settings_widgets import level_name, show_switch
 
 SAVE_DELAY_MS = 400
 
@@ -37,7 +37,7 @@ class StepRow(Adw.ActionRow):
         self._updating = True
         enabled = self._level in self._model.enabled
         adjustable = enabled and not self._model.is_lowest(self._level)
-        self._switch.set_active(enabled)
+        show_switch(self._switch, enabled)
         self._switch.set_sensitive(not enabled or self._model.can_disable(self._level))
         self._spin.set_visible(adjustable)
         self.set_subtitle(gettext_message("Starts at (°C)") if adjustable else "")
@@ -101,7 +101,13 @@ class CurvePage(Adw.NavigationPage):
     @property
     def editing(self) -> bool:
         """Whether an edit is still waiting to be saved."""
-        return self._save_timer != 0
+        return bool(self._save_timer)
+
+    def flush(self) -> None:
+        """Save a pending edit now, because the window is closing."""
+        if self.editing:
+            GLib.source_remove(self._save_timer)
+            self._save()
 
     def show_state(self, state: dict) -> None:
         """Follow the service, except while the user is editing."""

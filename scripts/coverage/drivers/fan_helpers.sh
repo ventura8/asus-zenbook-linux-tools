@@ -41,6 +41,18 @@ chmod 666 "$tmp/platform/throttle_thermal_policy" 2>/dev/null
 _soft_expect 0 _read_current_fan_value "" >/dev/null
 printf 'x\n' > "$tmp/bad"
 _soft_expect 0 _read_current_fan_value "$tmp/bad" >/dev/null
+mkdir -p "$tmp/class/hwmon/hwmon0" "$tmp/class/hwmon/hwmon1" "$tmp/class/hwmon/hwmon2"
+printf 'coretemp\n' > "$tmp/class/hwmon/hwmon1/name"
+printf 'asus\n' > "$tmp/class/hwmon/hwmon2/name"
+printf '0\n' | tee "$tmp/class/hwmon/hwmon1/pwm1_enable" "$tmp/class/hwmon/hwmon2/pwm1_enable" >/dev/null
+export SYS_CLASS_ROOT="$tmp/class"
+_soft_expect 0 _clear_full_speed
+_soft_expect 0 _clear_full_speed
+rm "$tmp/class/hwmon/hwmon2/pwm1_enable"
+_soft_expect 0 _clear_full_speed
+printf '0\n' > "$tmp/class/hwmon/hwmon2/pwm1_enable"
+chmod 444 "$tmp/class/hwmon/hwmon2/pwm1_enable"
+_soft_expect 1 _clear_full_speed
 _soft_expect 0 _value_from_ppd_name balanced >/dev/null
 _soft_expect 0 _value_from_ppd_name performance >/dev/null
 _soft_expect 0 _value_from_ppd_name power-saver >/dev/null

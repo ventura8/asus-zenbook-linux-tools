@@ -287,7 +287,7 @@ Use this skill to validate project code quality, formatting, unit tests, and end
 
 - `ubuntu:26.04`
 - `debian:trixie`
-- `fedora:44`
+- `fedora:45`
 - `rocky:10`
 - `opensuse/tumbleweed`
 - `archlinux:latest`

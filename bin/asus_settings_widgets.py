@@ -62,9 +62,10 @@ class ChoiceButtons(Gtk.Box):
     def _on_toggled(self, button: Gtk.ToggleButton, value: object) -> None:
         if self._updating:
             return
+        chosen = button.get_active()
         # Clicking the active choice must not leave nothing selected.
         self.select(value)
-        if button.get_active():
+        if chosen:
             self._on_chosen(value)
 
 
@@ -73,6 +74,16 @@ def choice_row(title: str, subtitle: str, buttons: ChoiceButtons) -> Adw.ActionR
     row = Adw.ActionRow(title=title, subtitle=subtitle)
     row.add_suffix(buttons)
     return row
+
+
+def show_switch(switch: Gtk.Switch, active: bool) -> None:
+    """Set a switch only when it differs.
+
+    GTK applies a click when its short animation ends, and setting the switch
+    meanwhile, even to the value it has, would cancel that click.
+    """
+    if switch.get_active() != active:
+        switch.set_active(active)
 
 
 class SwitchRow(Adw.ActionRow):
@@ -92,7 +103,7 @@ class SwitchRow(Adw.ActionRow):
     def show_active(self, active: bool) -> None:
         """Display the current value."""
         self._updating = True
-        self.switch.set_active(active)
+        show_switch(self.switch, active)
         self._updating = False
 
     def _on_notify(self, *_change: object) -> None:

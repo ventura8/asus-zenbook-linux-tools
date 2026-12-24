@@ -64,7 +64,7 @@ class TestReleasePackageKinds(unittest.TestCase):
         """Known kinds return success from _release_pkg_kind_is_valid."""
         snippet = f"""
 source '{_KINDS}'
-_release_pkg_kind_is_valid rpm-fedora-44
+_release_pkg_kind_is_valid rpm-fedora-45
 """
         proc = run_bash_c(snippet, timeout=10)
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
@@ -81,7 +81,7 @@ _release_pkg_kind_is_valid not-a-package-kind
     def test_artifact_glob_per_kind(self) -> None:
         """Each kind maps to the artifact filename pattern used on GitHub Releases."""
         cases = {
-            "rpm-fedora-44": "asus-zenbook-linux-tools-*fc44*.rpm",
+            "rpm-fedora-45": "asus-zenbook-linux-tools-*fc45*.rpm",
             "rpm-rocky-10": "asus-zenbook-linux-tools-*.el10.noarch.rpm",
             "rpm-opensuse-tw": "asus-zenbook-linux-tools-*-1.noarch.rpm",
             "arch": "asus-zenbook-linux-tools-*.pkg.tar.*",
@@ -103,23 +103,23 @@ _release_pkg_artifact_glob '{kind}'
         """Validation fails when zero or multiple artifacts match the kind glob."""
         with tempfile.TemporaryDirectory() as tmp_dir:
             artifacts = Path(tmp_dir)
-            (artifacts / "asus-zenbook-linux-tools-1.0.3-1.fc44.noarch.rpm").write_text(
+            (artifacts / "asus-zenbook-linux-tools-1.0.3-1.fc45.noarch.rpm").write_text(
                 "rpm", encoding="utf-8"
             )
             ok_snippet = f"""
 source '{_KINDS}'
-_release_pkg_validate_artifact rpm-fedora-44 '{artifacts}'
+_release_pkg_validate_artifact rpm-fedora-45 '{artifacts}'
 """
             proc = run_bash_c(ok_snippet, timeout=10)
             self.assertEqual(proc.returncode, 0, msg=proc.stderr)
             self.assertTrue(proc.stdout.strip().endswith(".rpm"))
 
-            (artifacts / "asus-zenbook-linux-tools-1.0.3-2.fc44.noarch.rpm").write_text(
+            (artifacts / "asus-zenbook-linux-tools-1.0.3-2.fc45.noarch.rpm").write_text(
                 "rpm2", encoding="utf-8"
             )
             bad_snippet = f"""
 source '{_KINDS}'
-_release_pkg_validate_artifact rpm-fedora-44 '{artifacts}'
+_release_pkg_validate_artifact rpm-fedora-45 '{artifacts}'
 """
             proc = run_bash_c(bad_snippet, timeout=10)
             self.assertNotEqual(proc.returncode, 0, msg=proc.stdout)
@@ -162,7 +162,7 @@ _release_pkg_validate_artifact rpm-fedora-44 '{artifacts}'
         """Docker bind mounts need workspace-relative artifact directories."""
         with tempfile.TemporaryDirectory() as tmp_dir:
             repo = Path(tmp_dir) / "repo"
-            art = repo / "artifacts" / "rpm-fedora-44"
+            art = repo / "artifacts" / "rpm-fedora-45"
             art.mkdir(parents=True)
             missing = repo / ".rpm-build-rpm-opensuse-tw"
             snippet = f"""
@@ -171,7 +171,7 @@ _release_repo_relative_path '{repo}' '{art}'
 """
             proc = run_bash_c(snippet, timeout=10)
             self.assertEqual(proc.returncode, 0, msg=proc.stderr)
-            self.assertEqual(proc.stdout.strip(), "artifacts/rpm-fedora-44")
+            self.assertEqual(proc.stdout.strip(), "artifacts/rpm-fedora-45")
             snippet_missing = f"""
 source '{_KINDS}'
 _release_repo_relative_path '{repo}' '{missing}'

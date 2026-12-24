@@ -71,15 +71,16 @@ class CoolingGroup(Adw.PreferencesGroup):
         """Display the current cooling state."""
         available = state["fan_modes"]
         self.set_visible(bool(available))
-        for mode in available:
-            if mode not in self.modes.values:
-                self.modes.add(mode, level_name(mode), MODE_ICONS[mode])
-        temperature, speed = state.get("temperature"), state.get("fan_rpm")
-        self._temperature.set_label("–" if temperature is None else f"{temperature:.0f} °C")
-        self._speed.set_label("–" if speed is None else f"{speed} RPM")
+        for mode in [mode for mode in available if mode not in self.modes.values]:
+            self.modes.add(mode, level_name(mode), MODE_ICONS[mode])
+        self._show_readings(state.get("temperature"), state.get("fan_rpm"))
         self._curve = state["curve"]
         self.modes.select(None if state["curve_enabled"] else state.get("fan_mode"))
         self.curve_row.show_active(state["curve_enabled"])
+
+    def _show_readings(self, temperature: float | None, speed: int | None) -> None:
+        self._temperature.set_label("–" if temperature is None else f"{temperature:.0f} °C")
+        self._speed.set_label("–" if speed is None else f"{speed} RPM")
 
     def _on_mode(self, mode: object) -> None:
         self._change("SetFanMode", GLib.Variant("(s)", (mode,)))
@@ -104,7 +105,7 @@ class BatteryGroup(Adw.PreferencesGroup):
         for limit in (60, 80, 100):
             self.limits.add(limit, f"{limit}%")
         self.once = SwitchRow(
-            gettext_message("Charge to 100% once"),
+            gettext_message("Fully charge once"),
             gettext_message("Returns to the limit when full or after 24 hours."),
             lambda enabled: change("SetFullCharge", GLib.Variant("(b)", (enabled,))),
         )

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Turn the keyboard backlight off while nobody types, and back on after.
 
 Only the fact that a key event happened is used; event contents are discarded.
@@ -59,7 +58,7 @@ class KeyboardIdle:
         self._last_key = self._monotonic()
         level, self._restore_level = self._restore_level, 0
         # A level other than 0 means it was changed meanwhile; keep that choice.
-        if level and self._hardware.keyboard_backlight() == 0:
+        if level and not self.shown_level():
             self._hardware.set_keyboard_backlight(level)
 
     def tick(self) -> None:
@@ -104,6 +103,10 @@ class KeyWatcher:
             self._close(node)
         for node in present - set(self._open):
             self._add(node)
+
+    def close(self) -> None:
+        """Stop watching every keyboard."""
+        self.refresh(False)
 
     def _add(self, node: Path) -> None:
         try:

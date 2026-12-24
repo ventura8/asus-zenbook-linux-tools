@@ -30,7 +30,12 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d tampilan éksternal wungkul"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Wates nu leuwih handap ngajaga batré tetep séhat leuwih lila."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Modeu Tampilan ASUS"
 
@@ -43,15 +48,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Setélan ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools tos siap dianggo."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook Setélan"
 
@@ -67,6 +72,21 @@ msgstr ""
 "Nambahkeun jalan pondok keyboard Display Toggle, MyASUS Settings, jeung "
 "Share pikeun GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, atawa MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Sanggeus 1 menit"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Sanggeus 30 detik"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Sanggeus 5 menit"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -76,13 +96,33 @@ msgstr "Sadaya tampilan (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Sadaya tampilan (Utama + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Dina 95 °C kipas salawasna muter dina kecepatan pinuh."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "komponén sadia:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Lampu tukang"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Saimbang"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Batré"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Kaséhatan batré"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -96,9 +136,24 @@ msgstr "Kaméra diaktipkeun"
 msgid "Camera privacy"
 msgstr "Privasi kaméra"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Siklus ngecas: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Wates ngecas"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Pilih komponén"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Pilih pendinginan dumasar suhu prosésor"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -108,58 +163,94 @@ msgstr "Potong kompas kayu manis dikonpigurasikeun."
 msgid "Components [default: all]:"
 msgstr "Komponén [standar: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Konpigurasikeun potong kompas GNOME pikeun %s"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Konpigurasikeun potong kompas KDE Plasma pikeun %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Konpigurasikeun potong kompas Cinnamon pikeun %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Konpigurasikeun potong kompas LXQt Global Keys pikeun %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Konpigurasikeun potong kompas MATE pikeun %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konpigurasikeun potong kompas XFCE pikeun %s..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Pendinginan"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "perenah tampilan ayeuna"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Kurva sorangan"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Modeu tampilan"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Layar, sora, jaringan, jeung sajabana"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Édit kurva"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Asupkeun nomer komponén atawa ngaran, dipisahkeun ku koma."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "profil kipas"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Kecepatan kipas"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Kecepatan pinuh"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Eusian pinuh sakali"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap extension dipasang."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Potong kompas GNOME dikonpigurasi."
 
@@ -167,7 +258,12 @@ msgstr "Potong kompas GNOME dikonpigurasi."
 msgid "Hardware features for your Linux desktop"
 msgstr "Fitur hardware pikeun desktop Linux anjeun"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Luhur"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Pasang skrip sareng jasa"
 
@@ -179,9 +275,13 @@ msgstr "Pasang dependensi sistem"
 msgid "Installation cancelled by user."
 msgstr "Pamasangan dibatalkeun ku pangguna."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Pamasangan réngsé."
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "Komponén nu dipasang geus dianyarkeun."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -213,7 +313,7 @@ msgstr ""
 "alat screenshot desktop anjeun (GNOME, Spectacle, jeung sasama)."
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -225,9 +325,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Potong kompas KDE Plasma dikonpigurasi."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Kibor"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys ngonpigurasi."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Handap"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -242,28 +352,50 @@ msgstr "tampilan utama"
 msgid "Main display only"
 msgstr "tampilan utama wungkul"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Sedeng"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "Modeu: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Moal pernah"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Taya komponén anu dipilih. Teu aya anu diinstal."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Pareum"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Dina"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Kinerja"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Prestasi (Ngaronjatkeun)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Kinerja ogé ngidinan prosésor maké daya leuwih gedé, jadi bisa leuwih panas."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -272,15 +404,35 @@ msgstr ""
 "Pencét Enter pikeun ngainstal sakabéh komponén anu disarankeun, atawa tulis "
 "'all' atawa 'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Suhu prosésor"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Jempé"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Tenang (Tenang)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Balikkeun"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Balik deui ka wates lamun geus pinuh atawa sanggeus 24 jam."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Lampu tukang ScreenPad"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Kacaangan ScreenPad"
 
@@ -303,7 +455,12 @@ msgstr ""
 "Pilih naon waé anu anjeun anggo pikeun ngahindarkeun jasa sareng potong "
 "kompas anu teu perlu."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Setélan teu sadia"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -311,7 +468,7 @@ msgstr ""
 "Potong kompas didaptarkeun pikeun Print / Super-Shift-s, XF86Launch1 / "
 "XF86Tools, sarta XF86Display (F8 ditinggalkeun unchanged)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Perbaikan sora dipasang kalayan ngagantungkeun sareng neraskeun pancing."
@@ -320,9 +477,34 @@ msgstr ""
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space milih komponén. Enter mastikeun. Esc ngabolaykeun."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Dimimitian dina (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Setélan Sistem"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Setélan Sistem teu bisa dibuka."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Modeu pilihan téks."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Layanan setélan ASUS teu jalan."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Parobahan teu bisa diterapkeun."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -333,7 +515,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Ieu tiasa nyandak sababaraha menit bari pakét diunduh jeung diinstal."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -341,9 +523,14 @@ msgstr ""
 "Touchpad Share gesture listener dipasang (kaayaan aktip teu diverifikasi di "
 "lingkungan ieu)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener dipasang sareng aktip."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Pareuman lamun teu ngetik"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -363,6 +550,10 @@ msgstr "Naha dialog ieu?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "potong kompas XFCE ngonpigurasi."
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "Setélan ZenBook geus dipasang."
 
 #, sh-format
 #~ msgid ""

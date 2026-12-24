@@ -103,7 +103,7 @@ git diff --cached --stat
 * **Spell out ALL desktop families** when the release touches multi-DE support:
   GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, MATE.
 * Name the nine always-on distro lanes when the matrix or install path changes:
-  Ubuntu 26.04, Debian trixie, Fedora 44, Rocky 10, openSUSE Tumbleweed,
+  Ubuntu 26.04, Debian trixie, Fedora 45, Rocky 10, openSUSE Tumbleweed,
   Arch latest, openSUSE Leap 16.0, AlmaLinux 10, Manjaro base.
 
 ## Output files

@@ -14,7 +14,7 @@ from tests.unit.shell.shell_test_utils import run_shell_argv
 EXPECTED_DISTROS = (
     "ubuntu:26.04",
     "debian:trixie",
-    "fedora:44",
+    "fedora:45",
     "rocky:10",
     "opensuse/tumbleweed",
     "archlinux:latest",

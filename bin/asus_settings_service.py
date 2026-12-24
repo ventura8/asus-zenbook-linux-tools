@@ -10,7 +10,8 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
-from asus_settings_core import InvalidRequest, SettingsCore, restore_automatic_fan
+from asus_settings_core import InvalidRequest, SettingsCore
+from asus_settings_follower import restore_automatic_fan
 from asus_settings_hardware import Hardware, HardwareError
 from asus_settings_idle import KeyWatcher, keyboard_nodes
 from asus_settings_store import SettingsStore
@@ -23,6 +24,7 @@ BUS_NAME = "org.github.ventura8.AsusZenBook"
 OBJECT_PATH = "/org/github/ventura8/AsusZenBook"
 ACTION_ID = "org.github.ventura8.AsusZenBook.change-settings"
 TICK_SECONDS = 2
+DEVICE_ROOT = Path("/dev/input")
 
 INTROSPECTION = f"""
 <node>
@@ -107,7 +109,7 @@ class SettingsService:
         self._timer = 0
         self._exit_status = 0
         self._keys = KeyWatcher(
-            lambda: keyboard_nodes(core.hardware.sysfs_class, Path("/dev/input")),
+            lambda: keyboard_nodes(core.hardware.sysfs_class, DEVICE_ROOT),
             self._watch_keys,
             GLib.source_remove,
             self._on_key,
@@ -131,35 +133,33 @@ class SettingsService:
             signal.signal(number, self._on_signal)
         self.core.start()
         self._sync_timer()
-        Gio.bus_own_name_on_connection(
-            self.connection, BUS_NAME, Gio.BusNameOwnerFlags.NONE, None, self._on_name_lost
-        )
+        name = Gio.bus_own_name_on_connection(self.connection, BUS_NAME, Gio.BusNameOwnerFlags.NONE, None, self._on_name_lost)
         try:
             self.loop.run()
         finally:
-            self._keys.refresh(False)
+            Gio.bus_unown_name(name)
+            self._keys.close()
             self.core.stop()
         return self._exit_status
 
-    def _quit(self, status: int) -> None:
+    def quit(self, status: int) -> None:
+        """Leave the loop; ``run`` then restores the fan and returns *status*."""
         self._exit_status = status
         self.loop.quit()
 
     def _on_signal(self, _number: int, _frame: object) -> None:
-        self._quit(0)
+        self.quit(0)
 
     def _on_name_lost(self, _connection: Gio.DBusConnection, _name: str) -> None:
         _logger.error("The settings bus name is not available.")
-        self._quit(1)
+        self.quit(1)
 
     # Timer and sleep ---------------------------------------------------------
 
     @staticmethod
     def _watch_keys(descriptor: int, ready: Callable[[int], bool]) -> int:
         conditions = GLib.IOCondition.IN | GLib.IOCondition.HUP | GLib.IOCondition.ERR
-        return GLib.unix_fd_add_full(
-            GLib.PRIORITY_DEFAULT, descriptor, conditions, lambda number, _condition: ready(number)
-        )
+        return GLib.io_add_watch(descriptor, GLib.PRIORITY_DEFAULT, conditions, lambda *_event: ready(descriptor))
 
     def _on_key(self) -> None:
         try:
@@ -218,9 +218,7 @@ class SettingsService:
             return
         self._change(method, parameters.unpack(), invocation)
 
-    def _change(
-        self, method: str, arguments: tuple, invocation: Gio.DBusMethodInvocation
-    ) -> None:
+    def _change(self, method: str, arguments: tuple, invocation: Gio.DBusMethodInvocation) -> None:
         started = time.monotonic()
         outcome = "success"
         try:

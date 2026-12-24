@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Sysfs access for the ZenBook settings service.
 
 Callers pass validated values only. Every write is read back, because the
@@ -70,7 +69,7 @@ def run_command(command: list[str]) -> bool:
         )
     except (OSError, subprocess.TimeoutExpired):
         return False
-    return result.returncode == 0
+    return not result.returncode
 
 
 def _first_existing(paths: list[Path]) -> Path | None:
@@ -99,12 +98,7 @@ class Hardware:
         return _first_existing([directory / name]) if directory else None
 
     def _profile_file(self) -> Path | None:
-        return _first_existing(
-            [
-                self._platform / driver / "throttle_thermal_policy"
-                for driver in ("asus-nb-wmi", "asus-wmi")
-            ]
-        )
+        return _first_existing([self._platform / driver / "throttle_thermal_policy" for driver in ("asus-nb-wmi", "asus-wmi")])
 
     # Cooling -----------------------------------------------------------------
 
@@ -243,7 +237,7 @@ class Hardware:
         current, directory = self.screenpad_percent(), self._screenpad()
         if current is None or directory is None:
             raise HardwareError("ScreenPad not available")
-        if percent == 0:
+        if not percent:
             self._screenpad_off(current)
             return
         maximum = read_int(directory / "max_brightness") or 0

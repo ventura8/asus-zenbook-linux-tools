@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr ""
@@ -72,17 +72,17 @@ msgid ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
 msgstr ""
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:153
 #, python-format
 msgid "After 1 minute"
 msgstr ""
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "After 30 seconds"
 msgstr ""
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:154
 #, python-format
 msgid "After 5 minutes"
 msgstr ""
@@ -105,7 +105,7 @@ msgstr ""
 msgid "Available components:"
 msgstr ""
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "Backlight"
 msgstr ""
@@ -114,12 +114,12 @@ msgstr ""
 msgid "Balanced"
 msgstr ""
 
-#: bin/asus_settings_pages.py:102
+#: bin/asus_settings_pages.py:103
 #, python-format
 msgid "Battery"
 msgstr ""
 
-#: bin/asus_settings_pages.py:111
+#: bin/asus_settings_pages.py:112
 #, python-format
 msgid "Battery health"
 msgstr ""
@@ -136,19 +136,14 @@ msgstr ""
 msgid "Camera privacy"
 msgstr ""
 
-#: bin/asus_settings_pages.py:136
+#: bin/asus_settings_pages.py:137
 #, python-format
 msgid "Charge cycles: %d"
 msgstr ""
 
-#: bin/asus_settings_pages.py:116
+#: bin/asus_settings_pages.py:117
 #, python-format
 msgid "Charge limit"
-msgstr ""
-
-#: bin/asus_settings_pages.py:107
-#, python-format
-msgid "Charge to 100% once"
 msgstr ""
 
 #: install.sh:282
@@ -246,6 +241,11 @@ msgstr ""
 msgid "Full speed"
 msgstr ""
 
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr ""
+
 #: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr ""
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Hardware features for your Linux desktop"
 msgstr ""
 
-#: bin/asus_settings_pages.py:163
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "High"
 msgstr ""
@@ -317,7 +317,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr ""
 
-#: bin/asus_settings_pages.py:145
+#: bin/asus_settings_pages.py:146
 #, python-format
 msgid "Keyboard"
 msgstr ""
@@ -326,7 +326,7 @@ msgstr ""
 msgid "LXQt Global Keys configured."
 msgstr ""
 
-#: bin/asus_settings_pages.py:163
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Low"
 msgstr ""
@@ -344,7 +344,7 @@ msgstr ""
 msgid "Main display only"
 msgstr ""
 
-#: bin/asus_settings_pages.py:163
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Medium"
 msgstr ""
@@ -354,7 +354,7 @@ msgstr ""
 msgid "Mode: %s"
 msgstr ""
 
-#: bin/asus_settings_pages.py:150
+#: bin/asus_settings_pages.py:151
 #, python-format
 msgid "Never"
 msgstr ""
@@ -363,12 +363,12 @@ msgstr ""
 msgid "No components were selected. Nothing was installed."
 msgstr ""
 
-#: bin/asus-screenpad-toggle.sh:79
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr ""
 
-#: bin/asus-screenpad-toggle.sh:84
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr ""
@@ -412,12 +412,12 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr ""
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr ""
 
@@ -469,7 +469,7 @@ msgstr ""
 msgid "System Settings"
 msgstr ""
 
-#: bin/asus_settings_app.py:125 bin/asus_settings_app.py:133
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
 #, python-format
 msgid "System Settings could not be opened."
 msgstr ""
@@ -483,7 +483,7 @@ msgstr ""
 msgid "The ASUS settings service is not running."
 msgstr ""
 
-#: bin/asus_settings_app.py:100
+#: bin/asus_settings_app.py:103
 #, python-format
 msgid "The change could not be applied."
 msgstr ""
@@ -507,7 +507,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 
-#: bin/asus_settings_pages.py:148
+#: bin/asus_settings_pages.py:149
 #, python-format
 msgid "Turn off when not typing"
 msgstr ""
@@ -529,6 +529,6 @@ msgstr ""
 msgid "XFCE shortcuts configured."
 msgstr ""
 
-#: lib/install-settings-app.sh:69
+#: lib/install-settings-app.sh:70
 msgid "ZenBook Settings installed."
 msgstr ""

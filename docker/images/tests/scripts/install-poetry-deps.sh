@@ -17,6 +17,12 @@ if [ -f VERSION ]; then
     poetry version "$(tr -d '[:space:]' < VERSION)"
 fi
 poetry install --with dev --no-interaction --no-root
+# The distribution's PyGObject belongs to its own Python and has no wheel, so
+# let the environment see system packages; its own packages still come first.
+if "$PYTHON_BIN" -c 'import gi' 2>/dev/null; then
+    sed -i 's/^include-system-site-packages = false$/include-system-site-packages = true/' .venv/pyvenv.cfg
+    .venv/bin/python -c 'import gi'
+fi
 # set -u safe: HOME may be unset in minimal Docker RUN environments.
 if [ -n "${HOME:-}" ]; then
     rm -rf "${HOME}/.cache/pypoetry"

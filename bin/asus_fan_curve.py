@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Stepped fan curve: pure decision logic without hardware access.
 
 A curve maps cooling levels to the CPU temperature that starts them. The
@@ -8,6 +7,7 @@ levels it does expose.
 
 from __future__ import annotations
 
+import itertools
 from collections.abc import Mapping
 
 LEVELS = ("quiet", "balanced", "performance", "full")
@@ -37,7 +37,7 @@ def _check_starts(starts: list[int]) -> None:
     for start in starts:
         if not MIN_START <= start <= MAX_START:
             raise CurveError(f"start temperatures must be {MIN_START}-{MAX_START} °C")
-    for lower, upper in zip(starts, starts[1:], strict=False):
+    for lower, upper in itertools.pairwise(starts):
         if upper - lower < MIN_GAP:
             raise CurveError(f"steps must be at least {MIN_GAP} °C apart")
 
@@ -48,11 +48,11 @@ def validate_curve(raw: Mapping[str, int]) -> dict[str, int]:
     The lowest enabled level always applies from 0 °C, whatever was sent.
     """
     checked = {level: _checked_level(level, start) for level, start in raw.items()}
-    ordered = [level for level in LEVELS if level in checked]
-    if len(ordered) < 2:
+    if len(checked) < 2:
         raise CurveError("a curve needs at least two levels")
-    _check_starts([checked[level] for level in ordered[1:]])
-    return {level: checked[level] if index else 0 for index, level in enumerate(ordered)}
+    lowest, *ordered = sorted(checked, key=LEVELS.index)
+    _check_starts([checked[level] for level in ordered])
+    return {lowest: 0} | {level: checked[level] for level in ordered}
 
 
 class CurveController:
@@ -69,6 +69,12 @@ class CurveController:
         self.level: str | None = None
         self._cool_since: float | None = None
         self._previous: float | None = None
+
+    def reset(self) -> None:
+        """Forget earlier samples, so the next one decides afresh."""
+        self.level = None
+        self._cool_since = None
+        self._previous = None
 
     def _sustained(self, temperature: float) -> float:
         """The lower of the last two samples, unless this one is critical."""

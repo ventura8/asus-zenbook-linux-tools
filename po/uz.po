@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d faqat tashqi displey"
 msgstr[1] "%d faqat tashqi displeylar"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Pastroq chegara batareyani uzoqroq soz saqlaydi."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS displey rejimi"
 
@@ -45,15 +50,15 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux sozlamasi %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools foydalanishga tayyor."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook sozlamalari"
 
@@ -71,6 +76,21 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon yoki MATE uchun Display Toggle, "
 "MyASUS Settings va Share klaviatura yorliqlarini qo‘shadi."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "1 daqiqadan keyin"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "30 soniyadan keyin"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "5 daqiqadan keyin"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -80,13 +100,33 @@ msgstr "Barcha displeylar (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Barcha displeylar (Asosiy + Ekran paneli)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "95 °C da ventilyator doim toʻliq tezlikda ishlaydi."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Mavjud komponentlar:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Yoritish"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Balanslangan"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Batareya"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Batareya holati"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -100,9 +140,24 @@ msgstr "Kamera yoqilgan"
 msgid "Camera privacy"
 msgstr "Kamera maxfiyligi"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Quvvatlash sikllari: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Quvvatlash chegarasi"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Komponentlarni tanlang"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Sovitishni protsessor harorati boʻyicha tanlash"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -112,59 +167,95 @@ msgstr "Cinnamon yorliqlari sozlandi."
 msgid "Components [default: all]:"
 msgstr "Komponentlar [standart: all]:"
 
-#: lib/install-gnome.sh:580
-#, sh-format
+#: lib/install-gnome.sh:491
+#, sh-format, sh-printf-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s uchun GNOME yorliqlarini sozlang"
 
 #: lib/install-kde.sh:339
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "%s uchun KDE plazma yorliqlarini sozlang"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "%s uchun Cinnamon yorliqlarini sozlang..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "%s uchun LXQt Global Keys yorliqlarini sozlang..."
 
 #: lib/install-mate.sh:198
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "%s uchun MATE yorliqlarini sozlang..."
 
 #: lib/install-xfce.sh:177
-#, sh-format
+#, sh-format, sh-printf-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s uchun XFCE yorliqlarini sozlang..."
+
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Sovitish"
 
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Joriy displey tartibi"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Maxsus egri chiziq"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Ko'rsatish rejimi"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Ekranlar, tovush, tarmoq va qolgan hamma narsa"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Egri chiziqni tahrirlash"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr ""
 "Komponent raqamlari yoki nomlarini vergul bilan ajratilgan holda kiriting."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Muxlis profili"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Ventilyator tezligi"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Toʻliq tezlik"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Bir marta toʻliq quvvatlash"
+
+#: lib/install-gnome-extension.sh:120
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap kengaytmasi o'rnatildi."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "GNOME yorliqlari sozlangan."
 
@@ -172,7 +263,12 @@ msgstr "GNOME yorliqlari sozlangan."
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux ish stoli uchun apparat xususiyatlari"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Yuqori"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Skriptlar va xizmatlarni o'rnating"
 
@@ -184,9 +280,13 @@ msgstr "Tizimga bog'liqliklarni o'rnating"
 msgid "Installation cancelled by user."
 msgstr "O'rnatish foydalanuvchi tomonidan bekor qilindi."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Oʻrnatish tugallandi."
+
+#: lib/install-refresh.sh:128
+msgid "Installed components updated."
+msgstr "Oʻrnatilgan komponentlar yangilandi."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -221,7 +321,7 @@ msgstr ""
 "o‘rnatadi."
 
 #: lib/install-selection.sh:205
-#, sh-format
+#, sh-format, sh-printf-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -233,9 +333,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE plazma yorliqlari sozlandi."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Klaviatura"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global kalitlari sozlangan."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Past"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -250,28 +360,51 @@ msgstr "Asosiy displey"
 msgid "Main display only"
 msgstr "Faqat asosiy displey"
 
-#: bin/asus-fan-toggle.sh:249
-#, sh-format
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Oʻrtacha"
+
+#: bin/asus-fan-toggle.sh:273
+#, sh-format, sh-printf-format
 msgid "Mode: %s"
 msgstr "Rejim: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Hech qachon"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Hech qanday komponent tanlanmagan. Hech narsa o'rnatilmadi."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Oʻchirilgan"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Yoniq"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Unumdorlik"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Ishlash (boost)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Unumdorlik rejimi protsessorga koʻproq quvvat olishga ham imkon beradi, "
+"shuning uchun u koʻproq qizishi mumkin."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -280,15 +413,35 @@ msgstr ""
 "Barcha tavsiya etilgan komponentlarni o‘rnatish uchun Enter bosing yoki "
 "'all' yoki 'none' yozing."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Protsessor harorati"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Sokin"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Jim (jim)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Tiklash"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Toʻliq quvvatlanganda yoki 24 soatdan keyin chegaraga qaytadi."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad orqa nuri"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Ekran paneli yorqinligi"
 
@@ -311,7 +464,12 @@ msgstr ""
 "Keraksiz xizmatlar va yorliqlardan qochish uchun faqat foydalanadigan "
 "narsani tanlang."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Sozlamalar mavjud emas"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -319,7 +477,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools va XF86Display uchun ro'yxatdan "
 "o'tgan yorliqlar (F8 o'zgarmagan)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:447
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "To'xtatib turish va davom ettirish kancasi bilan o'rnatilgan ovozni tuzatish."
@@ -328,9 +486,34 @@ msgstr ""
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space komponentni tanlaydi. Enter tasdiqlaydi. Esc bekor qiladi."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Boshlanishi (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Tizim sozlamalari"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Tizim sozlamalarini ochib boʻlmadi."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Matn tanlash rejimi."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "ASUS sozlamalar xizmati ishlamayapti."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Oʻzgarishni qoʻllab boʻlmadi."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -342,7 +525,7 @@ msgid ""
 msgstr ""
 "Paketlar yuklab olinib o‘rnatilayotganda bu bir necha daqiqa olishi mumkin."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:316
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -350,10 +533,15 @@ msgstr ""
 "Sensorli panelni almashish imo-ishoralari tinglovchisi oʻrnatilgan (faol "
 "holat bu muhitda tasdiqlanmagan)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:311
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "Sensorli panel almashish imo-ishoralari tinglovchisi oʻrnatilgan va faol."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Yozilmayotganda oʻchirish"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -371,6 +559,10 @@ msgstr "Nega bu dialog?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE yorliqlari sozlangan."
+
+#: lib/install-settings-app.sh:70
+msgid "ZenBook Settings installed."
+msgstr "ZenBook sozlamalari oʻrnatildi."
 
 #, sh-format
 #~ msgid ""

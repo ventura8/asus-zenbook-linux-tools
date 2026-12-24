@@ -419,6 +419,8 @@ _run_kcov_desktop_install_helpers() {
         _kcov_expect_run_env "0" "$kcov_root" mate_helpers \
             REPO_ROOT="$(pwd)" DESTDIR="$mate_dest" \
             "$(_kcov_driver mate_helpers.sh)"
+        _kcov_expect_run_env "0" "$kcov_root" refresh_helpers \
+            REPO_ROOT="$(pwd)" "$(_kcov_driver refresh_helpers.sh)"
         _kcov_expect_run_env "0" "$kcov_root" gnome_helpers \
             REPO_ROOT="$(pwd)" DESTDIR="$gnome_dest" \
             "$(_kcov_driver gnome_helpers.sh)"
