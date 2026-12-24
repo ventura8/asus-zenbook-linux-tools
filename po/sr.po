@@ -56,7 +56,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Подешавање ASUS ZenBook Linux %s"
 
@@ -173,32 +173,32 @@ msgid "Components [default: all]:"
 msgstr "Компоненте [подразумевано: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Конфигуришите ГНОМЕ пречице за %s"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Конфигуришите КДЕ Пласма пречице за %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Конфигуришите Cinnamon пречице за %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Конфигуришите LXQt Global Keys пречице за %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Конфигуришите MATE пречице за %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Конфигуришите XFCE пречице за %s..."
 
@@ -323,7 +323,7 @@ msgstr ""
 "отвара алат за снимке екрана радне површине (GNOME, Spectacle и слично)."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -368,7 +368,7 @@ msgid "Medium"
 msgstr "Средње"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "Режим: %s"
 

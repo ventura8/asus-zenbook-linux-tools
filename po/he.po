@@ -53,7 +53,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "הגדרת ASUS ZenBook Linux %s"
 
@@ -169,32 +169,32 @@ msgid "Components [default: all]:"
 msgstr "רכיבים [ברירת מחדל: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "הגדר קיצורי דרך של GNOME עבור %s"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "הגדר קיצורי דרך של KDE Plasma עבור %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "הגדר קיצורי דרך של Cinnamon עבור %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "הגדר קיצורי דרך של LXQt Global Keys עבור %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "הגדר קיצורי דרך של MATE עבור %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "הגדר קיצורי דרך של XFCE עבור %s..."
 
@@ -318,7 +318,7 @@ msgstr ""
 "כלי צילום המסך של שולחן העבודה (GNOME, Spectacle וכדומה)."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -362,7 +362,7 @@ msgid "Medium"
 msgstr "בינונית"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "מצב: %s"
 

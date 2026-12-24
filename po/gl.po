@@ -50,7 +50,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Configuración de ASUS ZenBook Linux %s"
 
@@ -168,32 +168,32 @@ msgid "Components [default: all]:"
 msgstr "Compoñentes [predeterminado: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Configura atallos de GNOME para %s"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Configura os atallos de KDE Plasma para %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Configura atallos de Cinnamon para %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Configura atallos de LXQt Global Keys para %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Configura atallos de MATE para %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Configura atallos de XFCE para %s..."
 
@@ -320,7 +320,7 @@ msgstr ""
 "Spectacle e similares)."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -365,7 +365,7 @@ msgid "Medium"
 msgstr "Medio"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "Modo: %s"
 

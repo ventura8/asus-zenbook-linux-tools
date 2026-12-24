@@ -48,7 +48,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux 설정 %s"
 
@@ -164,32 +164,32 @@ msgid "Components [default: all]:"
 msgstr "구성 요소 [기본값: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s에 대한 그놈 바로가기 구성"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "%s에 대한 KDE 플라즈마 바로가기 구성"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "%s에 대한 Cinnamon 바로가기 구성..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "%s에 대한 LXQt Global Keys 바로가기 구성..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "%s에 대한 MATE 바로가기 구성..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s에 대한 XFCE 바로가기 구성..."
 
@@ -313,7 +313,7 @@ msgstr ""
 "록 터치패드 Share 제스처 리스너를 설치합니다."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -357,7 +357,7 @@ msgid "Medium"
 msgstr "중간"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "모드: %s"
 

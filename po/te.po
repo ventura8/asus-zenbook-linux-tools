@@ -50,7 +50,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux సెటప్ %s"
 
@@ -166,32 +166,32 @@ msgid "Components [default: all]:"
 msgstr "భాగాలు [డిఫాల్ట్: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s కోసం గ్నోమ్ సత్వరమార్గాలను కాన్ఫిగర్ చేయండి"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "%s కోసం KDE ప్లాస్మా షార్ట్‌కట్‌లను కాన్ఫిగర్ చేయండి"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "%s కోసం Cinnamon సత్వరమార్గాలను కాన్ఫిగర్ చేయండి..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "%s కోసం LXQt Global Keys సత్వరమార్గాలను కాన్ఫిగర్ చేయండి..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "%s కోసం MATE సత్వరమార్గాలను కాన్ఫిగర్ చేయండి..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s కోసం XFCE సత్వరమార్గాలను కాన్ఫిగర్ చేయండి..."
 
@@ -315,7 +315,7 @@ msgstr ""
 "తెరవడానికి touchpad Share జెస్చర్ listener ఇన్‌స్టాల్ చేస్తుంది."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -358,7 +358,7 @@ msgid "Medium"
 msgstr "మధ్యస్థం"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "మోడ్: %s"
 

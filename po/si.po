@@ -51,7 +51,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux සැකසුම %s"
 
@@ -167,32 +167,32 @@ msgid "Components [default: all]:"
 msgstr "සංරචක [පෙරනිමි: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s සඳහා GNOME කෙටිමං වින්‍යාස කරන්න"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "%s සඳහා KDE ප්ලාස්මා කෙටිමං වින්‍යාස කරන්න"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "%s සඳහා Cinnamon කෙටිමං වින්‍යාස කරන්න..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "%s සඳහා LXQt Global Keys කෙටිමං වින්‍යාස කරන්න..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "%s සඳහා MATE කෙටිමං වින්‍යාස කරන්න..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s සඳහා XFCE කෙටිමං වින්‍යාස කරන්න..."
 
@@ -316,7 +316,7 @@ msgstr ""
 "වන ලෙස touchpad Share අභිනය listener ස්ථාපනය කරයි."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -359,7 +359,7 @@ msgid "Medium"
 msgstr "මධ්‍යම"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "මාදිලිය: %s"
 

@@ -34,6 +34,8 @@ import sys
 
 path = Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
+# gettext 1.0 adds a flag that 0.2x does not know; both must produce the same template.
+text = text.replace(", sh-printf-format", "")
 lines = [
     '"POT-Creation-Date: 1970-01-01 00:00+0000\\n"'
     if line.startswith('"POT-Creation-Date:')

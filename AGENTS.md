@@ -120,6 +120,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   real window with `xdotool`. One `Gtk.Application` per test process; the private bus has no service directories,
   so host portals never start. These run in the Debian coverage image; they skip only where GTK or Xvfb is missing.
 
+- `extract_pot.sh` drops the `sh-printf-format` flag that gettext 1.0 adds, so hosts and the lint image (0.23)
+  generate an identical template. Keep such version differences in `_normalize_pot`.
+
 ## Launchpad PPA Release (Ubuntu resolute + stonking)
 
 - Tag push `v*` runs [`.github/workflows/ppa-release.yml`](.github/workflows/ppa-release.yml):

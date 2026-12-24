@@ -51,7 +51,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Hoʻonohonoho ASUS ZenBook Linux %s"
 
@@ -168,32 +168,32 @@ msgid "Components [default: all]:"
 msgstr "Nā ʻāpana [paʻamau: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "E hoʻonohonoho i nā pōkole GNOME no %s"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Hoʻonohonoho i nā pōkole KDE Plasma no %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "E hoʻonohonoho i nā pōkole Cinnamon no %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "E hoʻonohonoho i nā pōkole LXQt Global Keys no %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "E hoʻonohonoho i nā pōkole MATE no %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "E hoʻonohonoho i nā pōkole XFCE no %s..."
 
@@ -320,7 +320,7 @@ msgstr ""
 "nā hoa)."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -365,7 +365,7 @@ msgid "Medium"
 msgstr "Waena"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "Ke ano: %s"
 

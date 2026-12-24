@@ -48,7 +48,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Iṣeto ASUS ZenBook Linux %s"
 
@@ -164,32 +164,32 @@ msgid "Components [default: all]:"
 msgstr "Awọn apa [a<fim-middle>iyipada: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Ṣe atunto awọn ọna abuja GNOME fun %s"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "Ṣe atunto awọn ọna abuja Plasma KDE fun %s"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "Ṣe atunto awọn ọna abuja Cinnamon fun %s..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "Ṣe atunto awọn ọna abuja LXQt Global Keys fun %s..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "Ṣe atunto awọn ọna abuja MATE fun %s..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Ṣe atunto awọn ọna abuja XFCE fun %s..."
 
@@ -313,7 +313,7 @@ msgstr ""
 "irinṣẹ screenshot desktop (GNOME, Spectacle ati iru wọn)."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -357,7 +357,7 @@ msgid "Medium"
 msgstr "Àárín"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "Ipo: %s"
 

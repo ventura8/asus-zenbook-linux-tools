@@ -50,7 +50,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux സജ്ജീകരണം %s"
 
@@ -166,32 +166,32 @@ msgid "Components [default: all]:"
 msgstr "ഘടകങ്ങൾ [സ്ഥിരസ്ഥിതി: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s എന്നതിനായി ഗ്നോം കുറുക്കുവഴികൾ കോൺഫിഗർ ചെയ്യുക"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "%s എന്നതിനായി കെഡിഇ പ്ലാസ്മ കുറുക്കുവഴികൾ കോൺഫിഗർ ചെയ്യുക"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "%s എന്നതിനായി Cinnamon കുറുക്കുവഴികൾ കോൺഫിഗർ ചെയ്യുക..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "%s എന്നതിനായി LXQt Global Keys കുറുക്കുവഴികൾ കോൺഫിഗർ ചെയ്യുക..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "%s എന്നതിനായി MATE കുറുക്കുവഴികൾ കോൺഫിഗർ ചെയ്യുക..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s എന്നതിനായി XFCE കുറുക്കുവഴികൾ കോൺഫിഗർ ചെയ്യുക..."
 
@@ -315,7 +315,7 @@ msgstr ""
 "സമാനങ്ങൾ) തുറക്കാൻ touchpad Share ജെസ്ചർ listener ഇൻസ്റ്റാൾ ചെയ്യുന്നു."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -360,7 +360,7 @@ msgid "Medium"
 msgstr "ഇടത്തരം"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "മോഡ്: %s"
 

@@ -50,7 +50,7 @@ msgid "ASUS ZenBook"
 msgstr "ASUS ZenBook"
 
 #: lib/install-selection-tui.sh:8 lib/install-shared.sh:122
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "د ASUS ZenBook Linux تنظیم %s"
 
@@ -166,32 +166,32 @@ msgid "Components [default: all]:"
 msgstr "برخې [اصلي: all]:"
 
 #: lib/install-gnome.sh:491
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "د %s لپاره د ګینوم شارټ کټونه تنظیم کړئ"
 
 #: lib/install-kde.sh:339
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configure KDE Plasma shortcuts for %s"
 msgstr "د %s لپاره د KDE پلازما شارټ کټونه تنظیم کړئ"
 
 #: lib/install-cinnamon.sh:281
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring Cinnamon shortcuts for %s..."
 msgstr "د %s لپاره د Cinnamon شارټ کټونه تنظیم کړئ..."
 
 #: lib/install-lxqt.sh:361
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring LXQt Global Keys for %s..."
 msgstr "د %s لپاره د LXQt Global Keys شارټ کټونه تنظیم کړئ..."
 
 #: lib/install-mate.sh:198
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring MATE shortcuts for %s..."
 msgstr "د %s لپاره د MATE شارټ کټونه تنظیم کړئ..."
 
 #: lib/install-xfce.sh:177
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "د %s لپاره د XFCE شارټ کټونه تنظیم کړئ..."
 
@@ -315,7 +315,7 @@ msgstr ""
 "ډیسکټاپ سکرین شاټ وسیله (GNOME، Spectacle او ورته) پرانیزي."
 
 #: lib/install-selection.sh:205
-#, sh-format, sh-printf-format
+#, sh-format
 msgid ""
 "Invalid selection: %s. Enter numbers (1,2,3,4), component names, all, or "
 "none."
@@ -359,7 +359,7 @@ msgid "Medium"
 msgstr "منځنی"
 
 #: bin/asus-fan-toggle.sh:273
-#, sh-format, sh-printf-format
+#, sh-format
 msgid "Mode: %s"
 msgstr "طریقه: %s"
 
