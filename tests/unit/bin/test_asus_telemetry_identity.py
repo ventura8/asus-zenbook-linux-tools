@@ -26,7 +26,9 @@ import asus_telemetry
 def main():
     try:
         print("ready", flush=True)
-        time.sleep(30)
+        # Short steps: a signal just before one long sleep would only be seen after it.
+        for _ in range(600):
+            time.sleep(0.05)
     finally:
         print("cleaned", flush=True)
 
