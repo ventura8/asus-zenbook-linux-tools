@@ -285,7 +285,7 @@ msgstr "Nofoanan'ny mpampiasa ny fametrahana."
 msgid "Installation complete."
 msgstr "Vita ny fametrahana."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Nohavaozina ny singa napetraka."
 
@@ -477,7 +477,7 @@ msgstr ""
 "Shortcuts voasoratra ho an'ny Print/Super-Shift-s, XF86Launch1/XF86Tools, "
 "ary XF86Display (F8 navela tsy niova)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Napetraka miaraka amin'ny fatorana fampiatoana sy famerenana indray ny "
@@ -527,7 +527,7 @@ msgstr ""
 "Mety haharitra minitra vitsivitsy izany raha ampidinina sy apetraka ny "
 "packages."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -535,7 +535,7 @@ msgstr ""
 "Touchpad Share gesture listener napetraka (tsy voamarina amin'ity tontolo "
 "ity ny toe-javatra mavitrika)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener napetraka sy mavitrika."
 
@@ -563,7 +563,7 @@ msgstr "Nahoana ity fifanakalozan-kevitra ity?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE hitsin-dàlana voarindra."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Voapetraka ny fikirana ZenBook."
 

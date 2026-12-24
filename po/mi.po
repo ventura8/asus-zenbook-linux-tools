@@ -280,7 +280,7 @@ msgstr "Kua whakakorehia e te kaiwhakamahi te whakaurunga."
 msgid "Installation complete."
 msgstr "Kua oti te whakaurunga."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Kua whakahoutia ngā wāhanga kua tāutahia."
 
@@ -473,7 +473,7 @@ msgstr ""
 "Pokatata kua rēhitatia mo te Tā/Super-Shift-s, XF86Launch1/XF86Tools, me te "
 "XF86Display (F8 karekau i huri)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Ko te whakatika oro kua whakauruhia me te matau whakatārewa me te whakaara "
@@ -524,7 +524,7 @@ msgstr ""
 "Ka taea te tango i ētahi meneti i te wā e tikiuhia ana, e tāutahia ana ngā "
 "mōkihi."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -532,7 +532,7 @@ msgstr ""
 "Kua whakauruhia te kaiwhakarongo tohu tohu Touchpad (kaore i manatokohia te "
 "ahua hohe i tenei taiao)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Kua whakauruhia te kaiwhakarongo tohu a Touchpad Share me te hohe."
 
@@ -560,7 +560,7 @@ msgstr "He aha tenei korero?"
 msgid "XFCE shortcuts configured."
 msgstr "Kua whirihorahia nga pokatata XFCE."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Kua tāutahia ngā Tautuhinga ZenBook."
 

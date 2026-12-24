@@ -282,7 +282,7 @@ msgstr "Installacion anullada per l'utilizaire."
 msgid "Installation complete."
 msgstr "Installacion acabada."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Components installats meses a jorn."
 
@@ -475,7 +475,7 @@ msgstr ""
 "Acorchis enregistrats per Print/Super-Maj-s, XF86Launch1/XF86Tools, e "
 "XF86Display (F8 daissat sens cambiament)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Correccion de son installada amb un croc de suspension e de represa."
 
@@ -523,7 +523,7 @@ msgstr ""
 "Aquò pòt prene qualques minutas pendent lo telecargament e l'installacion "
 "dels paquets."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -531,7 +531,7 @@ msgstr ""
 "Touchpad Share gesture listener installat (estat actiu pas verificat dins "
 "aqueste environament)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share geste listener installat e actiu."
 
@@ -559,7 +559,7 @@ msgstr "Perqué aqueste dialòg?"
 msgid "XFCE shortcuts configured."
 msgstr "Acorchis XFCE configurats."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Paramètres ZenBook installats."
 

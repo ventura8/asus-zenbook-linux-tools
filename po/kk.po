@@ -284,7 +284,7 @@ msgstr "Пайдаланушы орнатудан бас тартты."
 msgid "Installation complete."
 msgstr "Орнату аяқталды."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Орнатылған құрамдастар жаңартылды."
 
@@ -475,7 +475,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools және XF86Display үшін тіркелген "
 "таңбашалар (F8 өзгеріссіз қалдырылды)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Аспалы және жалғастыру ілгегімен орнатылған дыбысты түзету."
 
@@ -521,7 +521,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Пакеттер жүктеліп орнатылғанда бұл бірнеше минут алуы мүмкін."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -529,7 +529,7 @@ msgstr ""
 "Сенсорлы тақтаны ортақ пайдалану қимылын тыңдаушы орнатылған (белсенді күй "
 "бұл ортада расталмаған)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорлы тақта Ортақ қимыл тыңдаушысы орнатылған және белсенді."
 
@@ -556,7 +556,7 @@ msgstr "Неліктен бұл диалог?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE таңбашалары конфигурацияланды."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook баптаулары орнатылды."
 

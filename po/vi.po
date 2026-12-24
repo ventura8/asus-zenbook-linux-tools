@@ -281,7 +281,7 @@ msgstr "Người dùng đã hủy cài đặt."
 msgid "Installation complete."
 msgstr "Cài đặt hoàn tất."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Đã cập nhật các thành phần đã cài đặt."
 
@@ -471,7 +471,7 @@ msgstr ""
 "Các phím tắt đã đăng ký cho Print/Super-Shift-s, XF86Launch1/XF86Tools và "
 "XF86Display (F8 không thay đổi)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Sửa lỗi âm thanh được cài đặt bằng móc tạm dừng và tiếp tục."
 
@@ -519,7 +519,7 @@ msgstr ""
 "Quá trình này có thể mất vài phút trong khi các gói được tải xuống và cài "
 "đặt."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -527,7 +527,7 @@ msgstr ""
 "Đã cài đặt trình nghe cử chỉ Chia sẻ bàn di chuột (trạng thái hoạt động chưa "
 "được xác minh trong môi trường này)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Trình nghe cử chỉ Chia sẻ bàn di chuột đã được cài đặt và hoạt động."
 
@@ -555,7 +555,7 @@ msgstr "Tại sao lại có hộp thoại này?"
 msgid "XFCE shortcuts configured."
 msgstr "Các phím tắt XFCE được định cấu hình."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Đã cài đặt Cài đặt ZenBook."
 

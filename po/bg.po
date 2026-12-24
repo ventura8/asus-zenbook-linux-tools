@@ -283,7 +283,7 @@ msgstr "Инсталацията е отменена от потребителя
 msgid "Installation complete."
 msgstr "Инсталацията е завършена."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Инсталираните компоненти са обновени."
 
@@ -475,7 +475,7 @@ msgstr ""
 "Преки пътища, регистрирани за Print/Super-Shift-s, XF86Launch1/XF86Tools и "
 "XF86Display (F8 остава непроменен)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Корекцията на звука е инсталирана с кука за спиране и възобновяване."
 
@@ -522,7 +522,7 @@ msgid ""
 msgstr ""
 "Това може да отнеме няколко минути, докато пакетите се изтеглят и инсталират."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -530,7 +530,7 @@ msgstr ""
 "Инсталиран слушател на жестове за споделяне на тъчпад (активното състояние "
 "не е потвърдено в тази среда)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Слушателят на жестове за споделяне на тъчпада е инсталиран и активен."
 
@@ -558,7 +558,7 @@ msgstr "Защо този диалог?"
 msgid "XFCE shortcuts configured."
 msgstr "Конфигурирани преки пътища за XFCE."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Настройките на ZenBook са инсталирани."
 

@@ -45,8 +45,8 @@ _run_refresh_component_paths() {
     _soft_expect 0 refresh_installed_components "$REPO_ROOT"
     _soft_expect 1 _refresh_component_files "$tmp/missing"
     KCOV_FAIL=try-restart _soft_expect 1 refresh_installed_components "$REPO_ROOT"
-    KCOV_FAIL=start _REFRESH_START_SETTINGS=1 _soft_expect 1 _refresh_restart_units
-    KCOV_STATE=offline _soft_expect 0 _refresh_restart_units
+    KCOV_FAIL=start _REFRESH_START_SETTINGS=1 _soft_expect 1 _refresh_apply_units
+    KCOV_STATE=offline _soft_expect 0 _refresh_apply_units
 }
 
 _run_refresh_gnome_paths() {

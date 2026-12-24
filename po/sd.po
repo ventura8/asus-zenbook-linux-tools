@@ -281,7 +281,7 @@ msgstr "استعمال ڪندڙ طرفان تنصيب منسوخ ڪئي وئي."
 msgid "Installation complete."
 msgstr "انسٽاليشن مڪمل."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "انسٽال ٿيل جزا اپڊيٽ ٿي ويا."
 
@@ -466,7 +466,7 @@ msgstr ""
 "پرنٽ/Super-Shift-s، XF86Launch1/XF86Tools، ۽ XF86Display لاءِ رجسٽر ٿيل شارٽ "
 "ڪٽ (F8 اڻ تبديل ٿيل ڇڏي ويو)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "سائونڊ فڪس کي معطل ڪرڻ ۽ ٻيهر شروع ڪرڻ واري ٿلهي سان نصب ڪيو ويو آهي."
 
@@ -512,14 +512,14 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "پيڪيجز ڊائون لوڊ ۽ انسٽال ٿيڻ وقت هي ڪجهه منٽ وٺي سگهي ٿو."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr ""
 "ٽچ پيڊ شيئر اشارو ٻڌندڙ انسٽال ٿيل (فعال حالت هن ماحول ۾ تصديق ٿيل ناهي)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ٽچ پيڊ شيئر اشارو ٻڌندڙ انسٽال ٿيل ۽ فعال."
 
@@ -545,7 +545,7 @@ msgstr "هي ڊائلاگ ڇو؟"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE شارٽ ڪٽ ترتيب ڏنل."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook سيٽنگون انسٽال ٿي ويون."
 

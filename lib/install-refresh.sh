@@ -15,11 +15,16 @@ _refresh_has_unit() {
 _refresh_wmi() {
     local src_dir="$1"
     _refresh_has_unit asus-hotkey-daemon.service || return 0
-    _deploy_wmi_binaries "$src_dir" || return 1
-    _deploy_wmi_static_assets "$src_dir" || return 1
-    _deploy_settings_files "$src_dir" || return 1
+    _refresh_wmi_files "$src_dir" || return 1
     _refresh_settings_unit "$src_dir" || return 1
     _copy_install_file "$src_dir/systemd/asus-hotkey-daemon.service" "$SYS_DIR/"
+}
+
+_refresh_wmi_files() {
+    local src_dir="$1"
+    _deploy_wmi_binaries "$src_dir" || return 1
+    _deploy_wmi_static_assets "$src_dir" || return 1
+    _deploy_settings_files "$src_dir"
 }
 
 _refresh_settings_unit() {
@@ -28,7 +33,7 @@ _refresh_settings_unit() {
     _refresh_has_unit "$_ASUS_SETTINGS_UNIT" && is_new=0
     _copy_install_file "$src_dir/systemd/$_ASUS_SETTINGS_UNIT" "$SYS_DIR/" || return 1
     [[ "$is_new" = "1" ]] || return 0
-    _run_command_with_timeout "${INSTALL_COMMAND_TIMEOUT:-5}" "$SYSTEMCTL" enable "$_ASUS_SETTINGS_UNIT" || return 1
+    _refresh_systemctl enable "$_ASUS_SETTINGS_UNIT" || return 1
     _REFRESH_START_SETTINGS=1
 }
 
@@ -85,17 +90,31 @@ _refresh_systemd_is_live() {
     esac
 }
 
+_refresh_systemctl() {
+    _run_command_with_timeout "${INSTALL_COMMAND_TIMEOUT:-5}" "$SYSTEMCTL" "$@"
+    return $?
+}
+
+_refresh_start_new_settings_unit() {
+    [[ "${_REFRESH_START_SETTINGS:-0}" = "1" ]] || return 0
+    _refresh_systemctl start "$_ASUS_SETTINGS_UNIT"
+}
+
 _refresh_restart_units() {
     # try-restart leaves a stopped or disabled service stopped.
-    local unit timeout_value="${INSTALL_COMMAND_TIMEOUT:-5}" failed=0
-    _refresh_systemd_is_live || return 0
-    _run_command_with_timeout "$timeout_value" "$SYSTEMCTL" daemon-reload || return 1
+    local unit failed=0
     for unit in "${_REFRESH_UNITS[@]}"; do
-        _run_command_with_timeout "$timeout_value" "$SYSTEMCTL" try-restart "$unit" || failed=1
+        _refresh_systemctl try-restart "$unit" || failed=1
     done
-    if [[ "${_REFRESH_START_SETTINGS:-0}" = "1" ]]; then
-        _run_command_with_timeout "$timeout_value" "$SYSTEMCTL" start "$_ASUS_SETTINGS_UNIT" || failed=1
-    fi
+    return "$failed"
+}
+
+_refresh_apply_units() {
+    local failed=0
+    _refresh_systemd_is_live || return 0
+    _refresh_systemctl daemon-reload || return 1
+    _refresh_restart_units || failed=1
+    _refresh_start_new_settings_unit || failed=1
     return "$failed"
 }
 
@@ -123,7 +142,7 @@ refresh_installed_components() {
     _refresh_anything_installed || return 0
     _prepare_install_runtime "$src_dir"
     _refresh_component_files "$src_dir" || failed=1
-    _refresh_restart_units || failed=1
+    _refresh_apply_units || failed=1
     [[ "$failed" = "0" ]] || return 1
     _install_component_print_ok "$(_asus_gettext "Installed components updated.")"
 }

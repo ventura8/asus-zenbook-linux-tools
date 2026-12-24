@@ -184,16 +184,9 @@ _try_zenbook_settings_app() {
     return $?
 }
 
-launch_control_center() {
-    # system_only=1 skips our window: it is the "System Settings" link inside it.
-    local target_user="$1" bus_path="$2" system_only="${3:-0}"
-    local bus_addr="unix:path=$bus_path" family target_uid runtime_root
+_launch_system_settings() {
+    local target_user="$1" bus_addr="$2" family
     family=$(asus_desktop_family "$target_user")
-    target_uid=$(id -u "$target_user" 2>/dev/null) || return 1
-    runtime_root="${RUN_USER_ROOT:-/run/user}"
-    if [[ "$system_only" != "1" ]]; then
-        _try_zenbook_settings_app "$target_user" "$bus_addr" "$target_uid" "$runtime_root" && return 0
-    fi
     # Ubuntu GNOME reports ubuntu:GNOME; when env lookup fails family is other —
     # still try Settings Activate before binary launch.
     case "$family" in
@@ -201,6 +194,17 @@ launch_control_center() {
         *) _try_gnome_settings_activate "$target_user" "$bus_addr" && return 0 ;;
     esac
     _launch_settings_app "$target_user" "$bus_addr" "$family"
+}
+
+launch_control_center() {
+    # system_only=1 skips our window: it is the "System Settings" link inside it.
+    local target_user="$1" bus_addr="unix:path=$2" system_only="${3:-0}" target_uid
+    target_uid=$(id -u "$target_user" 2>/dev/null) || return 1
+    if [[ "$system_only" != "1" ]]; then
+        _try_zenbook_settings_app "$target_user" "$bus_addr" "$target_uid" \
+            "${RUN_USER_ROOT:-/run/user}" && return 0
+    fi
+    _launch_system_settings "$target_user" "$bus_addr"
 }
 
 _parse_control_center_args() {

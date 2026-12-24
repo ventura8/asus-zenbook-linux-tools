@@ -281,7 +281,7 @@ msgstr "Innlegging avlýst av brúkara."
 msgid "Installation complete."
 msgstr "Uppsetingin liðug."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Innlagdir partar eru dagførdir."
 
@@ -469,7 +469,7 @@ msgstr ""
 "Snarvegir skrásettir til Prent/Super-Shift-s, XF86Sjóseting1/XF86Tól og "
 "XF86Sýn (F8 er óbroytt)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Ljóðviðgerð sett upp við suspend og resume króki."
 
@@ -516,7 +516,7 @@ msgid ""
 msgstr ""
 "Hetta kann taka nakrar minuttur meðan pakkar verða heintaðir og innlagdir."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -524,7 +524,7 @@ msgstr ""
 "Touchpad Deil bendingarlurtari innsettur (virkin tilstandur ikki váttaður í "
 "hesum umhvørvinum)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Deil bendingarlurtari uppsettur og virkin."
 
@@ -552,7 +552,7 @@ msgstr "Hví hesin dialogurin?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE snarvegir uppsettir."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook-stillingar eru innlagdar."
 

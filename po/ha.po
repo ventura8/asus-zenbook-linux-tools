@@ -283,7 +283,7 @@ msgstr "Mai amfani ya soke shigarwa."
 msgid "Installation complete."
 msgstr "An gama shigarwa."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "An sabunta abubuwan da aka girka."
 
@@ -474,7 +474,7 @@ msgstr ""
 "Gajerun hanyoyin da aka yi rajista don Print/Super-Shift-s, XF86Launch1/"
 "XF86Tools, da XF86Display (F8 hagu baya canzawa)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "An shigar da gyaran sauti tare da dakatarwa da ci gaba da ƙugiya."
 
@@ -521,7 +521,7 @@ msgid ""
 msgstr ""
 "Wannan na iya ɗaukar 'yan mintuna yayin da ake sauke da shigar da fakitocin."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -529,7 +529,7 @@ msgstr ""
 "An shigar da mai sauraren karimcin taɓa faifan taɓawa (ba a tabbatar da "
 "yanayin aiki a wannan mahallin ba)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Maɓallin taɓawa Raba mai sauraron karimcin shigar kuma yana aiki."
 
@@ -557,7 +557,7 @@ msgstr "Me yasa wannan zance?"
 msgid "XFCE shortcuts configured."
 msgstr "An saita gajerun hanyoyin XFCE."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "An girka saitunan ZenBook."
 

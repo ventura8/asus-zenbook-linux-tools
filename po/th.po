@@ -279,7 +279,7 @@ msgstr "การติดตั้งถูกยกเลิกโดยผู
 msgid "Installation complete."
 msgstr "การติดตั้งเสร็จสมบูรณ์"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "อัปเดตส่วนประกอบที่ติดตั้งแล้ว"
 
@@ -459,7 +459,7 @@ msgstr ""
 "ทางลัดที่ลงทะเบียนสำหรับ Print/Super-Shift-s, XF86Launch1/XF86Tools และ "
 "XF86Display (F8 ซ้ายไม่เปลี่ยนแปลง)"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ติดตั้งการแก้ไขเสียงพร้อมตะขอแขวนและดำเนินการต่อ"
 
@@ -505,13 +505,13 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "อาจใช้เวลาสองสามนาทีขณะดาวน์โหลดและติดตั้งแพ็กเกจ"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "ติดตั้งตัวฟังท่าทางสัมผัสทัชแพดแชร์แล้ว (สถานะใช้งานไม่ได้รับการยืนยันในสภาพแวดล้อมนี้)"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ติดตั้งและใช้งานตัวฟังท่าทางสัมผัส Touchpad Share แล้ว"
 
@@ -537,7 +537,7 @@ msgstr "ทำไมต้องโต้ตอบนี้?"
 msgid "XFCE shortcuts configured."
 msgstr "กำหนดค่าทางลัด XFCE แล้ว"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ติดตั้งการตั้งค่า ZenBook แล้ว"
 

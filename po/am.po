@@ -281,7 +281,7 @@ msgstr "መጫኑ በተጠቃሚ ተሰርዟል።"
 msgid "Installation complete."
 msgstr "መጫኑ ተጠናቅቋል።"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "የተጫኑ አካላት ተዘምነዋል።"
 
@@ -461,7 +461,7 @@ msgstr ""
 "ለ Print/Super-Shift-s፣ XF86Launch1/XF86Tools እና XF86Display የተመዘገቡ አቋራጮች (F8 "
 "ሳይለወጥ ቀርቷል)።"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "የድምጽ ማስተካከያ በተንጠለጠለበት እና ከቆመበት መቀጠል ጋር ተጭኗል።"
 
@@ -507,13 +507,13 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ጥቅሎች ሲወርዱ እና ሲጫኑ ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል።"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "የመዳሰሻ ሰሌዳ አጋራ የእጅ ምልክት አድማጭ ተጭኗል (ገባሪ ሁኔታ በዚህ አካባቢ አልተረጋገጠም)።"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "የመዳሰሻ ሰሌዳ አጋራ የእጅ ምልክት አድማጭ ተጭኗል እና ንቁ።"
 
@@ -539,7 +539,7 @@ msgstr "ለምን ይህ ንግግር?"
 msgid "XFCE shortcuts configured."
 msgstr "የXFCE አቋራጮች ተዋቅረዋል።"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "የZenBook ቅንብሮች ተጭነዋል።"
 

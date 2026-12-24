@@ -279,7 +279,7 @@ msgstr "བཀོལ་སྤྱོད་པས་སྒྲིག་འཇུག
 msgid "Installation complete."
 msgstr "སྒྲིག་འཇུག་མཇུག་སྒྲིལ་ཡོད།"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "སྒྲིག་འཇུག་བྱས་པའི་ཆ་ཤས་གསར་བསྒྱུར་བྱས་ཟིན།"
 
@@ -461,7 +461,7 @@ msgstr ""
 "པར་སྐྲུན་/ཆེས་མཐོའི་བརྗེ་སྒྱུར་དང་ XF86Launch1/XF86ལག་ཆས་དང་XF86བཀྲམ་སྟོན་གྱི་ཆེད་དུ་ཐོ་འགོད་བྱས་"
 "པའི་མགྱོགས་ཐབས། (F8འགྱུར་བ་མེད་པར་བཞག་ཡོད།)"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "སྒྲ་སྒྲིག་དེ་མཚམས་འཇོག་དང་བསྐྱར་འགོ་འཛུགས་པའི་ཁུག་མ་དང་མཉམ་དུ་སྒྲིག་འཇུག་བྱས།"
 
@@ -507,7 +507,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ཐུམ་བུ་ཕབ་ལེན་དང་སྒྲིག་འཇུག་བྱེད་རིང་སྐར་མ་འགའ་འགོར་སྲིད།"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -515,7 +515,7 @@ msgstr ""
 "ལག་འཇུའི་སྟེགས་བུ་མཉམ་སྤྱོད་བརྡ་རྟགས་ཉན་ཆས་སྒྲིག་འཇུག་བྱས། (ཁོར་ཡུག་འདིའི་ནང་དུ་ཤུགས་ལྡན་གྱི་གནས་སྟངས་"
 "བདེན་དཔང་བྱས་མེད།)"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ལག་འཇུའི་སྟེགས་བུ་བརྗེ་རེས་བྱེད་པའི་བརྡ་རྟགས་ཉན་ཆས་སྒྲིག་འཇུག་དང་ཤུགས་ལྡན་ཡིན།"
 
@@ -542,7 +542,7 @@ msgstr "གླེང་མོལ་འདི་ཅིའི་ཕྱིར་ཡ
 msgid "XFCE shortcuts configured."
 msgstr "XFCEམགྱོགས་ཐབས་སྒྲིག་བཀོད་བྱས།"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook སྒྲིག་འགོད་སྒྲིག་འཇུག་བྱས་ཟིན།"
 

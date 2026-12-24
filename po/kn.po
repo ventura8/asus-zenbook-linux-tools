@@ -281,7 +281,7 @@ msgstr "ಬಳಕೆದಾರರಿಂದ ಅನುಸ್ಥಾಪನೆಯನ�
 msgid "Installation complete."
 msgstr "ಅನುಸ್ಥಾಪನೆಯು ಪೂರ್ಣಗೊಂಡಿದೆ."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "ಅನುಸ್ಥಾಪಿಸಲಾದ ಘಟಕಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ."
 
@@ -468,7 +468,7 @@ msgstr ""
 "ಪ್ರಿಂಟ್/ಸೂಪರ್-ಶಿಫ್ಟ್-ಗಳು, XF86Launch1/XF86Tools, ಮತ್ತು XF86Display (F8 ಬದಲಾಗದೆ "
 "ಉಳಿದಿದೆ) ಗಾಗಿ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ನೋಂದಾಯಿಸಲಾಗಿದೆ."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ಸಸ್ಪೆಂಡ್ ಮತ್ತು ರೆಸ್ಯೂಮ್ ಹುಕ್‌ನೊಂದಿಗೆ ಸೌಂಡ್ ಫಿಕ್ಸ್ ಅನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ."
 
@@ -514,7 +514,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಸ್ಥಾಪಿಸುವಾಗ ಇದಕ್ಕೆ ಕೆಲವು ನಿಮಿಷಗಳಾಗಬಹುದು."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -522,7 +522,7 @@ msgstr ""
 "ಟಚ್‌ಪ್ಯಾಡ್ ಹಂಚಿಕೆ ಗೆಸ್ಚರ್ ಕೇಳುಗವನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ (ಸಕ್ರಿಯ ಸ್ಥಿತಿಯನ್ನು ಈ ಪರಿಸರದಲ್ಲಿ "
 "ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ಟಚ್‌ಪ್ಯಾಡ್ ಹಂಚಿಕೆ ಗೆಸ್ಚರ್ ಕೇಳುಗವನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ ಮತ್ತು ಸಕ್ರಿಯವಾಗಿದೆ."
 
@@ -549,7 +549,7 @@ msgstr "ಯಾಕೆ ಈ ಡೈಲಾಗ್?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನುಸ್ಥಾಪಿಸಲಾಗಿದೆ."
 

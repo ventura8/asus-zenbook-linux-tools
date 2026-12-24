@@ -282,7 +282,7 @@ msgstr "Η εγκατάσταση ακυρώθηκε από τον χρήστη.
 msgid "Installation complete."
 msgstr "Η εγκατάσταση ολοκληρώθηκε."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Τα εγκατεστημένα στοιχεία ενημερώθηκαν."
 
@@ -475,7 +475,7 @@ msgstr ""
 "Εγγεγραμμένες συντομεύσεις για Print/Super-Shift-s, XF86Launch1/XF86Tools "
 "και XF86Display (Το F8 έμεινε αμετάβλητο)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Ηχητική επισκευή έχει εγκατασταθεί με άγκιστρο ανάρτησης και επαναφοράς."
@@ -525,7 +525,7 @@ msgid ""
 msgstr ""
 "Αυτό μπορεί να διαρκέσει λίγα λεπτά όσο γίνεται λήψη και εγκατάσταση πακέτων."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -533,7 +533,7 @@ msgstr ""
 "Εγκαταστάθηκε το πρόγραμμα ακρόασης χειρονομιών κοινής χρήσης επιφάνειας "
 "αφής (η ενεργή κατάσταση δεν έχει επαληθευτεί σε αυτό το περιβάλλον)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "Το πρόγραμμα ακρόασης χειρονομιών κοινής χρήσης επιφάνεια αφής είναι "
@@ -563,7 +563,7 @@ msgstr "Γιατί αυτός ο διάλογος;"
 msgid "XFCE shortcuts configured."
 msgstr "Οι συντομεύσεις XFCE διαμορφώθηκαν."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Οι ρυθμίσεις ZenBook εγκαταστάθηκαν."
 

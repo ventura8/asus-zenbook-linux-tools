@@ -284,7 +284,7 @@ msgstr "ההתקנה בוטלה על ידי המשתמש."
 msgid "Installation complete."
 msgstr "ההתקנה הושלמה."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "הרכיבים המותקנים עודכנו."
 
@@ -467,7 +467,7 @@ msgstr ""
 "קיצורי דרך רשומים עבור Print/Super-Shift-s, XF86Launch1/XF86Tools "
 "ו-XF86Display (F8 נותר ללא שינוי)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "תיקון סאונד מותקן עם וו השעיה והמשך."
 
@@ -513,13 +513,13 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "פעולה זו עשויה להימשך מספר דקות בזמן שהחבילות מורדות ומותקנות."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "מותקן מאזין מחוות שיתוף לוח מגע (מצב פעיל לא מאומת בסביבה זו)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "מאזין מחוות שיתוף משטח מגע מותקן ופעיל."
 
@@ -545,7 +545,7 @@ msgstr "למה הדיאלוג הזה?"
 msgid "XFCE shortcuts configured."
 msgstr "קיצורי דרך XFCE מוגדרים."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "הגדרות ZenBook הותקנו."
 

@@ -14,9 +14,12 @@ RUN apt-get update \
         git=* \
         gnupg=* \
         libdbus-1-dev=* \
+        gir1.2-adw-1=* \
+        gir1.2-gtk-4.0=* \
         libglib2.0-dev=* \
         linux-libc-dev=* \
         pkg-config=* \
+        python3-gi=* \
         shellcheck=* \
         systemd=* \
     && install -d -m 0755 /etc/apt/keyrings \
@@ -50,7 +53,10 @@ RUN apt-get update \
 
 COPY docker/images/tests/scripts/install-poetry-deps.sh /tmp/
 COPY VERSION pyproject.toml poetry.lock /opt/asus-zenbook-deps/
-RUN chmod +x /tmp/install-poetry-deps.sh \
+# Debian's PyGObject is built for the same Python 3.13; let pylint read the real bindings.
+RUN echo /usr/lib/python3/dist-packages > /usr/local/lib/python3.13/site-packages/debian.pth \
+    && python -c 'import gi' \
+    && chmod +x /tmp/install-poetry-deps.sh \
     && PYTHON_BIN=python /tmp/install-poetry-deps.sh \
     && rm -f /tmp/install-poetry-deps.sh
 ENV PATH="/opt/asus-zenbook-deps/.venv/bin:/opt/poetry-venv/bin:${PATH}"

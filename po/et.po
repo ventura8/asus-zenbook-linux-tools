@@ -283,7 +283,7 @@ msgstr "Kasutaja tühistas installimise."
 msgid "Installation complete."
 msgstr "Installimine lõpetatud."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Paigaldatud komponendid on uuendatud."
 
@@ -473,7 +473,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools ja XF86Display jaoks "
 "registreeritud otseteed (F8 jäeti muutmata)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Heliparandus on paigaldatud peatamis- ja jätkamiskonksuga."
 
@@ -520,7 +520,7 @@ msgid ""
 msgstr ""
 "See võib võtta mõne minuti, kuni paketid alla laaditakse ja installitakse."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -528,7 +528,7 @@ msgstr ""
 "Puuteplaat Jagamisliigutuste kuulaja on installitud (aktiivne olek pole "
 "selles keskkonnas kinnitatud)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Puuteplaat Jagamisliigutuste kuulaja on installitud ja aktiivne."
 
@@ -556,7 +556,7 @@ msgstr "Miks see dialoog?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE otseteed on konfigureeritud."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBooki sätted on paigaldatud."
 

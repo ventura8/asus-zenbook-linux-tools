@@ -282,7 +282,7 @@ msgstr "ব্যৱহাৰকাৰীৰ দ্বাৰা সংস্থ�
 msgid "Installation complete."
 msgstr "সংস্থাপন সম্পূৰ্ণ।"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "ইনষ্টল কৰা উপাদানসমূহ আপডেট কৰা হ'ল।"
 
@@ -468,7 +468,7 @@ msgstr ""
 "প্ৰিন্ট/ছুপাৰ-শ্বিফ্ট-সমূহ, XF86Launch1/XF86Tools, আৰু XF86Display ৰ বাবে পঞ্জীয়ন "
 "কৰা চৰ্টকাটসমূহ (F8 অপৰিৱৰ্তিত ৰখা হৈছে)।"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "এটা ছাচপেণ্ড আৰু ৰিজাইনেল হুক ইনষ্টল কৰা হৈছে।"
 
@@ -514,7 +514,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "পেকেজ ডাউনলোড আৰু ইনষ্টল হ'বলৈ কেইমিনিটমান লাগিব পাৰে।"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -522,7 +522,7 @@ msgstr ""
 "টাচপেড অংশীদাৰী ইংগিত শ্ৰোতা সংস্থাপন কৰা হৈছে (এই পৰিৱেশত সক্ৰিয় অৱস্থা পৰীক্ষা "
 "কৰা হোৱা নাই)।"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "টাচপেড শ্বেয়াৰ ইংগিত শ্ৰোতা ইনষ্টল আৰু সক্ৰিয়।"
 
@@ -549,7 +549,7 @@ msgstr "এই সংলাপ কিয়?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE চৰ্টকাটসমূহ বিন্যাস কৰা হৈছে।"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ছেটিংছ ইনষ্টল কৰা হ'ল।"
 

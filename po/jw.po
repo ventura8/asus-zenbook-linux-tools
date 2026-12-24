@@ -279,7 +279,7 @@ msgstr "Instalasi dibatalake dening pangguna."
 msgid "Installation complete."
 msgstr "Instalasi rampung."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Komponen sing dipasang wis dianyari."
 
@@ -469,7 +469,7 @@ msgstr ""
 "Trabasan sing didaftar kanggo Print/Super-Shift-s, XF86Launch1/XF86Tools, "
 "lan XF86Display (F8 ora diganti)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Swara fix dipasang karo penundaan lan nerusake pancing."
 
@@ -515,7 +515,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Iki bisa mbutuhake sawetara menit nalika paket diundhuh lan diinstal."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -523,7 +523,7 @@ msgstr ""
 "Touchpad Share gesture listener diinstal (kahanan aktif ora diverifikasi ing "
 "lingkungan iki)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener diinstal lan aktif."
 
@@ -551,7 +551,7 @@ msgstr "Kenapa dialog iki?"
 msgid "XFCE shortcuts configured."
 msgstr "Trabasan XFCE dikonfigurasi."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Setelan ZenBook wis dipasang."
 

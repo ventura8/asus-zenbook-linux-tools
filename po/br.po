@@ -293,7 +293,7 @@ msgstr "Staliadur nullet gant an implijer."
 msgid "Installation complete."
 msgstr "Echu eo ar staliañ."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Hizivaet eo bet an elfennoù staliet."
 
@@ -486,7 +486,7 @@ msgstr ""
 "Berradennoù enrollet evit Print/Super-Shift-s, XF86Launch1/XF86Tools, ha "
 "XF86Display (F8 lezet hep cheñch)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Staliet eo bet ar reizhadenn son gant ur c'hrog da stankañ ha da adkregiñ."
@@ -535,7 +535,7 @@ msgstr ""
 "Gallout a ra kemer un nebeud munutennoù e-pad ma vez pellgarget ha staliet "
 "ar pakadoù."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -543,7 +543,7 @@ msgstr ""
 "Touchpad Share gesture listener staliet (stad oberiant n'eo ket gwiriekaet "
 "en endro-mañ)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Staliet ha gweredekaet eo ar selaouer jestroù Touchpad Rannañ."
 
@@ -570,7 +570,7 @@ msgstr "Perak an diviz-mañ ?"
 msgid "XFCE shortcuts configured."
 msgstr "Berradennoù XFCE kefluniet."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Staliet eo arventennoù ZenBook."
 

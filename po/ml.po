@@ -281,7 +281,7 @@ msgstr "ഉപയോക്താവ് ഇൻസ്റ്റാളേഷൻ റ�
 msgid "Installation complete."
 msgstr "ഇൻസ്റ്റലേഷൻ പൂർത്തിയായി."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "ഇൻസ്റ്റാൾ ചെയ്ത ഘടകങ്ങൾ പുതുക്കി."
 
@@ -470,7 +470,7 @@ msgstr ""
 "പ്രിൻ്റ്/സൂപ്പർ-ഷിഫ്റ്റുകൾ, XF86Launch1/XF86Tools, XF86Display എന്നിവയ്‌ക്കായി രജിസ്റ്റർ "
 "ചെയ്ത കുറുക്കുവഴികൾ (F8 മാറ്റമില്ലാതെ അവശേഷിക്കുന്നു)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ഒരു സസ്പെൻഡ്, റെസ്യൂം ഹുക്ക് ഉപയോഗിച്ച് സൗണ്ട് ഫിക്സ് ഇൻസ്റ്റാൾ ചെയ്തു."
 
@@ -516,7 +516,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "പാക്കേജുകൾ ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ ഇതിന് കുറച്ച് മിനിറ്റ് എടുത്തേക്കാം."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -524,7 +524,7 @@ msgstr ""
 "ടച്ച്പാഡ് ഷെയർ ജെസ്റ്റർ ലിസണർ ഇൻസ്റ്റാൾ ചെയ്തു (ഈ പരിതസ്ഥിതിയിൽ സജീവ നില "
 "പരിശോധിച്ചിട്ടില്ല)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ടച്ച്പാഡ് ഷെയർ ജെസ്റ്റർ ലിസണർ ഇൻസ്റ്റാൾ ചെയ്യുകയും സജീവമാക്കുകയും ചെയ്തു."
 
@@ -551,7 +551,7 @@ msgstr "എന്തിനാണ് ഈ ഡയലോഗ്?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE കുറുക്കുവഴികൾ ക്രമീകരിച്ചു."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ക്രമീകരണങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്തു."
 

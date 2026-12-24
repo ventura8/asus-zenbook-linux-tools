@@ -280,7 +280,7 @@ msgstr "Ҡулланыусы тарафынан ҡуйыу туҡтатыла."
 msgid "Installation complete."
 msgstr "Установка тамамланды."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Урынлаштырылған компоненттар яңыртылды."
 
@@ -471,7 +471,7 @@ msgstr ""
 "Ярлыҡтар өсөн теркәлгән Баҫма/Супер-Смещение-s, XF86Launch1/XF86Ҡоралдар, "
 "һәм XF86Дисплей (F8 үҙгәрешһеҙ ҡалдырылған)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Тауыш төҙәтеү менән ҡуйылған туҡтатыу һәм резюме ҡармаҡ."
 
@@ -517,7 +517,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Пакеттар йөкләнеп ҡуйылғанда был бер нисә минут алыуы мөмкин."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -525,7 +525,7 @@ msgstr ""
 "Сенсорлы панелдә ым-ишара тыңлаусыһы ҡуйылған (был мөхиттә әүҙем хәл "
 "раҫланмаған)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорный панель бүлешергә ым тыңлаусы ҡуйылған һәм әүҙем."
 
@@ -551,7 +551,7 @@ msgstr "Ни өсөн был диалог?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ярлыҡтары конфигурацияланған."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook көйләүҙәре урынлаштырылды."
 

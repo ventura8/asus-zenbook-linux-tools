@@ -24,8 +24,8 @@ import asus_telemetry
 
 @asus_telemetry.observed_daemon("settings")
 def main():
-    print("ready", flush=True)
     try:
+        print("ready", flush=True)
         time.sleep(30)
     finally:
         print("cleaned", flush=True)

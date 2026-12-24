@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "asus-zenbook-linux-tools"
-version = "1.0.13"
+version = "1.1.0"
 description = "ASUS ZenBook Linux support tools"
 authors = ["Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com>"]
 package-mode = false

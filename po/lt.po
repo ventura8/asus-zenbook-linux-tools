@@ -289,7 +289,7 @@ msgstr "Diegimą atšaukė vartotojas."
 msgid "Installation complete."
 msgstr "Diegimas baigtas."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Įdiegti komponentai atnaujinti."
 
@@ -481,7 +481,7 @@ msgstr ""
 "Užregistruoti spartieji klavišai Print/Super-Shift-s, XF86Launch1/XF86Tools "
 "ir XF86Display (F8 paliktas nepakeistas)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Įdiegtas garso pataisymas su pakabinimo ir atnaujinimo kabliu."
 
@@ -528,7 +528,7 @@ msgid ""
 msgstr ""
 "Tai gali užtrukti kelias minutes, kol paketai atsisiunčiami ir diegiami."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -536,7 +536,7 @@ msgstr ""
 "Jutiklinė dalis Įdiegta bendrinimo gestų klausytoja (aktyvi būsena "
 "nepatvirtinta šioje aplinkoje)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Jutiklinė dalis Įdiegta ir aktyvi bendrinimo gestų klausytoja."
 
@@ -563,7 +563,7 @@ msgstr "Kodėl šis dialogas?"
 msgid "XFCE shortcuts configured."
 msgstr "Sukonfigūruoti XFCE spartieji klavišai."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook nustatymai įdiegti."
 

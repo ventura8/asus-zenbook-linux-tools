@@ -281,7 +281,7 @@ msgstr "பயனரால் நிறுவல் ரத்து செய்
 msgid "Installation complete."
 msgstr "நிறுவல் முடிந்தது."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "நிறுவப்பட்ட கூறுகள் புதுப்பிக்கப்பட்டன."
 
@@ -470,7 +470,7 @@ msgstr ""
 "அச்சு/Super-Shift-s, XF86Launch1/XF86Tools மற்றும் XF86Display (F8 மாறாமல் "
 "உள்ளது) ஆகியவற்றிற்காக பதிவுசெய்யப்பட்ட குறுக்குவழிகள்."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "சஸ்பெண்ட் மற்றும் ரெஸ்யூம் ஹூக் மூலம் சவுண்ட் ஃபிக்ஸ் நிறுவப்பட்டுள்ளது."
 
@@ -517,7 +517,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "தொகுப்புகள் பதிவிறக்கப்பட்டு நிறுவப்படும்போது இதற்கு சில நிமிடங்கள் ஆகலாம்."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -525,7 +525,7 @@ msgstr ""
 "டச்பேட் பகிர் சைகை கேட்பான் நிறுவப்பட்டது (இந்த சூழலில் செயலில் உள்ள நிலை "
 "சரிபார்க்கப்படவில்லை)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "டச்பேட் பகிர் சைகை கேட்பான் நிறுவப்பட்டு செயலில் உள்ளது."
 
@@ -552,7 +552,7 @@ msgstr "ஏன் இந்த டயலாக்?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE குறுக்குவழிகள் கட்டமைக்கப்பட்டுள்ளன."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook அமைப்புகள் நிறுவப்பட்டன."
 

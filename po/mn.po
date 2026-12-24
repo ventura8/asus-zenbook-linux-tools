@@ -284,7 +284,7 @@ msgstr "Суулгацыг хэрэглэгч цуцалсан."
 msgid "Installation complete."
 msgstr "Суурилуулалт дууссан."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Суулгасан бүрэлдэхүүн хэсгүүд шинэчлэгдлээ."
 
@@ -474,7 +474,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools, XF86Display-д бүртгүүлсэн "
 "товчлолууд (F8 өөрчлөгдөөгүй)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Дууны засварыг түдгэлзүүлэх, үргэлжлүүлэх дэгээгээр суурилуулсан."
 
@@ -520,7 +520,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Багцууд татагдаж суурилуулагдах үед энэ хэдэн минут зарцуулж болно."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -528,7 +528,7 @@ msgstr ""
 "Touchpad Хуваалцах дохио сонсогч суулгасан (энэ орчинд идэвхтэй төлөвийг "
 "баталгаажуулаагүй)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "Мэдрэгч самбар Хуваалцах дохио сонсогч суулгасан бөгөөд идэвхтэй байна."
@@ -556,7 +556,7 @@ msgstr "Яагаад энэ харилцах цонх вэ?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE товчлолуудыг тохируулсан."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook тохиргоо суулгагдлаа."
 

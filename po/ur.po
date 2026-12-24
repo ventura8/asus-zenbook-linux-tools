@@ -282,7 +282,7 @@ msgstr "صارف کے ذریعے انسٹالیشن منسوخ کر دی گئی�
 msgid "Installation complete."
 msgstr "تنصیب مکمل۔"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "نصب شدہ اجزا کی تجدید ہو گئی۔"
 
@@ -470,7 +470,7 @@ msgstr ""
 "پرنٹ/Super-Shift-s، XF86Launch1/XF86Tools، اور XF86Display کے لیے رجسٹرڈ "
 "شارٹ کٹس (F8 غیر تبدیل شدہ چھوڑ دیا گیا)۔"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "سسپنڈ اور ریزیومے ہک کے ساتھ نصب ساؤنڈ فکس۔"
 
@@ -516,7 +516,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "پیکجز ڈاؤن لوڈ اور انسٹال ہوتے وقت اس میں چند منٹ لگ سکتے ہیں۔"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -524,7 +524,7 @@ msgstr ""
 "ٹچ پیڈ شیئر اشارہ سننے والا انسٹال ہے (فعال حالت اس ماحول میں تصدیق شدہ نہیں "
 "ہے)۔"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ٹچ پیڈ شیئر اشارہ سننے والا انسٹال اور فعال ہے۔"
 
@@ -550,7 +550,7 @@ msgstr "یہ ڈائیلاگ کیوں؟"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE شارٹ کٹس کنفیگر ہو گئے۔"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook کی ترتیبات نصب ہو گئیں۔"
 

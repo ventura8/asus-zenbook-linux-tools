@@ -285,7 +285,7 @@ msgstr "Инсталацијата е откажана од корисникот
 msgid "Installation complete."
 msgstr "Инсталирањето е завршено."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Инсталираните компоненти се ажурирани."
 
@@ -476,7 +476,7 @@ msgstr ""
 "Регистрирани кратенки за Print/Super-Shift-s, XF86Launch1/XF86Tools и "
 "XF86Display (F8 остана непроменет)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Поправка на звук е инсталирана со кука за потпирање и продолжување."
 
@@ -523,7 +523,7 @@ msgid ""
 msgstr ""
 "Ова може да потрае неколку минути додека пакетите се преземаат и инсталираат."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -531,7 +531,7 @@ msgstr ""
 "Инсталиран слушател на гестови за споделување на подлогата на допир "
 "(активната состојба не е потврдена во оваа средина)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "Инсталиран и активен слушател на гестови за споделување на подлогата на "
@@ -561,7 +561,7 @@ msgstr "Зошто овој дијалог?"
 msgid "XFCE shortcuts configured."
 msgstr "Кратенките XFCE се конфигурирани."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Поставките за ZenBook се инсталирани."
 

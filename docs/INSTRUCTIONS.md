@@ -94,7 +94,7 @@ This runs the interactive component wizard. Reconfigure with
 `.github/workflows/ppa-release.yml` (secrets `GPG_PRIVATE_KEY`,
 `GPG_PASSPHRASE`). The same workflow also builds RPM, Arch, AppImage, Flatpak,
 and Snap artifacts and attaches them to the GitHub Release (native `.deb` plus
-multi-distro packages). Current notes: [v1.0.13](releases/v1.0.13.md).
+multi-distro packages). Current notes: [v1.1.0](releases/v1.1.0.md).
 
 ## GitHub Release native packages
 
@@ -135,7 +135,7 @@ Use native packages for full systemd and udev integration.
 Human README quick-starts stay interactive. For CI or non-TTY automation only:
 
 ```bash
-TAG=v1.0.13
+TAG=v1.1.0
 git clone --depth 1 --branch "$TAG" \
   https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -147,6 +147,34 @@ Headless no-op (install nothing):
 
 ```bash
 sudo NONINTERACTIVE_CHOICE=none bash ./install.sh
+```
+
+## Updating Installed Components
+
+The running files live under `/usr/local`, outside the package. Package upgrades
+update them automatically with:
+
+```bash
+sudo asus-zenbook-configure --refresh
+```
+
+It asks nothing, updates only installed components and the GNOME extension, and
+keeps shortcuts, saved settings and disabled services. From a checkout, use
+`sudo ./install.sh --refresh`.
+
+## ZenBook Settings
+
+`asus-settings.service` (root) applies the settings; the window talks to it over
+the system bus, and polkit allows only the active local session. Check it with:
+
+```bash
+systemctl status asus-settings.service
+```
+
+To return the fan to automatic control without the window:
+
+```bash
+sudo /usr/local/bin/asus_settings_service.py --restore-auto
 ```
 
 ## ScreenPad Brightness Portability

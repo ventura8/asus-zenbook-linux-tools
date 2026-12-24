@@ -282,7 +282,7 @@ msgstr "Erabiltzaileak bertan behera utzi du instalazioa."
 msgid "Installation complete."
 msgstr "Instalazioa amaituta."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Instalatutako osagaiak eguneratu dira."
 
@@ -474,7 +474,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools eta XF86Display-etarako "
 "erregistratutako lasterbideak (F8 aldatu gabe geratu da)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Soinu konponketa eseki eta berrezartzeko kako batekin instalatu da."
 
@@ -524,7 +524,7 @@ msgstr ""
 "Minutu batzuk behar izan ditzake paketeak deskargatu eta instalatzen diren "
 "bitartean."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -532,7 +532,7 @@ msgstr ""
 "Touchpad Share keinu-entzulea instalatuta (egoera aktiboa ez da egiaztatu "
 "ingurune honetan)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share keinu-entzulea instalatuta eta aktibo."
 
@@ -560,7 +560,7 @@ msgstr "Zergatik elkarrizketa hau?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE lasterbideak konfiguratuta."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ezarpenak instalatu dira."
 

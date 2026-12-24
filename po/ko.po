@@ -279,7 +279,7 @@ msgstr "사용자가 설치를 취소했습니다."
 msgid "Installation complete."
 msgstr "설치가 완료되었습니다."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "설치된 구성 요소를 업데이트했습니다."
 
@@ -466,7 +466,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools 및 XF86Display에 등록된 단축키(F8"
 "은 변경되지 않은 상태로 유지)"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "일시 중지 및 재개 후크와 함께 사운드 수정이 설치되었습니다."
 
@@ -512,7 +512,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "패키지를 다운로드하고 설치하는 동안 몇 분이 걸릴 수 있습니다."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -520,7 +520,7 @@ msgstr ""
 "터치패드 공유 제스처 리스너가 설치되었습니다(이 환경에서는 활성 상태가 확인되"
 "지 않음)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "터치패드 공유 제스처 리스너가 설치되어 활성화되었습니다."
 
@@ -547,7 +547,7 @@ msgstr "이 대화 상자가 왜 필요한가요?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE 단축키가 구성되었습니다."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook 설정을 설치했습니다."
 

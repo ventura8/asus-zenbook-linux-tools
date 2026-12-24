@@ -283,7 +283,7 @@ msgstr "Installation elongolami na mosaleli."
 msgid "Installation complete."
 msgstr "Installation esili."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Biteni oyo etyamaki ezongisami sika."
 
@@ -476,7 +476,7 @@ msgstr ""
 "Ba raccourcis oyo ekomisami mpo na Print/Super-Shift-s, XF86Launch1/"
 "XF86Tools, mpe XF86Display (F8 etikali te)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Sound fix installé na crochet ya suspension na resume."
 
@@ -523,7 +523,7 @@ msgid ""
 msgstr ""
 "Yango ekoki kozwa ba minutes moko ntango ba paquets ezali kokitisa mpe kotya."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -531,7 +531,7 @@ msgstr ""
 "Touchpad Share gesture listener installé (état actif e vérifié te na "
 "environnement oyo)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share geste moyoki installé mpe active."
 
@@ -558,7 +558,7 @@ msgstr "Mpo na nini dialogue oyo?"
 msgid "XFCE shortcuts configured."
 msgstr "Ba raccourcis ya XFCE e configuré."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Bibongiseli ya ZenBook etyami."
 

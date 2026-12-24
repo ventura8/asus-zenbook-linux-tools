@@ -284,7 +284,7 @@ msgstr "O'rnatish foydalanuvchi tomonidan bekor qilindi."
 msgid "Installation complete."
 msgstr "Oʻrnatish tugallandi."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Oʻrnatilgan komponentlar yangilandi."
 
@@ -477,7 +477,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools va XF86Display uchun ro'yxatdan "
 "o'tgan yorliqlar (F8 o'zgarmagan)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "To'xtatib turish va davom ettirish kancasi bilan o'rnatilgan ovozni tuzatish."
@@ -525,7 +525,7 @@ msgid ""
 msgstr ""
 "Paketlar yuklab olinib o‘rnatilayotganda bu bir necha daqiqa olishi mumkin."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -533,7 +533,7 @@ msgstr ""
 "Sensorli panelni almashish imo-ishoralari tinglovchisi oʻrnatilgan (faol "
 "holat bu muhitda tasdiqlanmagan)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "Sensorli panel almashish imo-ishoralari tinglovchisi oʻrnatilgan va faol."
@@ -560,7 +560,7 @@ msgstr "Nega bu dialog?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE yorliqlari sozlangan."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook sozlamalari oʻrnatildi."
 

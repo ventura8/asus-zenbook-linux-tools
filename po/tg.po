@@ -281,7 +281,7 @@ msgstr "Насбкунӣ аз ҷониби корбар бекор карда ш
 msgid "Installation complete."
 msgstr "Насбкунӣ анҷом ёфт."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Ҷузъҳои насбшуда навсозӣ шуданд."
 
@@ -473,7 +473,7 @@ msgstr ""
 "Миёнабурҳо барои Print/Super-Shift-s, XF86Launch1/XF86Tools ва XF86Display "
 "ба қайд гирифта шудаанд (F8 бетағйир монд)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Ислоҳи садо бо қалмоқчаи таваққуф ва дубора насб карда шудааст."
 
@@ -519,7 +519,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Ҳангоми зеркашӣ ва насб шудани бастаҳо ин метавонад чанд дақиқа гирад."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -527,7 +527,7 @@ msgstr ""
 "Шунавандаи имову ишораи сенсорӣ насб карда шудааст (ҳолати фаъол дар ин "
 "муҳит тасдиқ нашудааст)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорӣ шунавандаи имову ишора насб ва фаъол."
 
@@ -555,7 +555,7 @@ msgstr "Чаро ин муколама?"
 msgid "XFCE shortcuts configured."
 msgstr "Миёнабурҳои XFCE танзим карда шудаанд."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Танзимоти ZenBook насб карда шуд."
 

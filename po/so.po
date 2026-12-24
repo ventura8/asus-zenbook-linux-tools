@@ -283,7 +283,7 @@ msgstr "Rakibaadda waxaa joojiyay isticmaale"
 msgid "Installation complete."
 msgstr "Rakibaddii waa dhammaatay"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Qaybihii rakibnaa waa la cusboonaysiiyay."
 
@@ -475,7 +475,7 @@ msgstr ""
 "Jid-gaabyada u diiwaan gashan Print/Super-Shift-s, XF86Launch1/XF86Tools, "
 "iyo XF86Display (F8 wuu tagay isagoo aan isbeddelin)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Hagaajinta codka oo lagu rakibay xadhig laalid iyo dib u bilow"
 
@@ -523,7 +523,7 @@ msgstr ""
 "Tani waxay qaadan kartaa daqiiqado yar inta xirmooyinka la soo dejinayo oo "
 "la rakibayo."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -531,7 +531,7 @@ msgstr ""
 "Taabashada taabashada la wadaag dhegeystaha tilmaama ayaa rakibay (xaalad "
 "firfircoon lama xaqiijin deegaankan)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Tababbarka la wadaago dhegeystaha tilmaanta la rakibay oo firfircoon."
 
@@ -559,7 +559,7 @@ msgstr "Waa maxay sababta wada hadalkan?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE-gaabyada gaaban waa la habeeyey."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Dejinta ZenBook waa la rakibay."
 

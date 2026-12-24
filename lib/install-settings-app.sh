@@ -46,17 +46,22 @@ _asus_reload_dbus_config() {
         org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig 2>/dev/null
 }
 
+_deploy_settings_static_files() {
+    local src_dir="$1" relpath dest
+    while IFS=$'\t' read -r relpath dest; do
+        install -D -m 0644 "$src_dir/$relpath" "$dest/${relpath##*/}" || return 1
+    done < <(_asus_settings_static_dests)
+}
+
 _deploy_settings_files() {
-    local src_dir="$1" relpath dest name
+    local src_dir="$1" name
     local -a relpaths=()
     while IFS= read -r name; do
         relpaths+=("bin/$name")
     done < <(_asus_settings_bin_basenames)
     _copy_daemon_files "$src_dir" "${relpaths[@]}" || return 1
     chmod +x "$BIN_DIR/asus_settings_service.py" "$BIN_DIR/asus_settings_app.py" || return 1
-    while IFS=$'\t' read -r relpath dest; do
-        install -D -m 0644 "$src_dir/$relpath" "$dest/${relpath##*/}" || return 1
-    done < <(_asus_settings_static_dests)
+    _deploy_settings_static_files "$src_dir" || return 1
     _asus_reload_dbus_config
 }
 
@@ -76,5 +81,7 @@ _asus_remove_settings_files() {
     while IFS=$'\t' read -r relpath dest; do
         rm -f "$dest/${relpath##*/}" || _failed_ref=1
     done < <(_asus_settings_static_dests)
+    # Saved settings and the random telemetry ID are ours alone.
+    [[ -z "${STATE_DIR:-}" ]] || rm -f "$STATE_DIR/settings.json" "$STATE_DIR/installation-id" || _failed_ref=1
     _asus_reload_dbus_config
 }

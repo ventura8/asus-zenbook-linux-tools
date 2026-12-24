@@ -47,10 +47,16 @@
 │   ├── rules
 │   └── asus-zenbook-configure
 ├── assets/
+│   ├── applications/       # ZenBook Settings launcher
+│   ├── dbus/               # system bus policy for asus-settings.service
+│   ├── polkit/             # who may change settings
 │   └── coverage.svg
 ├── bin/
 │   ├── asus-camera-toggle.sh
 │   ├── asus-control-center.sh
+│   ├── asus_fan_curve.py
+│   ├── asus_settings_app.py      # window; pages, curve editor, widgets, client
+│   ├── asus_settings_service.py  # root service; core, hardware, store, idle, follower
 │   ├── asus_display_mode.py
 │   ├── asus-display-mode.sh
 │   ├── asus-fan-toggle.sh
@@ -75,17 +81,21 @@
 │   ├── install-components-uinput.sh
 │   ├── install-components-units.sh
 │   ├── install-gnome.sh
+│   ├── install-gnome-extension.sh
 │   ├── install-kde.sh
 │   ├── install-lxqt.sh
 │   ├── install-cinnamon.sh
 │   ├── install-mate.sh
 │   ├── install-os-detection.sh
+│   ├── install-refresh.sh
 │   ├── install-selection.sh
+│   ├── install-settings-app.sh
 │   ├── install-shared.sh
 │   ├── install-xfce.sh
 │   └── uninstall-desktop-restore.sh
 ├── systemd/
 │   ├── asus-hotkey-daemon.service
+│   ├── asus-settings.service
 │   ├── asus-sound-fix.service
 │   └── asus-touchpad-share.service
 ├── tests/
@@ -221,10 +231,34 @@
 
 ### Cross-Desktop Settings Launcher (`bin/asus-control-center.sh`)
 
-- Resolves the active user session and opens the matching desktop's native Settings
+- Opens ZenBook Settings first. If the app is not installed, or its `--check`
+  reports missing GTK 4 / libadwaita, it opens the matching desktop's native Settings
   app on GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, and MATE.
+- `--system-settings` skips ZenBook Settings; the link inside the window uses it.
 - GNOME tries `org.gnome.Settings` D-Bus Activate first; other families launch
   family-specific settings CLIs or `.desktop` files.
+
+### ZenBook Settings (`asus-settings.service` and `bin/asus_settings_app.py`)
+
+```mermaid
+flowchart LR
+    key[MyASUS key] --> launcher[asus-control-center.sh] --> app[GTK window, user]
+    app -->|system bus| service[asus-settings.service, root]
+    service -->|allowed?| polkit
+    service --> profiles[powerprofilesctl / throttle_thermal_policy]
+    service --> sysfs[pwm1_enable, battery limit, keyboard, ScreenPad]
+    service --> state[settings.json in /var/lib]
+```
+
+- The bus interface accepts fixed names and ranges only, never paths or commands.
+  polkit allows the active local session without a password and refuses others.
+- Every write is read back; a mismatch is an error in the window, not a success.
+- Fan control is stepped: Quiet, Balanced, Performance and Full speed. The curve
+  samples every 2 s, steps up at once, and steps down after 10 s and 4 °C.
+  Full speed is forced at 95 °C. A sensor error, stop or crash (`ExecStopPost`)
+  returns the fan to firmware control.
+- Hardware the laptop lacks is absent from the state, and the window hides it.
+- The window and service modules are listed in `lib/install-settings-app.sh`.
 
 ### Localization
 
@@ -449,8 +483,8 @@
   uninstall). This is narrower than adding users to group `input`.
 - KDE shortcut backups live under `${STATE_DIR}/$uid/kde/` so KDE cleanup cannot
   remove GNOME `orig_*` files in the same uid directory.
-- Configures GNOME keybindings (`show-screenshot-ui`, `control-center`, and
-  `switch-video-mode`) via `gsettings` under the active D-Bus session.
+- Configures GNOME keybindings (`show-screenshot-ui` and `switch-video-mode`),
+  and releases `control-center` / `control-center-static` so the MyASUS key reaches us, via `gsettings` under the active D-Bus session.
 - Backup and atomic rollback of original keybindings during installation and
   uninstallation. Optional keys (`switch-video-mode`, Mutter `switch-monitor`)
   restore only when backups exist so hosts without those schemas still

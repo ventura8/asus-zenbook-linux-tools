@@ -1,3 +1,14 @@
+asus-zenbook-linux-tools (1.1.0) resolute; urgency=medium
+
+  * Add ZenBook Settings: fan modes and stepped curves, battery charge limit,
+    keyboard backlight and ScreenPad. The MyASUS key opens it.
+  * Update installed components on package upgrade.
+  * Show the system's own level bar for ScreenPad light, on the ScreenPad only.
+  * Report clean stops and a random installation ID in diagnostics.
+  * Update dependencies; move the Fedora lane to Fedora 45.
+
+ -- ventura8 <alexandrescu.sergiu@gmail.com>  Thu, 24 Dec 2026 04:00:00 +0200
+
 asus-zenbook-linux-tools (1.0.13) resolute; urgency=medium
 
   * Add Better Stack error reporting with an explicit opt-out and separate helper analytics.

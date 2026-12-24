@@ -281,7 +281,7 @@ msgstr "نصب توسط کاربر لغو شد."
 msgid "Installation complete."
 msgstr "نصب کامل شد"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "اجزای نصب‌شده به‌روز شدند."
 
@@ -469,7 +469,7 @@ msgstr ""
 "میانبرهایی برای Print/Super-Shift-s، XF86Launch1/XF86Tools و XF86Display ثبت "
 "شده است (F8 بدون تغییر باقی مانده است)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "تعمیر صدا با قلاب تعلیق و رزومه نصب شده است."
 
@@ -515,7 +515,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "این کار ممکن است چند دقیقه طول بکشد تا بسته‌ها بارگیری و نصب شوند."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -523,7 +523,7 @@ msgstr ""
 "شنونده اشاره‌ای اشتراک‌گذاری صفحه لمسی نصب شده است (وضعیت فعال در این محیط "
 "تأیید نشده است)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "شنونده اشاره‌ای به اشتراک‌گذاری صفحه لمسی نصب و فعال است."
 
@@ -549,7 +549,7 @@ msgstr "چرا این دیالوگ؟"
 msgid "XFCE shortcuts configured."
 msgstr "میانبرهای XFCE پیکربندی شدند."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "تنظیمات ZenBook نصب شد."
 

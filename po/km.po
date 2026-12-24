@@ -279,7 +279,7 @@ msgstr "ការដំឡើងត្រូវបានលុបចោលដោ
 msgid "Installation complete."
 msgstr "ការដំឡើងបានបញ្ចប់។"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "បានធ្វើបច្ចុប្បន្នភាពសមាសភាគដែលបានដំឡើង។"
 
@@ -460,7 +460,7 @@ msgstr ""
 "ផ្លូវកាត់ដែលបានចុះឈ្មោះសម្រាប់ Print/Super-Shift-s, XF86Launch1/XF86Tools, និង "
 "XF86Display (F8 បានចាកចេញមិនផ្លាស់ប្តូរ)។"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "បានដំឡើងការជួសជុលសំឡេងដោយប្រើទំពក់ព្យួរ និងបន្ត។"
 
@@ -506,7 +506,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "វាអាចចំណាយពេលពីរបីនាទីខណៈកញ្ចប់កំពុងទាញយក និងដំឡើង។"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -514,7 +514,7 @@ msgstr ""
 "បានដំឡើងឧបករណ៍ស្តាប់កាយវិការ Touchpad Share "
 "(ស្ថានភាពសកម្មមិនត្រូវបានផ្ទៀងផ្ទាត់នៅក្នុងបរិយាកាសនេះទេ)។"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener ត្រូវបានដំឡើង និងសកម្ម។"
 
@@ -540,7 +540,7 @@ msgstr "ហេតុអ្វីបានជាប្រអប់នេះ?"
 msgid "XFCE shortcuts configured."
 msgstr "ផ្លូវកាត់ XFCE ត្រូវបានកំណត់រចនាសម្ព័ន្ធ។"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "បានដំឡើងការកំណត់ ZenBook។"
 

@@ -282,7 +282,7 @@ msgstr "Kurulum kullanıcı tarafından iptal edildi."
 msgid "Installation complete."
 msgstr "Kurulum tamamlandı."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Kurulu bileşenler güncellendi."
 
@@ -472,7 +472,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools ve XF86Display için kaydedilen "
 "kısayollar (F8 değişmeden kaldı)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Askıya alma ve devam ettirme kancasıyla yüklenen ses düzeltmesi."
 
@@ -518,7 +518,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Paketler indirilip kurulurken bu birkaç dakika sürebilir."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -526,7 +526,7 @@ msgstr ""
 "Dokunmatik Yüzey Paylaşımı jest dinleyicisi yüklendi (etkin durum bu ortamda "
 "doğrulanmadı)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Dokunmatik Yüzey Paylaşımı jest dinleyicisi yüklü ve etkin."
 
@@ -554,7 +554,7 @@ msgstr "Neden bu diyalog?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE kısayolları yapılandırıldı."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook Ayarları kuruldu."
 

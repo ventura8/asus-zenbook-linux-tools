@@ -279,7 +279,7 @@ msgstr "安装被用户取消。"
 msgid "Installation complete."
 msgstr "安装完成。"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "已更新安装的组件。"
 
@@ -459,7 +459,7 @@ msgstr ""
 "为 Print/Super-Shift-s、XF86Launch1/XF86Tools 和 XF86Display 注册的快捷方式"
 "（F8 保持不变）。"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "使用挂起和恢复挂钩安装声音修复。"
 
@@ -505,13 +505,13 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "下载并安装软件包可能需要几分钟。"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "已安装触摸板共享手势侦听器（在此环境中未验证活动状态）。"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "触摸板共享手势侦听器已安装并处于活动状态。"
 
@@ -537,7 +537,7 @@ msgstr "为什么会出现这个对话框？"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE 快捷方式已配置。"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook 设置已安装。"
 

@@ -279,7 +279,7 @@ msgstr "အသုံးပြုသူမှ ထည့်သွင်းမှ�
 msgid "Installation complete."
 msgstr "တပ်ဆင်မှု ပြီးပါပြီ။"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "ထည့်သွင်းထားသော အစိတ်အပိုင်းများကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။"
 
@@ -465,7 +465,7 @@ msgstr ""
 "Print/Super-Shift-s၊ XF86Launch1/XF86Tools နှင့် XF86Display (F8 မပြောင်းလဲဘဲ "
 "ကျန်ခဲ့သည်) အတွက် စာရင်းသွင်းထားသော ဖြတ်လမ်းများ။"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ဆိုင်းငံ့ထားပြီး ပြန်စရန်ချိတ်ဖြင့် အသံပြင်ဆင်ပါ။"
 
@@ -511,14 +511,14 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ပက်ကေ့ချ်များ ဒေါင်းလုဒ်နှင့် တပ်ဆင်နေစဉ် မိနစ်အနည်းငယ် ကြာနိုင်သည်။"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr ""
 "Touchpad Share gesture နားဆင်သူကို ထည့်သွင်းထားသည် (ဤပတ်ဝန်းကျင်တွင် အတည်မပြုနိုင်သော အခြေအနေ)။"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture နားဆင်သူကို ထည့်သွင်းပြီး အသက်ဝင်ပါသည်။"
 
@@ -544,7 +544,7 @@ msgstr "အဘယ်ကြောင့် ဤဒိုင်ယာလော့�
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ဖြတ်လမ်းလင့်ခ်များကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ဆက်တင်များ ထည့်သွင်းပြီးပါပြီ။"
 

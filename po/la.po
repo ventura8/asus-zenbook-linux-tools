@@ -279,7 +279,7 @@ msgstr "Installation abolita usuario."
 msgid "Installation complete."
 msgstr "Institutionem integram."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Partes installatae renovatae sunt."
 
@@ -469,7 +469,7 @@ msgstr ""
 "Compendia descripserunt pro Print/Super-Shift-s, XF86Launch1/XF86Tools, et "
 "XF86Display (F8 immutata reliquit)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Sound fixo installed cum suspendum et resume hook."
 
@@ -516,7 +516,7 @@ msgid ""
 msgstr ""
 "Hoc aliquot minuta consumere potest dum fasciculi deponuntur et installantur."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -524,7 +524,7 @@ msgstr ""
 "Touchpad Share gestus auditoris constitutus (status activus in hoc ambitu "
 "non verificatus)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gestus auditoris inauguratus et industrius."
 
@@ -552,7 +552,7 @@ msgstr "Cur hic dialogus?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE shortcuts configurati."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Optiones ZenBook installatae sunt."
 

@@ -282,7 +282,7 @@ msgstr "Installasjon kansellert av bruker."
 msgid "Installation complete."
 msgstr "Installasjonen er fullført."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Installerte komponenter er oppdatert."
 
@@ -468,7 +468,7 @@ msgstr ""
 "Snarveier registrert for Print/Super-Shift-s, XF86Launch1/XF86Tools og "
 "XF86Display (F8 forblir uendret)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Lydfiks installert med en opphengs- og fortsettkrok."
 
@@ -514,7 +514,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Dette kan ta noen minutter mens pakker lastes ned og installeres."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -522,7 +522,7 @@ msgstr ""
 "Berøringsplate Del bevegelseslytter installert (aktiv tilstand ikke "
 "bekreftet i dette miljøet)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Berøringsplate Del bevegelseslytter installert og aktiv."
 
@@ -549,7 +549,7 @@ msgstr "Hvorfor denne dialogen?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE-snarveier konfigurert."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook-innstillinger er installert."
 

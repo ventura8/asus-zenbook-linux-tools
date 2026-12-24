@@ -291,7 +291,7 @@ msgstr "Установка отменена пользователем."
 msgid "Installation complete."
 msgstr "Установка завершена."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Установленные компоненты обновлены."
 
@@ -484,7 +484,7 @@ msgstr ""
 "Ярлыки зарегистрированы для Print/Super-Shift-s, XF86Launch1/XF86Tools и "
 "XF86Display (F8 оставлена без изменений)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Исправление звука установлено с помощью приостановки и возобновления."
 
@@ -531,7 +531,7 @@ msgid ""
 msgstr ""
 "Это может занять несколько минут, пока пакеты загружаются и устанавливаются."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -539,7 +539,7 @@ msgstr ""
 "Установлен прослушиватель жестов Touchpad Share (активное состояние не "
 "проверено в этой среде)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Прослушиватель жестов Touchpad Share установлен и активен."
 
@@ -567,7 +567,7 @@ msgstr "Почему этот диалог?"
 msgid "XFCE shortcuts configured."
 msgstr "Ярлыки XFCE настроены."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Настройки ZenBook установлены."
 

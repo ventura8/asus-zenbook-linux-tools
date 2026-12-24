@@ -283,7 +283,7 @@ msgstr "Instalimi u anulua nga përdoruesi."
 msgid "Installation complete."
 msgstr "Instalimi i përfunduar."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Përbërësit e instaluar u përditësuan."
 
@@ -476,7 +476,7 @@ msgstr ""
 "Shkurtoret e regjistruara për Print/Super-Shift-s, XF86Launch1/XF86Tools dhe "
 "XF86Display (F8 e mbetur e pandryshuar)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Fiksimi i zërit i instaluar me një goditje pezullimi dhe rifillimi."
 
@@ -523,7 +523,7 @@ msgid ""
 msgstr ""
 "Kjo mund të zgjasë disa minuta ndërsa paketat shkarkohen dhe instalohen."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -531,7 +531,7 @@ msgstr ""
 "Dëgjuesi i gjesteve të ndarjes së prekjes është i instaluar (gjendja aktive "
 "nuk është verifikuar në këtë mjedis)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Dëgjuesi i gjesteve të ndarjes së prekjes është i instaluar dhe aktiv."
 
@@ -559,7 +559,7 @@ msgstr "Pse ky dialog?"
 msgid "XFCE shortcuts configured."
 msgstr "Shkurtoret XFCE janë konfiguruar."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Rregullimet e ZenBook u instaluan."
 

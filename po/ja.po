@@ -281,7 +281,7 @@ msgstr "ユーザーによってインストールがキャンセルされまし
 msgid "Installation complete."
 msgstr "インストールが完了しました。"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "インストール済みのコンポーネントを更新しました。"
 
@@ -471,7 +471,7 @@ msgstr ""
 "Print/Super-Shift-s、XF86Launch1/XF86Tools、および XF86Display に登録された"
 "ショートカット (F8 は変更されないまま)。"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "サスペンドおよびレジュームフックを使用してサウンド修正がインストールされまし"
@@ -519,7 +519,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "パッケージのダウンロードとインストールに数分かかることがあります。"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -527,7 +527,7 @@ msgstr ""
 "タッチパッド共有ジェスチャ リスナーがインストールされています (この環境ではア"
 "クティブ状態は検証されていません)。"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "タッチパッド共有ジェスチャ リスナーがインストールされ、アクティブになっていま"
@@ -557,7 +557,7 @@ msgstr "なぜこのダイアログが表示されるのでしょうか?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ショートカットが設定されました。"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook 設定をインストールしました。"
 

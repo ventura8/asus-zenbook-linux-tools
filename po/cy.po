@@ -291,7 +291,7 @@ msgstr "Gosodiad wedi'i ganslo gan y defnyddiwr."
 msgid "Installation complete."
 msgstr "Gosod wedi'i gwblhau."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Diweddarwyd y cydrannau a osodwyd."
 
@@ -482,7 +482,7 @@ msgstr ""
 "Llwybrau byr wedi'u cofrestru ar gyfer Print/Super-Shift-s, XF86Launch1/"
 "XF86Tools, a XF86Display (F8 heb ei newid)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Atgyweiriad sain wedi'i osod gyda bachyn crog ac ailddechrau."
 
@@ -530,7 +530,7 @@ msgstr ""
 "Gall hyn gymryd ychydig funudau tra bod pecynnau'n cael eu lawrlwytho a'u "
 "gosod."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -538,7 +538,7 @@ msgstr ""
 "Gwrandäwr ystum Touchpad Share wedi'i osod (cyflwr gweithredol heb ei wirio "
 "yn yr amgylchedd hwn)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Gwrandäwr ystum Touchpad Share wedi'i osod ac yn weithredol."
 
@@ -566,7 +566,7 @@ msgstr "Pam y dialog hwn?"
 msgid "XFCE shortcuts configured."
 msgstr "Llwybrau byr XFCE wedi'u ffurfweddu."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Gosodwyd Gosodiadau ZenBook."
 

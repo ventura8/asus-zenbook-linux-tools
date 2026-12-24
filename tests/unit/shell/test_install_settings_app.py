@@ -76,6 +76,10 @@ class TestSettingsInstall(SettingsInstallTestCase):
     def test_uninstall_leaves_nothing(self):
         """Removal covers the same lists as installation."""
         self._install()
+        state = self.dest_dir / "var/lib/asus-zenbook-linux-tools"
+        state.mkdir(parents=True, exist_ok=True)
+        for name in ("settings.json", "installation-id"):
+            (state / name).write_text("{}", encoding="utf-8")
         self.environment.update(SKIP_PKG_REMOVE="1")
         self._systemctl('case "$1" in is-active) echo inactive; exit 3 ;; esac')
         result = run_shell_script(PROJECT_ROOT / "uninstall.sh", env=self.environment, timeout=25)
@@ -83,6 +87,7 @@ class TestSettingsInstall(SettingsInstallTestCase):
         left = [name for name in self._settings_modules() if (self.bin_dir / name).exists()]
         left += [name for name in STATIC_FILES if (self.dest_dir / name).exists()]
         self.assertEqual(left, [])
+        self.assertFalse(state.exists())
         self.assertFalse((self.sys_dir / UNIT).exists())
 
     def test_touchpad_alone_has_no_settings_app(self):

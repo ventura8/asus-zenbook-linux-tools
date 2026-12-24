@@ -282,7 +282,7 @@ msgstr "A telepítést a felhasználó megszakította."
 msgid "Installation complete."
 msgstr "A telepítés kész."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "A telepített összetevők frissítve."
 
@@ -474,7 +474,7 @@ msgstr ""
 "A Print/Super-Shift-s, az XF86Launch1/XF86Tools és az XF86Display "
 "parancsikonok regisztrálva vannak (az F8 változatlan marad)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Hangjavítás felfüggesztés és folytatás horoggal telepítve."
 
@@ -521,7 +521,7 @@ msgid ""
 msgstr ""
 "Ez néhány percet igénybe vehet, amíg a csomagok letöltődnek és települnek."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -529,7 +529,7 @@ msgstr ""
 "Érintőpad Megosztási kézmozdulatfigyelő telepítve (az aktív állapot nincs "
 "ellenőrizve ebben a környezetben)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Érintőpad Megosztási kézmozdulatfigyelő telepítve és aktív."
 
@@ -557,7 +557,7 @@ msgstr "Miért ez a párbeszéd?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE parancsikonok konfigurálva."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "A ZenBook beállítások telepítve."
 

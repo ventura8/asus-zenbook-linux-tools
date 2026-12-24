@@ -281,7 +281,7 @@ msgstr "ਉਪਭੋਗਤਾ ਦੁਆਰਾ ਸਥਾਪਨਾ ਰੱਦ ਕ�
 msgid "Installation complete."
 msgstr "ਸਥਾਪਨਾ ਪੂਰੀ ਹੋਈ।"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "ਇੰਸਟਾਲ ਕੀਤੇ ਭਾਗ ਅੱਪਡੇਟ ਕੀਤੇ ਗਏ।"
 
@@ -462,7 +462,7 @@ msgstr ""
 "ਸ਼ਾਰਟਕੱਟ ਪ੍ਰਿੰਟ/ਸੁਪਰ-ਸ਼ਿਫਟ-s, XF86Launch1/XF86Tools, ਅਤੇ XF86Display (F8 ਨੂੰ ਬਦਲਿਆ "
 "ਨਹੀਂ ਛੱਡਿਆ ਗਿਆ) ਲਈ ਰਜਿਸਟਰ ਕੀਤਾ ਗਿਆ ਹੈ।"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ਸਸਪੈਂਡ ਅਤੇ ਰੈਜ਼ਿਊਮੇ ਹੁੱਕ ਨਾਲ ਸਾਊਂਡ ਫਿਕਸ ਸਥਾਪਿਤ ਕੀਤਾ ਗਿਆ ਹੈ।"
 
@@ -508,7 +508,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ਪੈਕੇਜ ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਹੋਣ ਵੇਲੇ ਇਸ ਨੂੰ ਕੁਝ ਮਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ।"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -516,7 +516,7 @@ msgstr ""
 "ਟਚਪੈਡ ਸ਼ੇਅਰ ਸੰਕੇਤ ਸੁਣਨ ਵਾਲਾ ਸਥਾਪਤ ਕੀਤਾ ਗਿਆ ਹੈ (ਇਸ ਵਾਤਾਵਰਣ ਵਿੱਚ ਕਿਰਿਆਸ਼ੀਲ ਸਥਿਤੀ ਦੀ "
 "ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ ਗਈ)।"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ਟੱਚਪੈਡ ਸ਼ੇਅਰ ਸੰਕੇਤ ਸੁਣਨ ਵਾਲਾ ਸਥਾਪਿਤ ਅਤੇ ਕਿਰਿਆਸ਼ੀਲ।"
 
@@ -542,7 +542,7 @@ msgstr "ਇਹ ਡਾਇਲਾਗ ਕਿਉਂ?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ਸ਼ਾਰਟਕੱਟ ਕੌਂਫਿਗਰ ਕੀਤੇ ਗਏ।"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ਸੈਟਿੰਗਾਂ ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਗਈਆਂ।"
 

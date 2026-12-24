@@ -287,7 +287,7 @@ msgstr "Installazione annullata dall'utente."
 msgid "Installation complete."
 msgstr "Installazione completata."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "Componenti installati aggiornati."
 
@@ -479,7 +479,7 @@ msgstr ""
 "Scorciatoie registrate per Print/Super-Shift-s, XF86Launch1/XF86Tools e "
 "XF86Display (F8 lasciato invariato)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr ""
 "Correzione del suono installata con un gancio di sospensione e ripresa."
@@ -528,7 +528,7 @@ msgstr ""
 "Può richiedere alcuni minuti mentre i pacchetti vengono scaricati e "
 "installati."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -536,7 +536,7 @@ msgstr ""
 "Listener dei gesti Touchpad Share installato (stato attivo non verificato in "
 "questo ambiente)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Listener dei gesti Touchpad Share installato e attivo."
 
@@ -564,7 +564,7 @@ msgstr "Perché questo dialogo?"
 msgid "XFCE shortcuts configured."
 msgstr "Scorciatoie XFCE configurate."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "Impostazioni ZenBook installate."
 

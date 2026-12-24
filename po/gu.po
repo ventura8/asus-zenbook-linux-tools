@@ -281,7 +281,7 @@ msgstr "વપરાશકર્તા દ્વારા ઇન્સ્ટો�
 msgid "Installation complete."
 msgstr "ઇન્સ્ટોલેશન પૂર્ણ."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "સ્થાપિત ઘટકો અપડેટ થયા."
 
@@ -465,7 +465,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools અને XF86Display (F8 યથાવત બાકી) "
 "માટે નોંધાયેલ શૉર્ટકટ્સ."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "સસ્પેન્ડ અને રિઝ્યુમ હૂક સાથે સાઉન્ડ ફિક્સ ઇન્સ્ટોલ કરેલું છે."
 
@@ -511,14 +511,14 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "પૅકેજો ડાઉનલોડ અને ઇન્સ્ટૉલ થતાં આમાં થોડી મિનિટો લાગી શકે છે."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr ""
 "ટચપેડ શેર હાવભાવ સાંભળનાર ઇન્સ્ટોલ કરેલું છે (આ વાતાવરણમાં સક્રિય સ્થિતિ ચકાસાયેલ નથી)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ટચપેડ શેર હાવભાવ સાંભળનાર ઇન્સ્ટોલ અને સક્રિય."
 
@@ -544,7 +544,7 @@ msgstr "આ ડાયલોગ શા માટે?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE શૉર્ટકટ્સ ગોઠવેલ."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook સેટિંગ્સ સ્થાપિત થઈ."
 

@@ -279,7 +279,7 @@ msgstr "उपयोक्तृद्वारा संस्थापनं �
 msgid "Installation complete."
 msgstr "स्थापना सम्पन्न।"
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "संस्थापिताः घटकाः अद्यतनीकृताः।"
 
@@ -463,7 +463,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools, तथा XF86Display (F8 अपरिवर्तितं "
 "त्यक्तम्) इत्येतयोः कृते पञ्जीकृताः शॉर्टकट् ।"
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ध्वनिनिराकरणं निलम्बन-पुनरारम्भ-हुकेन सह स्थापितम्।"
 
@@ -509,7 +509,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "पैकेज् डाउनलोड् संस्थापने च सति एतत् किञ्चित् निमेषान् गृह्णाति।"
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -517,7 +517,7 @@ msgstr ""
 "Touchpad Share gesture listener संस्थापितम् (अस्मिन् वातावरणे सक्रियस्थितिः सत्यापिता "
 "नास्ति)।"
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "टचपैड् साझा इशारा श्रोता संस्थापितः सक्रियः च।"
 
@@ -543,7 +543,7 @@ msgstr "किमर्थम् एषः संवादः ?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE शॉर्टकट् विन्यस्तम्।"
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook विन्यासाः संस्थापिताः।"
 

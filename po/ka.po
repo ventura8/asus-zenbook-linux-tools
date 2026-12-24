@@ -283,7 +283,7 @@ msgstr "ინსტალაცია გაუქმებულია მო�
 msgid "Installation complete."
 msgstr "ინსტალაცია დასრულებულია."
 
-#: lib/install-refresh.sh:128
+#: lib/install-refresh.sh:147
 msgid "Installed components updated."
 msgstr "დაყენებული კომპონენტები განახლდა."
 
@@ -475,7 +475,7 @@ msgstr ""
 "მალსახმობები რეგისტრირებულია Print/Super-Shift-s, XF86Launch1/XF86Tools და "
 "XF86Display (F8 დარჩა უცვლელი)."
 
-#: lib/install-components.sh:447
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ხმის ფიქსაცია დამონტაჟებულია შეჩერებისა და რეზიუმეს კაუჭით."
 
@@ -523,7 +523,7 @@ msgstr ""
 "ამას შეიძლება დასჭირდეს რამდენიმე წუთი, სანამ პაკეტები ჩამოიტვირთება და "
 "დაინსტალირდება."
 
-#: lib/install-components.sh:316
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -531,7 +531,7 @@ msgstr ""
 "Touchpad Share ჟესტების მსმენელი დაინსტალირებულია (აქტიური მდგომარეობა არ "
 "არის დადასტურებული ამ გარემოში)."
 
-#: lib/install-components.sh:311
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share ჟესტების მსმენელი დაინსტალირებული და აქტიურია."
 
@@ -559,7 +559,7 @@ msgstr "რატომ ეს დიალოგი?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE მალსახმობები კონფიგურირებულია."
 
-#: lib/install-settings-app.sh:70
+#: lib/install-settings-app.sh:75
 msgid "ZenBook Settings installed."
 msgstr "ZenBook-ის პარამეტრები დაყენდა."
 
