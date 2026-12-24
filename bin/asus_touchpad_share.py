@@ -22,7 +22,7 @@ except ImportError:  # Script execution path: python3 bin/asus_touchpad_share.py
 
 SCREENSHOT_COOLDOWN_S = 1.5
 SCREENSHOT_HELPER_TIMEOUT_S = 5
-_logger = logging.getLogger(__name__)
+_logger = logging.getLogger("asus_touchpad_share")
 
 
 def find_touchpad_device_path():

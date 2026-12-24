@@ -88,6 +88,8 @@ def error_event(settings, stage, error=None, location=None):
         "environment": settings.environment,
         "tags": {"component": settings.component, "stage": stage},
     }
+    if settings.installation_id:
+        event["tags"]["installation_id"] = settings.installation_id
     if location is not None:
         event["stacktrace"] = {"frames": [safe_frame(location.pathname, location.funcName, location.lineno)]}
     if error is not None:

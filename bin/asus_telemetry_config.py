@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from asus_telemetry_identity import installation_id
+
 # Public client ingestion key: no read or account-management access.
 DEFAULT_DSN = "https://3KJPM2Ny9HkKibXsRikzJVmd@s3006554.eu-central-1a.betterstackdata.com/3006554"
 
@@ -20,6 +22,7 @@ class Settings:
     token: str = ""
     dsn: str = ""
     logs_enabled: bool = True
+    installation_id: str = ""
 
     @property
     def environment(self):
@@ -86,14 +89,14 @@ def load_settings(component):
     """Enable reporting by default; zero disables all reporting."""
     if os.environ.get("ASUS_TELEMETRY_ENABLED", "1") != "1":
         return None
-    if component not in {"hotkey", "touchpad", "verification"}:
+    if component not in {"hotkey", "touchpad", "settings", "verification"}:
         raise ValueError("Unknown telemetry component")
     endpoint, token = logs_destination()
     dsn = os.environ.get("ASUS_BETTER_STACK_DSN", DEFAULT_DSN)
     validate_logs(endpoint, token)
     if dsn and not valid_destination(dsn, errors=True):
         raise ValueError("Invalid Better Stack Errors DSN")
-    return Settings(component, release_version(), endpoint, token, dsn, logs_channel_enabled(endpoint))
+    return Settings(component, release_version(), endpoint, token, dsn, logs_channel_enabled(endpoint), installation_id())
 
 
 def logs_channel_enabled(endpoint):

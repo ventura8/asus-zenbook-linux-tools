@@ -238,11 +238,35 @@ _apply_fan_profile_sysfs() {
     fi
 }
 
+_find_full_speed_node() {
+    local directory
+    for directory in "${SYS_CLASS_ROOT:-/sys/class}"/hwmon/hwmon*; do
+        [[ -f "$directory/pwm1_enable" ]] || continue
+        [[ "$(cat "$directory/name" 2>/dev/null)" = "asus" ]] || continue
+        printf '%s\n' "$directory/pwm1_enable"
+        return 0
+    done
+    return 1
+}
+
+_clear_full_speed() {
+    # Full speed (0) overrides every profile, so the key would seem dead.
+    local node
+    node=$(_find_full_speed_node) || return 0
+    [[ "$(cat "$node" 2>/dev/null)" = "0" ]] || return 0
+    if ! echo 2 > "$node"; then
+        echo "Error: Failed to return the fan to automatic control." >&2
+        return 1
+    fi
+    return 0
+}
+
 _toggle_fan_val() {
     local node="$1"
     local curr next profile_name title msg
     curr=$(_read_current_fan_value "$node")
     next=$(( (curr + 1) % 3 ))
+    _clear_full_speed || return 1
     _apply_fan_profile "$next" "$node" || return 1
     profile_name=$(_get_next_fan_profile_name "$next")
     title=$(_asus_gettext "Fan profile")

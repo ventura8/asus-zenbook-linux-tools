@@ -23,82 +23,11 @@ const DBUS_IFACE = `
 
 const OBJ_PATH = '/org/gnome/Shell/Extensions/AsusWindowSwap';
 
-// Match bin/asus_display_mode_layout.py ScreenPad defaults (UX582HS).
-const SCREENPAD_CONNECTOR = 'DP-3';
-const SCREENPAD_SIZE_PAIRS = [
-    [3840, 1100],
-    [1920, 550],
-];
-
 const DIRECTION_MAP = Object.create(null);
 DIRECTION_MAP.down = Meta.DisplayDirection.DOWN;
 DIRECTION_MAP.up = Meta.DisplayDirection.UP;
 DIRECTION_MAP.left = Meta.DisplayDirection.LEFT;
 DIRECTION_MAP.right = Meta.DisplayDirection.RIGHT;
-
-function _primaryMonitorIndex() {
-    if (Main.layoutManager && typeof Main.layoutManager.primaryIndex === 'number')
-        return Main.layoutManager.primaryIndex;
-    return 0;
-}
-
-function _monitorIndexForConnector(connector) {
-    try {
-        const mm = global.backend.get_monitor_manager();
-        if (!mm || typeof mm.get_monitor_for_connector !== 'function')
-            return -1;
-        const idx = mm.get_monitor_for_connector(connector);
-        if (typeof idx !== 'number' || idx < 0)
-            return -1;
-        return idx;
-    } catch {
-        return -1;
-    }
-}
-
-function _isScreenpadGeometry(monitor) {
-    if (!monitor || monitor.width <= 0 || monitor.height <= 0)
-        return false;
-    for (const [width, height] of SCREENPAD_SIZE_PAIRS) {
-        if (monitor.width === width && monitor.height === height)
-            return true;
-    }
-    return false;
-}
-
-function _screenpadIndexByGeometry() {
-    const monitors = Main.layoutManager?.monitors;
-    if (!monitors?.length)
-        return -1;
-    const primary = _primaryMonitorIndex();
-    for (let i = 0; i < monitors.length; i++) {
-        if (i === primary)
-            continue;
-        if (_isScreenpadGeometry(monitors[i]))
-            return i;
-    }
-    return -1;
-}
-
-function _screenpadMonitorIndex() {
-    // Prefer the UX582HS connector used by display-mode layout helpers.
-    const byConnector = _monitorIndexForConnector(SCREENPAD_CONNECTOR);
-    if (byConnector >= 0)
-        return byConnector;
-    // Fallback: other DP-* / scaled logical sizes matching ScreenPad WxH.
-    const byGeometry = _screenpadIndexByGeometry();
-    if (byGeometry >= 0)
-        return byGeometry;
-    return -1;
-}
-
-function _osdMonitorIndex() {
-    const screenpad = _screenpadMonitorIndex();
-    if (screenpad >= 0)
-        return screenpad;
-    // ScreenPad absent from layout (off / single-monitor) → primary.
-    return _primaryMonitorIndex();
-}
 
 function _resolveOsdIcon(icon) {
     const name = String(icon || 'display-brightness-symbolic');
@@ -178,7 +107,7 @@ export default class AsusWindowSwapExtension extends Extension {
 
     ShowOsd(icon, level) {
         // GNOME 49+: showAll(icon, label, level, maxLevel) — same as volume/ShowOSD.
-        // GNOME ≤48: show(monitorIndex, icon, label, level, maxLevel).
+        // GNOME ≤48: show(monitorIndex, icon, label, level, maxLevel); -1 is every screen.
         // Never call show(-1, ...) when showAll exists: on 49+ show() is
         // show(icon, label, levelsMap) and the legacy arity throws → gdbus fails
         // → asus-screenpad.sh falls back to notifications only.
@@ -189,16 +118,11 @@ export default class AsusWindowSwapExtension extends Extension {
         const osd = Main.osdWindowManager;
         if (!osd)
             throw new Error('ShowOsd: osdWindowManager unavailable');
-        // Always prefer the ScreenPad monitor so brightness feedback appears on
-        // the panel being adjusted (fall back to primary when ScreenPad is off).
-        const monitor = _osdMonitorIndex();
-        if (typeof osd.showOne === 'function') {
-            osd.showOne(monitor, gicon, null, lvl, 1);
-            return;
-        }
+        // Show it on every screen, like the system volume indicator: a dimmed or
+        // switched-off ScreenPad would hide the only copy of the feedback.
         if (typeof osd.showAll === 'function')
             osd.showAll(gicon, null, lvl, 1);
         else
-            osd.show(monitor, gicon, null, lvl, 1);
+            osd.show(-1, gicon, null, lvl, 1);
     }
 }

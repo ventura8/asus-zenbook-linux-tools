@@ -272,6 +272,7 @@ stop_and_disable_services() {
     local status=0
     local units=(
         asus-hotkey-daemon.service
+        asus-settings.service
         asus-touchpad-share.service
         asus-sound-fix.service
     )
@@ -394,6 +395,8 @@ _restore_primary_keybindings() {
         "org.gnome.shell.keybindings" "show-screenshot-ui" || status=1
     _restore_named_keybinding "$user" "$bus" "$dir" "orig_control_center" \
         "org.gnome.settings-daemon.plugins.media-keys" "control-center" || status=1
+    _restore_optional_named_keybinding "$user" "$bus" "$dir" "orig_control_center_static" \
+        "org.gnome.settings-daemon.plugins.media-keys" "control-center-static" || status=1
     _restore_optional_named_keybinding "$user" "$bus" "$dir" "orig_switch_video_mode" \
         "org.gnome.settings-daemon.plugins.media-keys" "switch-video-mode" || status=1
     _restore_optional_named_keybinding "$user" "$bus" "$dir" "orig_switch_monitor" \

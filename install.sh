@@ -149,6 +149,7 @@ _load_install_helper_libraries() {
     _validate_required_source_file "$INSTALL_SELECTION_LIB" "installer selection helper"
     _validate_required_source_file "$INSTALL_COMPONENTS_LIB" "installer component helper"
     _validate_required_source_file "$INSTALL_MANIFEST_LIB" "installer file manifest"
+    _validate_required_source_file "$INSTALL_REFRESH_LIB" "installer refresh helper"
     # shellcheck source=lib/install-shared.sh
     source "$INSTALL_SHARED_LIB"
     # shellcheck source=lib/asus-i18n.sh
@@ -173,6 +174,8 @@ _load_install_helper_libraries() {
     source "$INSTALL_COMPONENTS_LIB"
     # shellcheck source=lib/install-file-manifest.sh
     source "$INSTALL_MANIFEST_LIB"
+    # shellcheck source=lib/install-refresh.sh
+    source "$INSTALL_REFRESH_LIB"
 }
 
 _bootstrap_set_install_prefix_paths() {
@@ -220,6 +223,7 @@ _bootstrap_installer_after_reexec() {
     INSTALL_SELECTION_LIB="$(_resolve_startup_library install-selection.sh)"
     INSTALL_COMPONENTS_LIB="$(_resolve_startup_library install-components.sh)"
     INSTALL_MANIFEST_LIB="$(_resolve_startup_library install-file-manifest.sh)"
+    INSTALL_REFRESH_LIB="$(_resolve_startup_library install-refresh.sh)"
     _load_install_helper_libraries
 
     if [[ -n "${INSTALL_TEMP_SCRIPT:-}" ]] && [[ -f "${INSTALL_TEMP_SCRIPT}" ]]; then
@@ -319,13 +323,29 @@ main() {
     return 1
 }
 
+_refresh_main() {
+    check_root
+    local script_dir
+    _export_install_source_dir_if_valid || true
+    script_dir=$(_resolve_install_script_dir)
+    _source_session_helper "$script_dir" || return 1
+    refresh_installed_components "$script_dir"
+}
+
+_run_installer_mode() {
+    case "${1:-}" in
+        --refresh) _refresh_main ;;
+        *) main "$@" ;;
+    esac
+}
+
 _maybe_bootstrap_and_main() {
     # Always load helper libraries when sourced or executed so unit/kcov can
     # call installer functions after `source install.sh` (SOURCE_ONLY or not).
     _bootstrap_installer_after_reexec
     [[ "${ASUS_INSTALL_SOURCE_ONLY:-0}" = "1" ]] && return 0
     _install_is_direct_execution || return 0
-    main "$@"
+    _run_installer_mode "$@"
 }
 
 _maybe_bootstrap_and_main "$@"

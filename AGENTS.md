@@ -1843,7 +1843,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `trigger_screenshot` launches
   `asus-screenshot.sh` via `subprocess.Popen` and reaps the child on a daemon
   thread so the touch event loop is not blocked.
-  `bin/asus-screenpad-toggle.sh` notifies with
+  `bin/asus-screenpad-toggle.sh` shows the same system OSD as the brightness keys
+  (`_try_show_screenpad_system_osd`: GNOME, Plasma, Cinnamon) and only when none
+  exists notifies with
   UX582HS keycap glyphs from `assets/icons/asus-screenpad-*-symbolic.svg`. At notify
   time it reads GNOME Shell `.message .message-header` color (emitting app-name /
   `message-source-title` inherits this) via shared `lib/asus-notif-icons.sh`, tints a
@@ -1888,10 +1890,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `_brightness_event_is_duplicate` with Video Bus / WMI). **Do not bind Alt**: ASUS
   layouts put brightness on F4/F5 (Alt+F4 collision). After a successful write,
   feedback order in `_notify_screenpad_brightness`: GNOME extension
-  `ShowOsd(icon, level)` (`showOne(screenpad)` on GNOME 49+ when available —
-  resolve `DP-3` via `get_monitor_for_connector`, else ScreenPad WxH geometry
-  `3840x1100` / logical `1920x550`, else primary when ScreenPad is off; else
-  `showAll`, else legacy `show(screenpad|primary, …)` on ≤48) → Plasma
+  `ShowOsd(icon, level)` (`showAll` on GNOME 49+, else
+  legacy `show(-1, …)` on ≤48: every screen, like the volume indicator. Do **not**
+  target only the ScreenPad: when it is dim the user sees no feedback at all) → Plasma
   `org.kde.osdService.brightnessChanged(percent)` or
   `showProgress` with bare decimal GVariant args (no `int32:` prefixes) →
   LXQt Spec **`value`**-hint Notify via `lxqt-notificationd`

@@ -4,6 +4,7 @@ import functools
 import logging
 import math
 import os
+import signal
 import threading
 import time
 from collections import deque
@@ -14,7 +15,9 @@ from asus_telemetry_transport import create_transport
 
 _LOG = logging.getLogger(__name__)
 _STATE = {"active": None}
-_FEATURES = {"screenshot", "screenpad-toggle", "screenpad-brightness", "fan-toggle", "camera-toggle", "display-mode", "control-center"}
+_HELPER_FEATURES = {"screenshot", "screenpad-toggle", "screenpad-brightness", "fan-toggle", "camera-toggle", "display-mode", "control-center"}
+_SETTINGS_FEATURES = {"fan-mode", "fan-curve", "battery-limit", "battery-full-charge", "keyboard-backlight", "keyboard-timeout", "screenpad-level"}
+_FEATURES = _HELPER_FEATURES | _SETTINGS_FEATURES
 _EVENTS = {"app.started", "app.stopped", "helper.completed", "runtime.warning", "daemon.failed", "thread.failed", "verification.failed"}
 _ERRORS = {"runtime.warning", "daemon.failed", "thread.failed", "verification.failed"}
 _OUTCOMES = {"success", "failed", "timeout", "unavailable", "cancelled"}
@@ -61,6 +64,8 @@ class Telemetry(logging.Handler):
             "release": self.settings.release,
             "schema_version": 1,
         }
+        if self.settings.installation_id:
+            event["installation_id"] = self.settings.installation_id
         event.update(safe_fields(fields))
         return self.logs.submit(event)
 
@@ -124,10 +129,14 @@ def valid_duration(duration):
 
 def report_helper(path, outcome, started):
     """Report completion, never dispatch as success or any command arguments."""
+    report_feature(os.path.basename(path).removeprefix("asus-").removesuffix(".sh"), outcome, started)
+
+
+def report_feature(feature, outcome, started):
+    """Report one catalogued feature with its outcome and duration only."""
     reporter = _STATE["active"]
     if reporter is None:
         return
-    feature = os.path.basename(path).removeprefix("asus-").removesuffix(".sh")
     reporter.event("helper.completed", feature=feature, outcome=outcome, duration_ms=(time.monotonic() - started) * 1000)
 
 
@@ -141,12 +150,23 @@ def start(component):
         return None
 
 
+def exit_cleanly_on_sigterm():
+    """Turn a normal service stop into SystemExit so cleanup and flushing run."""
+
+    def stop(_number, _frame):
+        raise SystemExit(0)
+
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, stop)
+
+
 def observed_daemon(component):
     """Wrap daemon lifetime without altering exit codes or original exceptions."""
 
     def decorate(function):
         @functools.wraps(function)
         def wrapped(*args, **kwargs):
+            exit_cleanly_on_sigterm()
             reporter = start(component)
             if reporter is None:
                 return function(*args, **kwargs)

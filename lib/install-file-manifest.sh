@@ -4,7 +4,21 @@
 # Remove helpers take a nameref out-param named `_failed_ref` (reserved name:
 # pass the caller's failure flag variable; do not shadow `_failed_ref` elsewhere).
 
+_source_settings_app_manifest() {
+    local helper
+    helper="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/install-settings-app.sh"
+    if [[ ! -f "$helper" ]]; then
+        echo "Missing settings app helper: $helper" >&2
+        return 1
+    fi
+    # shellcheck source=lib/install-settings-app.sh
+    . "$helper"
+}
+
+_source_settings_app_manifest || return 1
+
 _asus_manifest_bin_basenames() {
+    _asus_settings_bin_basenames
     printf '%s\n' \
         asus-hotkey-daemon.py \
         asus-touchpad-share.py \
@@ -31,6 +45,7 @@ _asus_manifest_bin_basenames() {
         asus_telemetry.py \
         asus_telemetry_config.py \
         asus_telemetry_errors.py \
+        asus_telemetry_identity.py \
         asus_telemetry_transport.py \
         asus-zenbook-version \
         asus_common.py \
@@ -77,6 +92,7 @@ _asus_manifest_wmi_src_relpaths() {
         bin/asus_telemetry.py \
         bin/asus_telemetry_config.py \
         bin/asus_telemetry_errors.py \
+        bin/asus_telemetry_identity.py \
         bin/asus_telemetry_transport.py \
         bin/asus_common.py \
         bin/asus_i18n.py \
@@ -127,6 +143,7 @@ _asus_manifest_lib_basenames() {
 _asus_manifest_sys_unit_basenames() {
     printf '%s\n' \
         asus-hotkey-daemon.service \
+        asus-settings.service \
         asus-touchpad-share.service \
         asus-sound-fix.service
     return $?
@@ -288,6 +305,7 @@ _asus_remove_shared_install_files() {
     local failed=0
     local icon_theme="${PREFIX:-}/usr/local/share/icons/hicolor"
     _asus_remove_manifest_share_files failed
+    _asus_remove_settings_files failed
     _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools/icons" 2>/dev/null
     _asus_soft rmdir "${PREFIX:-}/usr/local/share/asus-zenbook-linux-tools" 2>/dev/null
     if [[ -d "$icon_theme" ]] && command -v gtk-update-icon-cache >/dev/null 2>&1; then

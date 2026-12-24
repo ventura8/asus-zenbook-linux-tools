@@ -319,8 +319,8 @@
   (not under `/run/user`, which systemd `ProtectHome=` makes read-only).
 - ScreenPad brightness feedback order: GNOME extension `ShowOsd` on
   `/org/gnome/Shell/Extensions/AsusWindowSwap` via `--dest org.gnome.Shell`
-  (bar drawn on the ScreenPad monitor: connector `DP-3`, else matching
-  `3840x1100` / `1920x550` geometry, else primary if ScreenPad is absent) →
+  (bar drawn on every screen, like the volume indicator, so a dim ScreenPad
+  cannot hide it) →
   Plasma `org.kde.osdService` (`brightnessChanged` or `showProgress`) →
   LXQt Spec `value`-hint notify via `lxqt-notificationd` (no public LXQt OSD
   D-Bus; panel volume/backlight plugins are private) → Cinnamon

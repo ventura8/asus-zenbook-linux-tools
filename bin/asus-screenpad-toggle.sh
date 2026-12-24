@@ -57,23 +57,31 @@ _apply_screenpad_on() {
     return $?
 }
 
-_toggle_screenpad_val() {
-    local node="$1"
-    local curr status_text max_val icon state
-    curr=$(_read_screenpad_value "$node")
-    max_val=$(_read_screenpad_max_value "$node")
-    if [[ "$curr" -gt 0 ]]; then
-        _apply_screenpad_off "$node" "$curr" || return 1
-        status_text=$(_asus_pgettext "ScreenPad backlight state" "Off")
-        state="off"
-    else
-        _apply_screenpad_on "$node" "$max_val" || return 1
-        status_text=$(_asus_pgettext "ScreenPad backlight state" "On")
-        state="on"
+_notify_screenpad_state() {
+    local node="$1" max_val="$2" state="$3" status_text="$4" icon
+    [[ "${ASUS_SCREENPAD_QUIET:-0}" = "1" ]] && return 0
+    if _try_show_screenpad_system_osd "$(_read_screenpad_value "$node")" "$max_val"; then
+        return 0
     fi
     icon=$(_resolve_screenpad_notification_icon "$state")
     _send_user_notification "$(_asus_gettext "ScreenPad backlight")" "$status_text" \
         "$icon" "screenpad" "screenpad" "$icon"
+}
+
+_toggle_screenpad_val() {
+    local node="$1"
+    local curr max_val
+    curr=$(_read_screenpad_value "$node")
+    max_val=$(_read_screenpad_max_value "$node")
+    if [[ "$curr" -gt 0 ]]; then
+        _apply_screenpad_off "$node" "$curr" || return 1
+        _notify_screenpad_state "$node" "$max_val" off \
+            "$(_asus_pgettext "ScreenPad backlight state" "Off")"
+        return $?
+    fi
+    _apply_screenpad_on "$node" "$max_val" || return 1
+    _notify_screenpad_state "$node" "$max_val" on \
+        "$(_asus_pgettext "ScreenPad backlight state" "On")"
 }
 
 main() {
