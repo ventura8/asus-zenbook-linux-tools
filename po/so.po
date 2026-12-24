@@ -250,7 +250,7 @@ msgstr "Xawaare buuxa"
 msgid "Fully charge once"
 msgstr "Hal mar si buuxda u dallac"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Daaqadda Isbeddelka Kordhinta ayaa la rakibay."
 

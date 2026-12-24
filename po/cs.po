@@ -254,7 +254,7 @@ msgstr "Plné otáčky"
 msgid "Fully charge once"
 msgstr "Jednou plně nabít"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Bylo nainstalováno rozšíření ASUS Window Swap GNOME."
 

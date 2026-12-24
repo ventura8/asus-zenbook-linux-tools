@@ -248,7 +248,7 @@ msgstr "पूरी गति"
 msgid "Fully charge once"
 msgstr "एक बार पूरा चार्ज करें"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS विंडो स्वैप एक्सटेंशन स्थापित।"
 

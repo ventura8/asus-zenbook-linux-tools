@@ -250,7 +250,7 @@ msgstr "Shpejtësi e plotë"
 msgid "Fully charge once"
 msgstr "Ngarko plotësisht një herë"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Zgjatja e shkëmbimit të dritareve GNOME ASUS është instaluar."
 

@@ -249,7 +249,7 @@ msgstr "Kasi kamili"
 msgid "Fully charge once"
 msgstr "Chaji kikamilifu mara moja"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Kiendelezi cha Kubadilisha Dirisha la GNOME ASUS kimesakinishwa."
 

@@ -252,7 +252,7 @@ msgstr "Hafainganam-pandeha feno"
 msgid "Fully charge once"
 msgstr "Fenoy tanteraka indray mandeha"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap fanitarana napetraka."
 

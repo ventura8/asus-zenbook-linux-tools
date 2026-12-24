@@ -248,7 +248,7 @@ msgstr "Full ferð"
 msgid "Fully charge once"
 msgstr "Løð fult eina ferð"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Vindeyga Swap útbygging er sett upp."
 

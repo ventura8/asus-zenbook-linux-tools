@@ -246,7 +246,7 @@ msgstr "མགྱོགས་ཚད་ཆ་ཚང་།"
 msgid "Fully charge once"
 msgstr "ཐེངས་གཅིག་གློག་ཁ་གང་ཚད་གསོག"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS སྒེའུ་ཁུང་བརྗེ་རེས་རྒྱ་བསྐྱེད་སྒྲིག་འཇུག་བྱས།"
 

@@ -246,7 +246,7 @@ msgstr "Eré kíkún"
 msgid "Fully charge once"
 msgstr "Gba agbára kún lẹ́ẹ̀kan"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap itẹsiwaju ti fi sori ẹrọ."
 

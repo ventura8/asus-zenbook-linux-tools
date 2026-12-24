@@ -247,7 +247,7 @@ msgstr "Tere katoa"
 msgid "Fully charge once"
 msgstr "Whakakīia katoatia kia kotahi"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Kua whakauruhia te toronga Whakawhiti Matapihi ASUS GNOME."
 

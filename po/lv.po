@@ -254,7 +254,7 @@ msgstr "Pilns ātrums"
 msgid "Fully charge once"
 msgstr "Vienreiz uzlādēt pilnībā"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Instalēts GNOME ASUS logu maiņas paplašinājums."
 

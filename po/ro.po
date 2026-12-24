@@ -254,7 +254,7 @@ msgstr "Viteză maximă"
 msgid "Fully charge once"
 msgstr "Încarcă complet o dată"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Extensia GNOME ASUS Window Swap este instalată."
 

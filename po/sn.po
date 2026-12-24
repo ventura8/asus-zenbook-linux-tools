@@ -250,7 +250,7 @@ msgstr "Kumhanya kwakazara"
 msgid "Fully charge once"
 msgstr "Chaja zvizere kamwe chete"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap yekuwedzera yakaiswa."
 

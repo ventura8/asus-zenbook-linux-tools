@@ -259,7 +259,7 @@ msgstr "Veloċità sħiħa"
 msgid "Fully charge once"
 msgstr "Iċċarġja għalkollox darba"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Installat l-estensjoni ta' GNOME ASUS Window Swap."
 

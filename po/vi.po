@@ -248,7 +248,7 @@ msgstr "Tốc độ tối đa"
 msgid "Fully charge once"
 msgstr "Sạc đầy một lần"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Đã cài đặt tiện ích mở rộng Hoán đổi cửa sổ ASUS Gnome."
 

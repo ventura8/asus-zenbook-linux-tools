@@ -250,7 +250,7 @@ msgstr "Cikakken gudu"
 msgid "Fully charge once"
 msgstr "Cika caji sau ɗaya"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap an shigar dashi."
 

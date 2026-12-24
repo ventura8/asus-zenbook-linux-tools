@@ -250,7 +250,7 @@ msgstr "Mbangu mobimba"
 msgid "Fully charge once"
 msgstr "Kotondisa nyonso mbala moko"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Fenêtre Swap extension etiamaki."
 

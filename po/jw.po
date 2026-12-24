@@ -246,7 +246,7 @@ msgstr "Kacepetan kebak"
 msgid "Fully charge once"
 msgstr "Isi kebak sapisan"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Ekstensi GNOME ASUS Window Swap diinstal."
 

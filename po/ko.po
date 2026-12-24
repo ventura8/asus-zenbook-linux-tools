@@ -246,7 +246,7 @@ msgstr "최고 속도"
 msgid "Fully charge once"
 msgstr "한 번 완전히 충전"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap 확장이 설치되었습니다."
 

@@ -255,7 +255,7 @@ msgstr "Buong bilis"
 msgid "Fully charge once"
 msgstr "I-charge nang puno nang isang beses"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Naka-install ang GNOME ASUS Window Swap extension."
 

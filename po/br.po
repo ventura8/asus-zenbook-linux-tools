@@ -260,7 +260,7 @@ msgstr "Tizh leun"
 msgid "Fully charge once"
 msgstr "Kargañ penn-da-benn ur wech"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap astenn staliet."
 

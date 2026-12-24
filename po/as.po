@@ -249,7 +249,7 @@ msgstr "সম্পূৰ্ণ গতি"
 msgid "Fully charge once"
 msgstr "এবাৰ সম্পূৰ্ণ চাৰ্জ কৰক"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS উইন্ডো শ্বেপ সম্প্ৰসাৰণ সংস্থাপন কৰা হৈছে।"
 

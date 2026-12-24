@@ -249,7 +249,7 @@ msgstr "פֿולע גיכקייט"
 msgid "Fully charge once"
 msgstr "לאָדן פול איין מאָל"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS פֿענצטער סוואַפּ פאַרלענגערונג אינסטאַלירן."
 

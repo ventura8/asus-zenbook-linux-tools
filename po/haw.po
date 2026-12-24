@@ -250,7 +250,7 @@ msgstr "Wikiwiki piha"
 msgid "Fully charge once"
 msgstr "Hoʻopiha piha hoʻokahi manawa"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Hoʻokomo ʻia ka hoʻonui ʻia ʻo GNOME ASUS Window Swap."
 

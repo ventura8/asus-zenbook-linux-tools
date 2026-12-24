@@ -249,7 +249,7 @@ msgstr "Πλήρης ταχύτητα"
 msgid "Fully charge once"
 msgstr "Πλήρης φόρτιση μία φορά"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Εγκαταστάθηκε η επέκταση Εναλλαγής παραθύρου GNOME ASUS."
 

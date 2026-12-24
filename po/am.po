@@ -248,7 +248,7 @@ msgstr "ሙሉ ፍጥነት"
 msgid "Fully charge once"
 msgstr "አንድ ጊዜ ሙሉ በሙሉ ሙላ"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS መስኮት ስዋፕ ቅጥያ ተጭኗል።"
 

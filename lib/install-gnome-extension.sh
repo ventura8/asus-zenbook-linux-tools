@@ -54,17 +54,11 @@ _gnome_disable_extension_cli() {
 
 _gnome_copy_window_swap_extension_files() {
     local target_user="$1" home_dir="$2" src="$3" uuid="$4"
+    local dest="$home_dir/.local/share/gnome-shell/extensions/$uuid"
     # Overwrite in place — never rm -rf an active dest. On Wayland, disable+rm
     # drops /AsusWindowSwap and Shell cannot ReloadExtension until logout.
-    _install_run_as_user "$target_user" env HOME="$home_dir" bash -c '
-        set -e
-        src="$1"
-        home="$2"
-        uuid="$3"
-        dest="$home/.local/share/gnome-shell/extensions/$uuid"
-        mkdir -p "$dest"
-        cp -a "$src/extension.js" "$src/metadata.json" "$dest/"
-    ' _ "$src" "$home_dir" "$uuid"
+    _install_run_as_user "$target_user" mkdir -p "$dest" || return 1
+    _install_run_as_user "$target_user" cp -a "$src/extension.js" "$src/metadata.json" "$dest/"
     return $?
 }
 
@@ -128,9 +122,6 @@ remove_gnome_window_swap_extension() {
         _asus_soft _gnome_mark_extension_disabled "$target_user" "$bus" "$uuid"
     fi
     _gnome_disable_extension_cli "$target_user" "$bus" "$uuid"
-    _asus_soft _install_run_as_user "$target_user" env HOME="$home_dir" bash -c '
-        home="$1"
-        uuid="$2"
-        rm -rf "$home/.local/share/gnome-shell/extensions/$uuid"
-    ' _ "$home_dir" "$uuid"
+    _asus_soft _install_run_as_user "$target_user" \
+        rm -rf "$home_dir/.local/share/gnome-shell/extensions/$uuid"
 }

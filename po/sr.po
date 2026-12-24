@@ -255,7 +255,7 @@ msgstr "Пуна брзина"
 msgid "Fully charge once"
 msgstr "Једном потпуно напуни"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "ГНОМЕ АСУС Виндов Свап проширење је инсталирано."
 

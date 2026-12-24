@@ -248,7 +248,7 @@ msgstr "Суръати пурра"
 msgid "Fully charge once"
 msgstr "Як бор пурра барқ додан"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap васеъкунӣ насб карда шудааст."
 

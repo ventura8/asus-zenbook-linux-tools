@@ -248,7 +248,7 @@ msgstr "پوري رفتار"
 msgid "Fully charge once"
 msgstr "هڪ ڀيرو مڪمل چارج ڪريو"
 
-#: lib/install-gnome-extension.sh:120
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS ونڊو ادل بدلي انسٽال ٿيل."
 
