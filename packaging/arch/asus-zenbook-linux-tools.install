@@ -12,7 +12,7 @@ post_upgrade() {
   if [ -f "$common" ]; then
     # shellcheck source=../scriptlets/configure-common.sh
     . "$common"
-    _asus_configure_after_install "${1:-}"
+    _asus_refresh_after_upgrade
   fi
 }
 

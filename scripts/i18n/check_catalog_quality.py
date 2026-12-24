@@ -27,6 +27,7 @@ CANARY_MESSAGES = (
 )
 EXACT_TRANSLATION_EXCEPTIONS = frozenset({"ASUS ZenBook", "ScreenPad", "Version"})
 LANGUAGE_EXACT_TRANSLATION_EXCEPTIONS = {
+    "af": frozenset({"Battery", "Medium"}),
     "ca": frozenset({"Controls", "General", "Mode: %s"}),
     "oc": frozenset({"Automatic", "General"}),
 }

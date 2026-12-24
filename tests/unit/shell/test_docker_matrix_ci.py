@@ -180,7 +180,7 @@ class TestDockerMatrixCiAndImages(DockerMatrixFixture):
         out = proc.stdout
         self.assertIn("ubuntu:26.04", out)
         self.assertIn("debian:trixie", out)
-        self.assertNotIn("fedora:44", out)
+        self.assertNotIn("fedora:45", out)
         self.assertNotIn("rocky:10", out)
 
     def test_dry_run_coverage_gate_target_is_reported(self):

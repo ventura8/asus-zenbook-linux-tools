@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d kanpoko pantaila soilik"
 msgstr[1] "%d kanpoko pantailak soilik"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Muga baxuago batek bateria osasuntsu mantentzen du denbora luzeagoan."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS pantaila modua"
 
@@ -49,11 +54,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux konfigurazioa %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools erabiltzeko prest dago."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook ezarpenak"
 
@@ -70,6 +75,21 @@ msgstr ""
 "Display Toggle, MyASUS Settings eta Share teklatu-lasterbideak gehitzen ditu "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon edo MATE-rako."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Minutu 1 igarotakoan"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "30 segundo igarotakoan"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "5 minutu igarotakoan"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -79,13 +99,33 @@ msgstr "Pantaila guztiak (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Pantaila guztiak (Nagusia + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "95 °C-tan haizagailua beti abiadura osoan dabil."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Eskuragarri dauden osagaiak:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Atzeko argia"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Orekatua"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Bateria"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Bateriaren osasuna"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -99,9 +139,24 @@ msgstr "Kamera gaituta"
 msgid "Camera privacy"
 msgstr "Kameraren pribatutasuna"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Karga-zikloak: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Karga-muga"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Aukeratu osagaiak"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Aukeratu hoztea prozesadorearen tenperaturaren arabera"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -111,7 +166,7 @@ msgstr "Kanela lasterbideak konfiguratuta."
 msgid "Components [default: all]:"
 msgstr "Osagaiak [lehenetsia: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Konfiguratu GNOME lasterbideak %s-rako"
@@ -141,28 +196,64 @@ msgstr "Konfiguratu MATE lasterbideak %s-rako..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konfiguratu XFCE lasterbideak %s-rako..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Hoztea"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Uneko pantaila-diseinua"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Kurba pertsonalizatua"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Bistaratzeko modua"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Pantailak, soinua, sarea eta gainerako guztia"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Editatu kurba"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Sartu osagaien zenbakiak edo izenak, komaz bereizita."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Zaleen profila"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Haizagailuaren abiadura"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Abiadura osoa"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Kargatu guztiz behin"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap luzapena instalatuta."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "GNOMEren lasterbideak konfiguratuta."
 
@@ -170,7 +261,12 @@ msgstr "GNOMEren lasterbideak konfiguratuta."
 msgid "Hardware features for your Linux desktop"
 msgstr "Zure Linux mahaigainerako hardware-eginbideak"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Altua"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Instalatu scriptak eta zerbitzuak"
 
@@ -182,9 +278,13 @@ msgstr "Instalatu sistemaren menpekotasunak"
 msgid "Installation cancelled by user."
 msgstr "Erabiltzaileak bertan behera utzi du instalazioa."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Instalazioa amaituta."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "Instalatutako osagaiak eguneratu dira."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -230,9 +330,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma lasterbideak konfiguratuta."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Teklatua"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt gako globalak konfiguratuta."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Baxua"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -247,28 +357,51 @@ msgstr "Pantaila nagusia"
 msgid "Main display only"
 msgstr "Pantaila nagusia soilik"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Ertaina"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Modua: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Inoiz ez"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Ez da osagairik hautatu. Ez da ezer instalatu."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Desaktibatuta"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Piztuta"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Errendimendua"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Errendimendua (Boost)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Errendimendua moduak prozesadoreari energia gehiago kontsumitzen ere uzten "
+"dio, eta, beraz, gehiago berotu daiteke."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -277,15 +410,35 @@ msgstr ""
 "Sakatu Enter gomendatutako osagai guztiak instalatzeko, edo idatzi 'all' edo "
 "'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Prozesadorearen tenperatura"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Isila"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Isilik (isil)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Berrezarri"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Mugara itzultzen da betetakoan edo 24 ordu igarotakoan."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad atzeko argia"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "ScreenPad distira"
 
@@ -308,7 +461,12 @@ msgstr ""
 "Hautatu bakarrik erabiltzen duzuna alferrikako zerbitzuak eta lasterbideak "
 "saihesteko."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Ezarpenak ez daude erabilgarri"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -316,7 +474,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools eta XF86Display-etarako "
 "erregistratutako lasterbideak (F8 aldatu gabe geratu da)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Soinu konponketa eseki eta berrezartzeko kako batekin instalatu da."
 
@@ -326,9 +484,34 @@ msgstr ""
 "Space-k osagai bat hautatzen du. Enter-ek berresten du. Esc-ek bertan behera "
 "uzten du."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Hasiera (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Sistemaren ezarpenak"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Ezin izan dira sistemaren ezarpenak ireki."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Testua aukeratzeko modua."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "ASUS ezarpenen zerbitzua ez dago martxan."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Ezin izan da aldaketa aplikatu."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -341,7 +524,7 @@ msgstr ""
 "Minutu batzuk behar izan ditzake paketeak deskargatu eta instalatzen diren "
 "bitartean."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -349,9 +532,14 @@ msgstr ""
 "Touchpad Share keinu-entzulea instalatuta (egoera aktiboa ez da egiaztatu "
 "ingurune honetan)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share keinu-entzulea instalatuta eta aktibo."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Itzali idazten ari ez zarenean"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -371,6 +559,10 @@ msgstr "Zergatik elkarrizketa hau?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE lasterbideak konfiguratuta."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "ZenBook ezarpenak instalatu dira."
 
 #, sh-format
 #~ msgid ""

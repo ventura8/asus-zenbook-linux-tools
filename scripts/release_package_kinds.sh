@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Canonical release package kinds (tag workflow build-packages matrix).
 RELEASE_PACKAGE_KINDS=(
-    rpm-fedora-44
+    rpm-fedora-45
     rpm-rocky-10
     rpm-opensuse-tw
     arch
@@ -127,8 +127,8 @@ _release_pkg_rpm_artifact_glob() {
         printf '%s\n' 'asus-zenbook-linux-tools-*.el10.noarch.rpm'
         return 0
     fi
-    if [[ "$kind" = "rpm-fedora-44" ]]; then
-        printf '%s\n' 'asus-zenbook-linux-tools-*fc44*.rpm'
+    if [[ "$kind" = "rpm-fedora-45" ]]; then
+        printf '%s\n' 'asus-zenbook-linux-tools-*fc45*.rpm'
         return 0
     fi
     if [[ "$kind" = "rpm-opensuse-tw" ]]; then

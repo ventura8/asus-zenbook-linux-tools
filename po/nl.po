@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d alleen extern beeldscherm"
 msgstr[1] "%d alleen externe beeldschermen"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Een lagere limiet houdt de accu langer gezond."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS-weergavemodus"
 
@@ -49,11 +54,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux-installatie %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools is klaar voor gebruik."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook-instellingen"
 
@@ -70,6 +75,21 @@ msgstr ""
 "Voegt Display Toggle-, MyASUS Settings- en Share-sneltoetsen toe voor GNOME, "
 "KDE Plasma, XFCE, LXQt, Cinnamon of MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Na 1 minuut"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Na 30 seconden"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Na 5 minuten"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -79,13 +99,33 @@ msgstr "Alle beeldschermen (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Alle beeldschermen (hoofd + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Bij 95 °C draait de ventilator altijd op volle snelheid."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Beschikbare componenten:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Verlichting"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Evenwichtig"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Accu"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Accuconditie"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -99,9 +139,24 @@ msgstr "Camera ingeschakeld"
 msgid "Camera privacy"
 msgstr "Cameraprivacy"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Laadcycli: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Laadlimiet"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Kies componenten"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Kies de koeling op basis van de processortemperatuur"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -111,7 +166,7 @@ msgstr "Kaneelsnelkoppelingen geconfigureerd."
 msgid "Components [default: all]:"
 msgstr "Componenten [standaard: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Configureer GNOME-snelkoppelingen voor %s"
@@ -141,28 +196,64 @@ msgstr "Configureer MATE-snelkoppelingen voor %s..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Configureer XFCE-snelkoppelingen voor %s..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Koeling"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Huidige weergave-indeling"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Aangepaste curve"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Weergavemodus"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Beeldschermen, geluid, netwerk en al het andere"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Curve bewerken"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Voer onderdeelnummers of -namen in, gescheiden door komma's."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Fanprofiel"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Ventilatorsnelheid"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Volle snelheid"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Eenmalig volledig opladen"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap-extensie geïnstalleerd."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "GNOME-snelkoppelingen geconfigureerd."
 
@@ -170,7 +261,12 @@ msgstr "GNOME-snelkoppelingen geconfigureerd."
 msgid "Hardware features for your Linux desktop"
 msgstr "Hardwarefuncties voor uw Linux-desktop"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Hoog"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Installeer scripts en services"
 
@@ -182,9 +278,13 @@ msgstr "Systeemafhankelijkheden installeren"
 msgid "Installation cancelled by user."
 msgstr "Installatie geannuleerd door gebruiker."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Installatie voltooid."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "Geïnstalleerde onderdelen bijgewerkt."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -229,9 +329,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma-snelkoppelingen geconfigureerd."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Toetsenbord"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys geconfigureerd."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Laag"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -246,28 +356,51 @@ msgstr "Hoofddisplay"
 msgid "Main display only"
 msgstr "Alleen hoofddisplay"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Gemiddeld"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Modus: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Nooit"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Er zijn geen componenten geselecteerd. Er is niets geïnstalleerd."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Uit"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Aan"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Prestaties"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Prestaties (boost)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Met Prestaties mag de processor ook meer stroom verbruiken, waardoor deze "
+"warmer kan worden."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -276,15 +409,35 @@ msgstr ""
 "Druk op Enter om alle aanbevolen componenten te installeren, of voer 'all' "
 "of 'none' in."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Processortemperatuur"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Stil"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Stil (stil)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Herstellen"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Keert terug naar de limiet wanneer de accu vol is of na 24 uur."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad-achtergrondverlichting"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Helderheid van ScreenPad"
 
@@ -307,7 +460,12 @@ msgstr ""
 "Selecteer alleen wat u gebruikt om onnodige services en snelkoppelingen te "
 "vermijden."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Instellingen zijn niet beschikbaar"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -315,7 +473,7 @@ msgstr ""
 "Snelkoppelingen geregistreerd voor Print/Super-Shift-s, XF86Launch1/"
 "XF86Tools en XF86Display (F8 ongewijzigd gelaten)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Geluidsfix geïnstalleerd met een haak voor opschorten en hervatten."
 
@@ -323,9 +481,34 @@ msgstr "Geluidsfix geïnstalleerd met een haak voor opschorten en hervatten."
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space selecteert een component. Enter bevestigt. Esc annuleert."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Begint bij (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Systeeminstellingen"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Systeeminstellingen kon niet worden geopend."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Tekstselectiemodus."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "De ASUS-instellingendienst is niet actief."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "De wijziging kon niet worden toegepast."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -338,7 +521,7 @@ msgstr ""
 "Dit kan enkele minuten duren terwijl pakketten worden gedownload en "
 "geïnstalleerd."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -346,9 +529,14 @@ msgstr ""
 "Touchpad Share-gebarenlistener geïnstalleerd (actieve status niet "
 "geverifieerd in deze omgeving)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share-gebarenluisteraar geïnstalleerd en actief."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Uitschakelen wanneer er niet wordt getypt"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -368,6 +556,10 @@ msgstr "Waarom deze dialoog?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE-snelkoppelingen geconfigureerd."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "ZenBook-instellingen geïnstalleerd."
 
 #, sh-format
 #~ msgid ""

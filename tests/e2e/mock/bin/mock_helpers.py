@@ -55,6 +55,8 @@ def verify_mocked_gdbus_action(
     with tempfile.TemporaryDirectory() as tmp:
         env, _dest_dir, mock_bin = build_install_mock_env(tmp)
         env["XDG_CURRENT_DESKTOP"] = env_desktop
+        # An installed settings app on the test computer must not open.
+        env["ASUS_SETTINGS_APP"] = os.path.join(tmp, "no-settings-app")
         recorded_calls = Path(tmp) / "gdbus_calls.log"
         write_executable(
             mock_bin / "gdbus",

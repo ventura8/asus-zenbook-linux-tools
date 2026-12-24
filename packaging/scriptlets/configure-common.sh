@@ -77,6 +77,18 @@ _asus_should_run_interactive_wizard() {
     return 0
 }
 
+_asus_refresh_after_upgrade() {
+    # The running copies live under /usr/local, outside the package.
+    if ! _asus_resolve_configure_bin; then
+        echo "Missing configure helper: /usr/sbin|/usr/bin/asus-zenbook-configure" >&2
+        return 1
+    fi
+    if ! "$CONFIGURE_BIN" --refresh; then
+        echo "Warning: installed components were not fully updated. Run: sudo asus-zenbook-configure --refresh" >&2
+    fi
+    _asus_daemon_reload_if_live
+}
+
 _asus_configure_after_install() {
     local previous_version="${1:-}"
     if ! _asus_should_run_interactive_wizard "$previous_version"; then

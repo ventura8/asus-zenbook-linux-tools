@@ -21,6 +21,8 @@ optdepends=(
   'xdotool: X11 fallback helpers'
   'wmctrl: KDE/XFCE window move fallback'
   'power-profiles-daemon: fan profile integration'
+  'gtk4: ZenBook Settings window'
+  'libadwaita: ZenBook Settings window'
 )
 makedepends=(gettext)
 install=asus-zenbook-linux-tools.install

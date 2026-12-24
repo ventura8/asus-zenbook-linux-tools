@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ZenBook Settings
+Comment=Fan, battery, keyboard and ScreenPad settings
+Exec=/usr/local/bin/asus_settings_app.py
+Icon=asus-zenbook-linux-tools
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=fan;cooling;temperature;battery;charge;keyboard;backlight;screenpad;
+StartupNotify=true

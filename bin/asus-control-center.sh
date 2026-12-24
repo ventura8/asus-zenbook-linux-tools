@@ -164,12 +164,29 @@ _try_gnome_settings_activate() {
         --method org.freedesktop.Application.Activate "{}" >/dev/null 2>&1
 }
 
-launch_control_center() {
-    local target_user="$1" bus_path="$2"
-    local bus_addr="unix:path=$bus_path" family target_uid runtime_root
+_zenbook_settings_app_path() {
+    printf '%s\n' "${ASUS_SETTINGS_APP:-/usr/local/bin/asus_settings_app.py}"
+    return $?
+}
+
+_try_zenbook_settings_app() {
+    # Our own settings window comes first; the app is single-instance, so a
+    # second launch hands over to the open window and exits.
+    local target_user="$1" bus_addr="$2" target_uid="$3" runtime_root="$4" app
+    local -a env_args
+    app=$(_zenbook_settings_app_path)
+    [[ -x "$app" ]] || return 1
+    _cc_user_env env_args "$target_user" "$target_uid" "$runtime_root" "$bus_addr"
+    _run_as_user "$target_user" env "${env_args[@]}" "$app" --check \
+        </dev/null >/dev/null 2>&1 || return 1
+    _run_as_user "$target_user" env "${env_args[@]}" \
+        sh -c "exec \"\$1\" </dev/null >/dev/null 2>&1 &" sh "$app"
+    return $?
+}
+
+_launch_system_settings() {
+    local target_user="$1" bus_addr="$2" family
     family=$(asus_desktop_family "$target_user")
-    target_uid=$(id -u "$target_user" 2>/dev/null) || return 1
-    runtime_root="${RUN_USER_ROOT:-/run/user}"
     # Ubuntu GNOME reports ubuntu:GNOME; when env lookup fails family is other —
     # still try Settings Activate before binary launch.
     case "$family" in
@@ -179,16 +196,36 @@ launch_control_center() {
     _launch_settings_app "$target_user" "$bus_addr" "$family"
 }
 
-main() {
-    local target_user bus_path
-    if [[ -n "${1:-}" ]]; then
-        echo "Usage: ${0##*/}" >&2
-        return 2
+launch_control_center() {
+    # system_only=1 skips our window: it is the "System Settings" link inside it.
+    local target_user="$1" bus_addr="unix:path=$2" system_only="${3:-0}" target_uid
+    target_uid=$(id -u "$target_user" 2>/dev/null) || return 1
+    if [[ "$system_only" != "1" ]]; then
+        _try_zenbook_settings_app "$target_user" "$bus_addr" "$target_uid" \
+            "${RUN_USER_ROOT:-/run/user}" && return 0
     fi
+    _launch_system_settings "$target_user" "$bus_addr"
+}
+
+_parse_control_center_args() {
+    case "${1:-}" in
+        "") echo 0 ;;
+        --system-settings) echo 1 ;;
+        *)
+            echo "Usage: ${0##*/} [--system-settings]" >&2
+            return 2
+            ;;
+    esac
+    return 0
+}
+
+main() {
+    local target_user bus_path system_only
+    system_only=$(_parse_control_center_args "$@") || return 2
     target_user=$(find_active_session_user)
     if [[ -n "$target_user" ]]; then
         if bus_path=$(get_dbus_bus_path "$target_user"); then
-            launch_control_center "$target_user" "$bus_path"
+            launch_control_center "$target_user" "$bus_path" "$system_only"
             return $?
         fi
     else

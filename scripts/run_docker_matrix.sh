@@ -25,7 +25,7 @@ DISTRO_FAMILY_DEBIAN=(
     "debian:trixie"
 )
 DISTRO_FAMILY_RHEL=(
-    "fedora:44"
+    "fedora:45"
     "rocky:10"
     "almalinux:10"
 )

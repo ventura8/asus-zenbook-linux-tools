@@ -201,9 +201,9 @@ _run_screenpad_osd_fallback_paths() {
     _kcov_make_stub "$tmp/gdbus" "$_KCOV_STUB_BODY_FAIL"
     ASUS_DESKTOP_FAMILY=gnome _soft _try_show_screenpad_shell_osd 0.5 >/dev/null
     ASUS_DESKTOP_FAMILY=gnome _soft _notify_screenpad_brightness 80 255 >/dev/null
-    ASUS_DESKTOP_FAMILY=kde _soft _try_show_screenpad_percent_osds 40 >/dev/null
-    ASUS_DESKTOP_FAMILY=lxqt _soft _try_show_screenpad_percent_osds 40 >/dev/null
-    ASUS_DESKTOP_FAMILY=mate _soft _try_show_screenpad_percent_osds 40 >/dev/null
+    ASUS_DESKTOP_FAMILY=kde _soft _try_show_screenpad_system_osd 40 100 >/dev/null
+    ASUS_DESKTOP_FAMILY=lxqt _soft _try_show_screenpad_value_notify 40 >/dev/null
+    ASUS_DESKTOP_FAMILY=mate _soft _try_show_screenpad_value_notify 40 >/dev/null
     # Successful value-hint notify (LXQt/MATE path).
     _kcov_make_stub "$tmp/gdbus" 'echo "(uint32 9,)"; exit 0'
     ASUS_DESKTOP_FAMILY=lxqt _soft _try_show_screenpad_lxqt_osd 55 >/dev/null

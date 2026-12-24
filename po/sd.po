@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d صرف ٻاهرين ڊسپلي"
 msgstr[1] "%d صرف خارجي ڊسپلي"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "گهٽ حد بيٽري کي وڌيڪ عرصي تائين صحتمند رکي ٿي."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS ڊسپلي موڊ"
 
@@ -49,11 +54,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux سيٽ اپ %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux اوزار استعمال ڪرڻ لاءِ تيار آهي."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook سيٽنگون"
 
@@ -69,6 +74,21 @@ msgstr ""
 "GNOME، KDE Plasma، XFCE، LXQt، Cinnamon يا MATE لاءِ Display Toggle، MyASUS "
 "Settings ۽ Share ڪيبورڊ شارٽ ڪٽ شامل ڪري ٿو."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "1 منٽ کان پوءِ"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "30 سيڪنڊن کان پوءِ"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "5 منٽن کان پوءِ"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -78,13 +98,33 @@ msgstr "سڀ ڊسپلي (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "سڀ ڊسپلي (مين + اسڪرين پيڊ)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "95 °C تي پکو هميشه پوري رفتار سان هلندو آهي."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "موجود اجزاء:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "پس منظر روشني"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "متوازن"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "بيٽري"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "بيٽري جي صحت"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -98,9 +138,24 @@ msgstr "ڪئميرا فعال"
 msgid "Camera privacy"
 msgstr "ڪئميرا رازداري"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "چارج جا چڪر: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "چارج جي حد"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "اجزاء چونڊيو"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "پروسيسر جي گرمي پد مطابق ٿڌڪار چونڊيو"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -110,7 +165,7 @@ msgstr "Cinnamon شارٽ ڪٽ ترتيب ڏنل."
 msgid "Components [default: all]:"
 msgstr "جُز [ڊفالٽ: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s لاءِ GNOME شارٽ ڪٽ ترتيب ڏيو"
@@ -140,28 +195,64 @@ msgstr "%s لاءِ MATE شارٽ ڪٽ ترتيب ڏيو..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s لاءِ XFCE شارٽ ڪٽ ترتيب ڏيو..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "ٿڌڪار"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "موجوده ڊسپلي ترتيب"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "پنهنجي مرضي جو وڪر"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "ڊسپلي موڊ"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "ڊسپلي، آواز، نيٽ ورڪ ۽ ٻيو سڀ ڪجهه"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "وڪر ۾ ترميم ڪريو"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "جزو نمبر يا نالا داخل ڪريو، ڪاما سان الڳ ٿيل."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "فين پروفائل"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "پکي جي رفتار"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "پوري رفتار"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "هڪ ڀيرو مڪمل چارج ڪريو"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS ونڊو ادل بدلي انسٽال ٿيل."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "GNOME شارٽ ڪٽ ترتيب ڏنل."
 
@@ -169,7 +260,12 @@ msgstr "GNOME شارٽ ڪٽ ترتيب ڏنل."
 msgid "Hardware features for your Linux desktop"
 msgstr "توهان جي لينڪس ڊيسڪ ٽاپ لاءِ هارڊويئر خاصيتون"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "تيز"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "اسڪرپٽ ۽ خدمتون انسٽال ڪريو"
 
@@ -181,9 +277,13 @@ msgstr "سسٽم انحصار کي انسٽال ڪريو"
 msgid "Installation cancelled by user."
 msgstr "استعمال ڪندڙ طرفان تنصيب منسوخ ڪئي وئي."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "انسٽاليشن مڪمل."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "انسٽال ٿيل جزا اپڊيٽ ٿي ويا."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -225,9 +325,19 @@ msgstr "غلط چونڊ: %s. انگ (1,2,3,4)، جُز جا نالا يا all, �
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE پلازما شارٽ ڪٽ ترتيب ڏنل."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "ڪيبورڊ"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt گلوبل ڪيز ترتيب ڏنل."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "گهٽ"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -242,43 +352,86 @@ msgstr "مکيه ڊسپلي"
 msgid "Main display only"
 msgstr "صرف مکيه ڊسپلي"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "وچولي"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "موڊ: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "ڪڏهن به نه"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "ڪو به اجزاء نه چونڊيو ويو. ڪجهه به انسٽال نه ٿيو."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "بند"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "تي"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "ڪارڪردگي"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "ڪارڪردگي (بوسٽ)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"ڪارڪردگي موڊ پروسيسر کي وڌيڪ بجلي استعمال ڪرڻ به ڏئي ٿو، تنهنڪري اهو وڌيڪ "
+"گرم ٿي سگهي ٿو."
 
 #: lib/install-selection.sh:197
 msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr "سڀ تجويز ڪيل جُز انسٽال ڪرڻ لاءِ Enter دٻايو، يا 'all' يا 'none' لکو."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "پروسيسر جو گرمي پد"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "خاموش"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "خاموش (خاموش)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "ري سيٽ ڪريو"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "مڪمل چارج ٿيڻ تي يا 24 ڪلاڪن کان پوءِ حد تي واپس اچي ٿي."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad جي بيڪ لائيٽ"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "اسڪرين پيڊ جي روشني"
 
@@ -300,7 +453,12 @@ msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "غير ضروري خدمتن ۽ شارٽ ڪٽ کان بچڻ لاءِ صرف اھو چونڊيو جيڪو توھان استعمال ڪيو."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "سيٽنگون دستياب نه آهن"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -308,7 +466,7 @@ msgstr ""
 "پرنٽ/Super-Shift-s، XF86Launch1/XF86Tools، ۽ XF86Display لاءِ رجسٽر ٿيل شارٽ "
 "ڪٽ (F8 اڻ تبديل ٿيل ڇڏي ويو)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "سائونڊ فڪس کي معطل ڪرڻ ۽ ٻيهر شروع ڪرڻ واري ٿلهي سان نصب ڪيو ويو آهي."
 
@@ -316,9 +474,34 @@ msgstr "سائونڊ فڪس کي معطل ڪرڻ ۽ ٻيهر شروع ڪرڻ و�
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space جُز چونڊي ٿو. Enter تصديق ڪري ٿو. Esc منسوخ ڪري ٿو."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "شروعات (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "سسٽم سيٽنگون"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "سسٽم سيٽنگون کولي نه سگهيون."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "متن جي چونڊ موڊ."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "ASUS سيٽنگن جي سروس نه هلي رهي آهي."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "تبديلي لاڳو نه ٿي سگهي."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -329,16 +512,21 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "پيڪيجز ڊائون لوڊ ۽ انسٽال ٿيڻ وقت هي ڪجهه منٽ وٺي سگهي ٿو."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr ""
 "ٽچ پيڊ شيئر اشارو ٻڌندڙ انسٽال ٿيل (فعال حالت هن ماحول ۾ تصديق ٿيل ناهي)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ٽچ پيڊ شيئر اشارو ٻڌندڙ انسٽال ٿيل ۽ فعال."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "ٽائيپ نه ڪرڻ وقت بند ڪريو"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -356,6 +544,10 @@ msgstr "هي ڊائلاگ ڇو؟"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE شارٽ ڪٽ ترتيب ڏنل."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "ZenBook سيٽنگون انسٽال ٿي ويون."
 
 #, sh-format
 #~ msgid ""

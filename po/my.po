@@ -30,7 +30,12 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d ပြင်ပပြသမှုသာ"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "ကန့်သတ်ချက်နိမ့်လျှင် ဘက်ထရီ ပိုကြာရှည် ကောင်းမွန်နေမည်။"
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS Display မုဒ်"
 
@@ -47,11 +52,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux စနစ်သတ်မှတ်မှု %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools သည် အသုံးပြုရန် အသင့်ဖြစ်နေပါပြီ။"
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook ဆက်တင်များ"
 
@@ -67,6 +72,21 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon သို့မဟုတ် MATE အတွက် Display Toggle, MyASUS "
 "Settings နှင့် Share ကီးဘုတ်ရှော့ကတ်များ ထည့်သည်။"
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "1 မိနစ်အကြာ"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "30 စက္ကန့်အကြာ"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "5 မိနစ်အကြာ"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -76,13 +96,33 @@ msgstr "ပြသမှုအားလုံး (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "မျက်နှာပြင်အားလုံး (ပင်မ + စခရင် Pad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "95 °C တွင် ပန်ကာသည် အမြဲ အမြန်နှုန်းအပြည့်ဖြင့် လည်သည်။"
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "ရရှိနိုင်သော အစိတ်အပိုင်းများ-"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "နောက်ခံမီး"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "မျှမျှတတ"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "ဘက်ထရီ"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "ဘက်ထရီ အခြေအနေ"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -96,9 +136,24 @@ msgstr "ကင်မရာဖွင့်ထားသည်။"
 msgid "Camera privacy"
 msgstr "ကင်မရာ သီးသန့်"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "အားသွင်းစက်ဝန်း: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "အားသွင်းကန့်သတ်ချက်"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "အစိတ်အပိုင်းများကိုရွေးချယ်ပါ။"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "ပရိုဆက်ဆာ အပူချိန်အလိုက် အအေးပေးမှုကို ရွေးပါ"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -108,7 +163,7 @@ msgstr "သစ်ကြံပိုးခေါက်ဖြတ်လမ်းမ
 msgid "Components [default: all]:"
 msgstr "ကွန်ပိုနန့်များ [ပုံသေ: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s အတွက် GNOME ဖြတ်လမ်းများကို ပြင်ဆင်သတ်မှတ်ပါ"
@@ -138,28 +193,64 @@ msgstr "%s အတွက် MATE ဖြတ်လမ်းများကို �
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s အတွက် XFCE ဖြတ်လမ်းများကို ပြင်ဆင်သတ်မှတ်ပါ..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "အအေးပေးခြင်း"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "လက်ရှိပြသမှု အပြင်အဆင်"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "စိတ်ကြိုက်မျဉ်းကွေး"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "ပြသမှုမုဒ်"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "မျက်နှာပြင်များ၊ အသံ၊ ကွန်ရက်နှင့် အခြားအရာအားလုံး"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "မျဉ်းကွေးကို တည်းဖြတ်ရန်"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "ကော်မာများဖြင့် ပိုင်းခြားထားသော အစိတ်အပိုင်းနံပါတ်များ သို့မဟုတ် အမည်များကို ထည့်ပါ။"
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "ပရိတ်သတ်နော်။"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "ပန်ကာအမြန်နှုန်း"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "အမြန်နှုန်းအပြည့်"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "တစ်ကြိမ် အပြည့်အားသွင်းရန်"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap တိုးချဲ့မှု ထည့်သွင်းထားသည်။"
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "GNOME ဖြတ်လမ်းများ ပြင်ဆင်သတ်မှတ်ထားသည်။"
 
@@ -167,7 +258,12 @@ msgstr "GNOME ဖြတ်လမ်းများ ပြင်ဆင်သတ�
 msgid "Hardware features for your Linux desktop"
 msgstr "သင်၏ Linux ဒက်စ်တော့အတွက် ဟာ့ဒ်ဝဲအင်္ဂါရပ်များ"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "မြင့်"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "ဇာတ်ညွှန်းများနှင့် ဝန်ဆောင်မှုများကို ထည့်သွင်းပါ။"
 
@@ -179,9 +275,13 @@ msgstr "စနစ်မှီခိုမှုကို ထည့်သွင�
 msgid "Installation cancelled by user."
 msgstr "အသုံးပြုသူမှ ထည့်သွင်းမှုကို ပယ်ဖျက်လိုက်ပါသည်။"
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "တပ်ဆင်မှု ပြီးပါပြီ။"
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "ထည့်သွင်းထားသော အစိတ်အပိုင်းများကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။"
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -225,9 +325,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma ဖြတ်လမ်းများကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "ကီးဘုတ်"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys ကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "နိမ့်"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -242,28 +352,49 @@ msgstr "အဓိကပြသမှု"
 msgid "Main display only"
 msgstr "အဓိကပြသမှုသာ"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "အလယ်အလတ်"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "မုဒ်- %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "ဘယ်တော့မှ"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "မည်သည့် အစိတ်အပိုင်းကိုမျှ ရွေးမထားပါ။ ဘာမှ ထည့်သွင်းမထားပါ။"
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "ပိတ်သည်။"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "ဂရန်"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "စွမ်းဆောင်ရည်"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "စွမ်းဆောင်ရည် (မြှင့်တင်ရန်)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr "စွမ်းဆောင်ရည်မုဒ်သည် ပရိုဆက်ဆာကို ဓာတ်အားပိုသုံးခွင့်လည်း ပေးသဖြင့် ပိုပူနိုင်သည်။"
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -271,15 +402,35 @@ msgid ""
 msgstr ""
 "အကြံပြုထားသော ကွန်ပိုနန့်အားလုံး တပ်ဆင်ရန် Enter နှိပ်ပါ၊ သို့မဟုတ် 'all' သို့မဟုတ် 'none' ရိုက်ထည့်ပါ။"
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "ပရိုဆက်ဆာ အပူချိန်"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "တိတ်ဆိတ်"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "တိတ်တိတ်ဆိတ်ဆိတ် (Silent)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "ပြန်လည်သတ်မှတ်ရန်"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "အားပြည့်လျှင် သို့မဟုတ် 24 နာရီအကြာတွင် ကန့်သတ်ချက်သို့ ပြန်သွားမည်။"
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad နောက်ခံအလင်း"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "ScreenPad တောက်ပမှု"
 
@@ -301,7 +452,12 @@ msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "မလိုအပ်သောဝန်ဆောင်မှုများနှင့် ဖြတ်လမ်းလင့်ခ်များကို ရှောင်ရှားရန် သင်အသုံးပြုသည့်အရာကိုသာ ရွေးချယ်ပါ။"
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "ဆက်တင်များ မရနိုင်ပါ"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -309,7 +465,7 @@ msgstr ""
 "Print/Super-Shift-s၊ XF86Launch1/XF86Tools နှင့် XF86Display (F8 မပြောင်းလဲဘဲ "
 "ကျန်ခဲ့သည်) အတွက် စာရင်းသွင်းထားသော ဖြတ်လမ်းများ။"
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "ဆိုင်းငံ့ထားပြီး ပြန်စရန်ချိတ်ဖြင့် အသံပြင်ဆင်ပါ။"
 
@@ -317,9 +473,34 @@ msgstr "ဆိုင်းငံ့ထားပြီး ပြန်စရန�
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space က ကွန်ပိုနန့် ရွေးသည်။ Enter က အတည်ပြုသည်။ Esc က ပယ်ဖျက်သည်။"
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "စတင်မည့်အပူချိန် (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "စနစ်ဆက်တင်များ"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "စနစ်ဆက်တင်များကို ဖွင့်၍မရပါ။"
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "စာသားရွေးချယ်မှုမုဒ်။"
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "ASUS ဆက်တင်ဝန်ဆောင်မှု အလုပ်မလုပ်နေပါ။"
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "ပြောင်းလဲမှုကို အသုံးချ၍မရပါ။"
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -330,16 +511,21 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ပက်ကေ့ချ်များ ဒေါင်းလုဒ်နှင့် တပ်ဆင်နေစဉ် မိနစ်အနည်းငယ် ကြာနိုင်သည်။"
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr ""
 "Touchpad Share gesture နားဆင်သူကို ထည့်သွင်းထားသည် (ဤပတ်ဝန်းကျင်တွင် အတည်မပြုနိုင်သော အခြေအနေ)။"
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture နားဆင်သူကို ထည့်သွင်းပြီး အသက်ဝင်ပါသည်။"
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "စာမရိုက်သည့်အခါ ပိတ်ရန်"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -357,6 +543,10 @@ msgstr "အဘယ်ကြောင့် ဤဒိုင်ယာလော့�
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ဖြတ်လမ်းလင့်ခ်များကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "ZenBook ဆက်တင်များ ထည့်သွင်းပြီးပါပြီ။"
 
 #, sh-format
 #~ msgid ""

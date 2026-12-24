@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.0.13`, displayed as `v1.0.13`). After bumping `VERSION`, run
+  (currently `1.1.0`, displayed as `v1.1.0`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -85,8 +85,43 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `msgfmt -c` through the repository lint driver after changing marked strings.
   Protocol input token `all` and TUI key labels `Space`/`Enter`/`Esc` stay literal in
   msgstr (do not localize the token users must type or the physical key names).
-- `asus-control-center.sh` opens each desktop's native Settings app (GNOME Settings Activate,
-  then family-specific settings CLIs / `.desktop` files). There is no bundled preferences UI.
+- `asus-control-center.sh` opens ZenBook Settings (`bin/asus_settings_app.py`) first. When it is
+  missing or its `--check` fails (no GTK 4 / libadwaita), it opens each desktop's native Settings app
+  (GNOME Settings Activate, then family-specific settings CLIs / `.desktop` files).
+  `--system-settings` skips our window; the link inside the window uses it. Tests must set
+  `ASUS_SETTINGS_APP` to a missing path, or they open the app installed on the test computer.
+
+## ZenBook Settings
+
+- **Split:** `asus_settings_service.py` runs as root and owns `org.github.ventura8.AsusZenBook` on the system
+  bus; `asus_settings_app.py` is an unprivileged GTK 4 / libadwaita window. Pure logic (`asus_fan_curve`,
+  `_core`, `_store`, `_hardware`, `_idle`, `_follower`, `_curve_model`) must not import GTK. Modules that do
+  import it through `asus_settings_gtk.py`, which pins the versions; keep to libadwaita 1.4 APIs, or fall back as `Adw.Spinner` does.
+- **Scope:** essentials only. Hide hardware that is absent; do not add what the desktop's Settings already covers.
+- **Bus interface:** accept fixed names and ranges only, never paths or commands. polkit decides who may write.
+  Read every write back and return `.Error.Failed` on a mismatch.
+- **Fan safety:** firmware here has whole modes only (`pwm1_enable` `0` full, `2` automatic; ASUS curve calls
+  return `-19`). Never leave a mode the service cannot undo: sensor error, stop, crash (`ExecStopPost
+  --restore-auto`) and disabling the curve all return to automatic, and 95 °C always forces full speed. The fan key clears full speed
+  first (`_clear_full_speed` in `asus-fan-toggle.sh`). Tests for it must set `SYS_CLASS_ROOT` to a temporary
+  directory, or they change the real fan.
+- **Widgets:** a state refresh must go through `show_switch()` and equivalents that write only when the value
+  differs. `Gtk.Switch.set_active` ends a running click animation and swallows the user's click. Closing the
+  window must flush a pending curve edit.
+- **MyASUS key:** GNOME's `control-center` and `control-center-static` shortcuts must be `['']`. `[]` or the
+  defaults let gnome-settings-daemon take the key before the daemon's helper.
+- **Files:** `lib/install-settings-app.sh` lists every module and static file for install and uninstall. Add new
+  modules there; `tests/unit/shell/test_install_settings_app.py` compares it with `bin/asus_settings_*.py`.
+- **Upgrades:** `install.sh --refresh` (`lib/install-refresh.sh`, `asus-zenbook-configure --refresh`) redeploys
+  installed components from package upgrade scripts. It must ask nothing, install no new component, and never re-enable
+  a service the user disabled. Before 1.1.0, upgrades left the old files in `/usr/local`.
+- **Tests:** `tests/shared/` has a fake laptop (sysfs), a private bus, a polkit stand-in and an Xvfb screen.
+  `tests/e2e/mock/bin/test_asus_settings_service.py` and `test_asus_settings_app.py` drive the real service and
+  real window with `xdotool`. One `Gtk.Application` per test process; the private bus has no service directories,
+  so host portals never start. These run in the Debian coverage image; they skip only where GTK or Xvfb is missing.
+
+- `extract_pot.sh` drops the `sh-printf-format` flag that gettext 1.0 adds, so hosts and the lint image (0.23)
+  generate an identical template. Keep such version differences in `_normalize_pot`.
 
 ## Launchpad PPA Release (Ubuntu resolute + stonking)
 
@@ -645,7 +680,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   - `tests/unit/shell/test_docker_matrix.py` and any related installer detection tests
 - **Always-on nine distro lanes** (every PR `distro-tests-{debian,rhel,suse-arch}`,
   local `--full` / default
-  `run_docker_matrix.sh`, compat): `ubuntu:26.04`, `debian:trixie`, `fedora:44`,
+  `run_docker_matrix.sh`, compat): `ubuntu:26.04`, `debian:trixie`, `fedora:45`,
   `rocky:10`, `opensuse/tumbleweed`, `archlinux:latest`, `opensuse/leap:16.0`,
   `almalinux:10` (not `:9`), `manjarolinux/base:latest`. Family lists live in
   `DISTRO_FAMILY_*` / `--distro-family debian|rhel|suse-arch`. No shrink feature flag;
@@ -788,7 +823,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   build/install on the host but always sets `DEB_BUILD_OPTIONS=nocheck` so
   `dh_auto_test` does not run product tests.
 - Pin CI base images with `FROM tag@sha256:…` (keep the floating tag for Dependabot)
-  including `fedora-44.Dockerfile`, `ubuntu-26.04.Dockerfile`, Leap/Alma/Manjaro.
+  including `fedora-45.Dockerfile`, `ubuntu-26.04.Dockerfile`, Leap/Alma/Manjaro.
   Fedora / Rocky / Alma test image `dnf install` lines pin exact `name-version`
   (e.g. `git-2.56.1`, no release, no glob): hadolint DL3041 rejects every trailing
   `*`, including `pkg-*`, `pkg-[0-9]*` and `pkg-3.14*`. Exact names also stop globs
@@ -1843,7 +1878,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `trigger_screenshot` launches
   `asus-screenshot.sh` via `subprocess.Popen` and reaps the child on a daemon
   thread so the touch event loop is not blocked.
-  `bin/asus-screenpad-toggle.sh` notifies with
+  `bin/asus-screenpad-toggle.sh` shows the same system OSD as the brightness keys
+  (`_try_show_screenpad_system_osd`: GNOME, Plasma, Cinnamon) when it turns the panel
+  on. When it turns the panel off (nothing to draw on) or no OSD exists it notifies with
   UX582HS keycap glyphs from `assets/icons/asus-screenpad-*-symbolic.svg`. At notify
   time it reads GNOME Shell `.message .message-header` color (emitting app-name /
   `message-source-title` inherits this) via shared `lib/asus-notif-icons.sh`, tints a
@@ -1888,10 +1925,11 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `_brightness_event_is_duplicate` with Video Bus / WMI). **Do not bind Alt**: ASUS
   layouts put brightness on F4/F5 (Alt+F4 collision). After a successful write,
   feedback order in `_notify_screenpad_brightness`: GNOME extension
-  `ShowOsd(icon, level)` (`showOne(screenpad)` on GNOME 49+ when available —
-  resolve `DP-3` via `get_monitor_for_connector`, else ScreenPad WxH geometry
-  `3840x1100` / logical `1920x550`, else primary when ScreenPad is off; else
-  `showAll`, else legacy `show(screenpad|primary, …)` on ≤48) → Plasma
+  `ShowOsd(icon, level)` (`showOne(screenpad)` on GNOME 49+, else
+  legacy `show(screenpad, …)` on ≤48; resolve `DP-3` via `get_monitor_for_connector`,
+  else ScreenPad WxH geometry `3840x1100` / logical `1920x550`. **Only on the
+  ScreenPad, never on the main screen**: with no ScreenPad in the layout `ShowOsd`
+  throws and the helper falls back to a notification) → Plasma
   `org.kde.osdService.brightnessChanged(percent)` or
   `showProgress` with bare decimal GVariant args (no `int32:` prefixes) →
   LXQt Spec **`value`**-hint Notify via `lxqt-notificationd`
@@ -2221,6 +2259,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 - Errors use an isolated SDK with a stdlib fallback; default analytics use DSN log envelopes. Never send successful events to Errors.
 - Helper completion emits analytics only; its existing warning supplies the error report. Do not report the same failure twice.
 - Keep `asus_telemetry*` in both component deployment lists and the uninstall manifest. Native payload staging copies these modules.
+- `asus_telemetry_identity.py` keeps one random UUID per installation. Never derive it from hardware, host or user data.
+- `observed_daemon` turns `SIGTERM` into `SystemExit(0)`; daemons must clean up in `finally` so `app.stopped` is flushed.
+- Test against both the pinned `sentry-sdk` and the distribution's version (`/usr/bin/python3`).
 - Only fixed event/feature/outcome catalogs and numeric timings leave the device. Never serialize input events, log arguments,
   exception text, locals, user paths, host identity or screenshot content. Preserve safe exception type, errno and frame locations.
 - Hardware event paths only enqueue telemetry; network I/O runs on bounded workers. Keep bounded queue, retry and shutdown budgets.

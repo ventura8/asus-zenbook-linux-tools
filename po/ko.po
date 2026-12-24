@@ -30,7 +30,12 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d 외부 디스플레이 전용"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "한도를 낮추면 배터리를 더 오래 건강하게 유지할 수 있습니다."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS 디스플레이 모드"
 
@@ -47,11 +52,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux 설정 %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux 도구를 사용할 준비가 되었습니다."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS ZenBook 설정"
 
@@ -67,6 +72,21 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon 또는 MATE용 Display Toggle, MyASUS "
 "Settings, Share 키보드 단축키를 추가합니다."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "1분 후"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "30초 후"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "5분 후"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -76,13 +96,33 @@ msgstr "모든 디스플레이(%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "모든 디스플레이(메인 + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "95 °C에서는 팬이 항상 최고 속도로 작동합니다."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "사용 가능한 구성 요소:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "백라이트"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "균형 잡힌"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "배터리"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "배터리 상태"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -96,9 +136,24 @@ msgstr "카메라 활성화됨"
 msgid "Camera privacy"
 msgstr "카메라 개인 정보 보호"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "충전 횟수: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "충전 한도"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "구성 요소 선택"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "프로세서 온도에 따라 냉각 방식을 선택합니다"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -108,7 +163,7 @@ msgstr "계피 단축키가 구성되었습니다."
 msgid "Components [default: all]:"
 msgstr "구성 요소 [기본값: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s에 대한 그놈 바로가기 구성"
@@ -138,28 +193,64 @@ msgstr "%s에 대한 MATE 바로가기 구성..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s에 대한 XFCE 바로가기 구성..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "냉각"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "현재 디스플레이 레이아웃"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "사용자 지정 곡선"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "디스플레이 모드"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "디스플레이, 소리, 네트워크 및 기타 모든 설정"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "곡선 편집"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "구성 요소 번호 또는 이름을 쉼표로 구분하여 입력합니다."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "팬 프로필"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "팬 속도"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "최고 속도"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "한 번 완전히 충전"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap 확장이 설치되었습니다."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "그놈 단축키가 구성되었습니다."
 
@@ -167,7 +258,12 @@ msgstr "그놈 단축키가 구성되었습니다."
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux 데스크탑을 위한 하드웨어 기능"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "높음"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "스크립트 및 서비스 설치"
 
@@ -179,9 +275,13 @@ msgstr "시스템 종속성 설치"
 msgid "Installation cancelled by user."
 msgstr "사용자가 설치를 취소했습니다."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "설치가 완료되었습니다."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "설치된 구성 요소를 업데이트했습니다."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -224,9 +324,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE 플라즈마 바로가기가 구성되었습니다."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "키보드"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt 글로벌 키가 구성되었습니다."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "낮음"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -241,28 +351,51 @@ msgstr "메인 디스플레이"
 msgid "Main display only"
 msgstr "메인 디스플레이만"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "중간"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "모드: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "안 함"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "선택한 구성 요소가 없습니다. 아무 것도 설치되지 않았습니다."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "끄기"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "켜기"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "성능"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "성능(부스트)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"성능 모드에서는 프로세서가 전력을 더 많이 사용할 수 있어 온도가 더 높아질 수 "
+"있습니다."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -271,15 +404,35 @@ msgstr ""
 "Enter를 눌러 모든 권장 구성 요소를 설치하거나 'all' 또는 'none' 을 입력하세"
 "요."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "프로세서 온도"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "저소음"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "조용한 (침묵)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "초기화"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "완전히 충전되거나 24시간이 지나면 한도로 돌아갑니다."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad 백라이트"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "스크린패드 밝기"
 
@@ -300,7 +453,12 @@ msgstr ""
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr "불필요한 서비스와 바로가기를 피하기 위해 사용하는 것만 선택하세요."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "설정을 사용할 수 없음"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -308,7 +466,7 @@ msgstr ""
 "Print/Super-Shift-s, XF86Launch1/XF86Tools 및 XF86Display에 등록된 단축키(F8"
 "은 변경되지 않은 상태로 유지)"
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "일시 중지 및 재개 후크와 함께 사운드 수정이 설치되었습니다."
 
@@ -316,9 +474,34 @@ msgstr "일시 중지 및 재개 후크와 함께 사운드 수정이 설치되�
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space는 구성 요소를 선택합니다. Enter는 확인합니다. Esc는 취소합니다."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "시작 온도(°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "시스템 설정"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "시스템 설정을 열 수 없습니다."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "텍스트 선택 모드."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "ASUS 설정 서비스가 실행 중이 아닙니다."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "변경 사항을 적용할 수 없습니다."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -329,7 +512,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "패키지를 다운로드하고 설치하는 동안 몇 분이 걸릴 수 있습니다."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -337,9 +520,14 @@ msgstr ""
 "터치패드 공유 제스처 리스너가 설치되었습니다(이 환경에서는 활성 상태가 확인되"
 "지 않음)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "터치패드 공유 제스처 리스너가 설치되어 활성화되었습니다."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "입력하지 않을 때 끄기"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -358,6 +546,10 @@ msgstr "이 대화 상자가 왜 필요한가요?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE 단축키가 구성되었습니다."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "ZenBook 설정을 설치했습니다."
 
 #, sh-format
 #~ msgid ""

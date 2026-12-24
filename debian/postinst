@@ -63,16 +63,25 @@ _daemon_reload_if_live() {
     systemctl daemon-reload
 }
 
+_refresh_after_upgrade() {
+    # The running copies live under /usr/local, outside the package.
+    if ! "$CONFIGURE_BIN" --refresh; then
+        echo "Warning: installed components were not fully updated." >&2
+        echo "Run: sudo asus-zenbook-configure --refresh" >&2
+    fi
+    _daemon_reload_if_live
+}
+
 _configure_package() {
     local previous_version="${1:-}"
-    if _should_skip_interactive_configure; then
-        _print_reconfigure_hint
-        _daemon_reload_if_live
-        return 0
-    fi
     # Upgrades keep the prior component selection; dpkg-reconfigure sets
     # DEBCONF_RECONFIGURE=1 so the wizard still runs.
     if _should_skip_upgrade_wizard "$previous_version"; then
+        _refresh_after_upgrade
+        return 0
+    fi
+    if _should_skip_interactive_configure; then
+        _print_reconfigure_hint
         _daemon_reload_if_live
         return 0
     fi

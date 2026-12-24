@@ -36,7 +36,9 @@ Recommends:
  xdotool,
  ydotool,
  wmctrl,
- power-profiles-daemon
+ power-profiles-daemon,
+ gir1.2-gtk-4.0,
+ gir1.2-adw-1
 Description: ASUS ZenBook hardware helpers for Linux
  Lightweight evdev daemons, audio amp initialization, ScreenPad helpers,
  and touchpad Share gestures for ASUS ZenBook laptops.

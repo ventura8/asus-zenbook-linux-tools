@@ -49,7 +49,7 @@ Only HTTPS Better Stack ingestion hosts are accepted. Redirects are not followed
 After saving, restart the configured services:
 
 ```bash
-sudo systemctl restart asus-hotkey-daemon.service asus-touchpad-share.service
+sudo systemctl restart asus-hotkey-daemon.service asus-touchpad-share.service asus-settings.service
 ```
 
 Only restart services you installed. To opt out, set `ASUS_TELEMETRY_ENABLED=0` and restart them.
@@ -74,14 +74,22 @@ Analytics use structured `log` envelopes. Successful startup and helper completi
 | `helper.completed` | feature, outcome, duration_ms | A helper finished, timed out or could not execute |
 | `runtime.warning` | component, release, outcome | A product warning occurred |
 
+Every event and error also carries `installation_id`, a random UUID created on the first report and stored in
+`/var/lib/asus-zenbook-linux-tools/installation-id`. It groups the reports of one installation, so a fix can be confirmed
+across releases. It is not derived from hardware, host name, machine ID or user. Delete the file and restart the services
+to get a new one. Opting out creates no ID; purging the package or uninstalling removes it with the state directory.
+
 Every log has `schema_version=1` and an event timestamp. Durations remain numeric milliseconds.
 Feature names and outcomes come from fixed catalogs. Completion success means the helper returned zero;
 it does not prove a desktop action was visible. No keystrokes, pointer coordinates, screenshot content,
-window titles, usernames, machine IDs, IP fields, user files or command arguments are collected.
+window titles, usernames, hardware or machine IDs, chosen settings, temperatures, fan curves,
+IP fields, user files or command arguments are collected.
 The remote service necessarily sees the connection's network address. The project application's ingestion transformations
 remove backend-added user/IP context from stored events; custom destinations need equivalent operator configuration.
 
-The initial coverage is the hotkey and touchpad daemons and helpers launched through them.
+Coverage is the hotkey, touchpad and settings services and helpers launched through them. The settings service reports
+the changed feature (such as `fan-mode`), its outcome and duration, not the value. The settings window sends nothing itself.
+Services handle `SIGTERM`, so a normal stop or restart sends `app.stopped` and flushes queued events.
 Standalone shell invocations, installer failures, sound boot hooks and hard process kills are not captured.
 A stopped or offline laptop is not an outage signal. Do not configure missing-heartbeat alerts for user laptops.
 

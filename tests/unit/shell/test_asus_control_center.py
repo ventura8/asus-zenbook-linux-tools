@@ -75,6 +75,8 @@ class TestAsusControlCenterUnit(unittest.TestCase):
         self.env["RUN_USER_ROOT"] = self.tmp_dir
         self.env["ASUS_LAUNCH_CHECK_SECS"] = "0.05"
         self.env["ASUS_DESKTOP_FAMILY"] = "gnome"
+        # An installed settings app on the test computer must not open.
+        self.env["ASUS_SETTINGS_APP"] = os.path.join(self.tmp_dir, "no-settings-app")
         self.env.pop("BUS_ROOT", None)
         self.env.pop("DBUS_BUS_ROOT", None)
 
@@ -102,6 +104,44 @@ class TestAsusControlCenterUnit(unittest.TestCase):
             logged = handle.read()
         self.assertIn("org.gnome.Settings", logged)
         self.assertIn("org.freedesktop.Application.Activate", logged)
+
+    def _install_settings_app(self, check_status):
+        """Stand in for the GTK application, which needs a display."""
+        log = os.path.join(self.tmp_dir, "app.log")
+        write_fake_executable(
+            self.env["ASUS_SETTINGS_APP"],
+            f'#!/bin/sh\necho "start $*" >> "{log}"\n[ "$1" = "--check" ] && exit {check_status}\nexit 0\n',
+        )
+        write_fake_executable(
+            os.path.join(self.mock_bin, "gdbus"),
+            f'#!/bin/sh\necho "system settings" >> "{log}"\nexit 0\n',
+        )
+        return Path(log)
+
+    def _launches(self, log, count, *arguments):
+        """Run the helper and return what it started; the app starts in the background."""
+        fake_loginctl_active(self.mock_bin)
+        res = run_shell_script(SCRIPT, env=self.env, args=list(arguments))
+        self.assertEqual(res.returncode, 0, res.stderr)
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline and len(log.read_text(encoding="utf-8").splitlines()) < count:
+            time.sleep(0.02)
+        return log.read_text(encoding="utf-8").splitlines()
+
+    def test_key_opens_our_settings_first(self):
+        """The MyASUS key opens ZenBook Settings, not the desktop's settings."""
+        log = self._install_settings_app(0)
+        self.assertEqual(self._launches(log, 2), ["start --check", "start "])
+
+    def test_missing_gtk_falls_back_to_system_settings(self):
+        """Without GTK 4 or libadwaita the key still opens something useful."""
+        log = self._install_settings_app(1)
+        self.assertEqual(self._launches(log, 2), ["start --check", "system settings"])
+
+    def test_system_settings_link_skips_our_window(self):
+        """The link inside our window must not reopen it."""
+        log = self._install_settings_app(0)
+        self.assertEqual(self._launches(log, 1, "--system-settings"), ["system settings"])
 
     def test_no_bus_socket_fails(self):
         """Verify failure when DBUS bus socket is absent."""

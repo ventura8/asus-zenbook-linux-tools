@@ -45,7 +45,7 @@ class TestRunLintsPrune(unittest.TestCase):
             real_js.write_text("// real\n", encoding="utf-8")
             staged_js = (
                 repo
-                / ".rpm-build-rpm-fedora-44"
+                / ".rpm-build-rpm-fedora-45"
                 / "BUILDROOT"
                 / "usr/share/gnome/extension.js"
             )
@@ -54,7 +54,7 @@ class TestRunLintsPrune(unittest.TestCase):
             nested_staged_js = (
                 repo
                 / "build"
-                / ".rpm-build-rpm-fedora-44"
+                / ".rpm-build-rpm-fedora-45"
                 / "BUILDROOT"
                 / "usr/share/gnome/extension.js"
             )

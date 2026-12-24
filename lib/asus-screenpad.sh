@@ -500,15 +500,22 @@ _try_show_screenpad_mate_osd() {
     _screenpad_value_hint_notify "$percent" "$user" "$user_id" "$bus_addr" "$bus_root"
 }
 
-_try_show_screenpad_percent_osds() {
-    local percent="$1"
+_try_show_screenpad_system_osd() {
+    # The desktop's own indicator, as shown for the volume keys.
+    local curr="$1" max_val="$2" percent
+    if _try_show_screenpad_shell_osd "$(_screenpad_level_fraction "$curr" "$max_val")"; then
+        return 0
+    fi
+    percent=$(_screenpad_percent "$curr" "$max_val")
     if _try_show_screenpad_plasma_osd "$percent"; then
         return 0
     fi
+    _try_show_screenpad_cinnamon_osd "$percent"
+}
+
+_try_show_screenpad_value_notify() {
+    local percent="$1"
     if _try_show_screenpad_lxqt_osd "$percent"; then
-        return 0
-    fi
-    if _try_show_screenpad_cinnamon_osd "$percent"; then
         return 0
     fi
     _try_show_screenpad_mate_osd "$percent"
@@ -516,13 +523,14 @@ _try_show_screenpad_percent_osds() {
 
 _notify_screenpad_brightness() {
     local curr="$1" max_val="$2"
-    local level percent icon
-    level=$(_screenpad_level_fraction "$curr" "$max_val")
-    if _try_show_screenpad_shell_osd "$level"; then
+    local percent icon
+    # The settings window already shows the slider, so it asks for no OSD.
+    [[ "${ASUS_SCREENPAD_QUIET:-0}" = "1" ]] && return 0
+    if _try_show_screenpad_system_osd "$curr" "$max_val"; then
         return 0
     fi
     percent=$(_screenpad_percent "$curr" "$max_val")
-    if _try_show_screenpad_percent_osds "$percent"; then
+    if _try_show_screenpad_value_notify "$percent"; then
         return 0
     fi
     # XFCE and other DEs: replace-in-place notify is the OSD stand-in.

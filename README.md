@@ -76,7 +76,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.0.13 && cd "$(mktemp -d)" &&
+TAG=v1.1.0 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -202,10 +202,34 @@ Hooks into `Asus WMI hotkeys` (and related input) with ~300 ms helper debounce
   LXQt / Cinnamon / MATE interactive region capture).
 * **Touchpad / Touchscreen Toggle:** Native path (daemon forwards unmapped WMI
   `KEY_TOUCHPAD_TOGGLE`).
-* **Fn+F12 / MyASUS Key:** `asus-control-center.sh` opens the active desktop's
-  native Settings app (GNOME Settings Activate, then family-specific settings CLIs).
+* **Fn+F12 / MyASUS Key:** opens ZenBook Settings (section 5 below). Without
+  GTK 4 or libadwaita it opens the desktop's own Settings app instead.
 * **Localized UI:** Setup, notifications, display labels, and shortcuts follow the
   desktop session language automatically via GNU gettext.
+
+### 🎛️ 5. ZenBook Settings
+
+A small GTK 4 / libadwaita window with the MyASUS essentials. It follows the
+system's light or dark style, accent colour and language, and hides what your
+laptop does not have.
+
+* **Cooling:** live temperature and fan speed; Quiet, Balanced, Performance or
+  Full speed; or a **custom curve** that switches between them by CPU temperature.
+* **Battery:** charge limit of 60, 80 or 100 %, a one-time full charge that ends
+  when full or after 24 hours, battery health and charge cycles.
+* **Keyboard:** backlight level, and when it turns off while you are not typing.
+* **ScreenPad:** on or off, and brightness.
+* **System Settings:** a link to your desktop's own Settings app.
+
+The curve is stepped because the tested firmware accepts whole fan modes, not
+percentages. The fan runs at full speed from 95 °C whatever the curve says, and
+returns to automatic control if the service stops, crashes or loses the sensor.
+The fan key, or choosing a mode, turns the curve off.
+
+The window needs PyGObject, GTK 4 and libadwaita 1.4 or later. GNOME includes
+them. On other desktops install `gir1.2-gtk-4.0 gir1.2-adw-1` (Debian, Ubuntu),
+`gtk4 libadwaita` (Fedora, Rocky, Arch) or `typelib-1_0-Gtk-4_0 typelib-1_0-Adw-1`
+(openSUSE). It is part of the **WMI** component.
 
 ---
 
@@ -303,7 +327,7 @@ Docker image definitions are versioned in this repository under:
 * `docker/images/lint/python-3.13-slim.Dockerfile`
 * `docker/images/tests/ubuntu-26.04.Dockerfile`
 * `docker/images/tests/debian-trixie.Dockerfile`
-* `docker/images/tests/fedora-44.Dockerfile`
+* `docker/images/tests/fedora-45.Dockerfile`
 * `docker/images/tests/rocky-10.Dockerfile`
 * `docker/images/tests/opensuse-tumbleweed.Dockerfile`
 * `docker/images/tests/archlinux-latest.Dockerfile`
@@ -372,7 +396,7 @@ The canonical test wrapper always runs this Docker matrix flow:
 ```
 
 The matrix targets nine always-on lanes: `ubuntu:26.04`, `debian:trixie`,
-`fedora:44`, `rocky:10`, `opensuse/tumbleweed`, `archlinux:latest`,
+`fedora:45`, `rocky:10`, `opensuse/tumbleweed`, `archlinux:latest`,
 `opensuse/leap:16.0`, `almalinux:10`, and `manjarolinux/base:latest`. Full-DE
 family variants (`ASUS_CI_DE_FAMILY`) run in the same CI pipeline
 (`distro-full-de` job), not nightly. Arch/Manjaro image builds retry

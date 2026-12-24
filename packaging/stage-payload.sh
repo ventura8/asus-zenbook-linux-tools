@@ -41,6 +41,9 @@ _stage_shell_assets() {
         cp -a "$f" "${PKG_SHARE}/assets/icons/"
     done
     shopt -u nullglob
+    cp -a "${REPO_ROOT}/assets/icons/asus-zenbook-linux-tools.svg" "${PKG_SHARE}/assets/icons/"
+    cp -a "${REPO_ROOT}/assets/applications/." "${PKG_SHARE}/assets/applications/"
+    cp -a "${REPO_ROOT}/assets/dbus" "${REPO_ROOT}/assets/polkit" "${PKG_SHARE}/assets/"
 }
 
 _stage_optional_dirs() {

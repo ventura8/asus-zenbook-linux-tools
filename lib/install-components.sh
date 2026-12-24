@@ -288,23 +288,24 @@ _deploy_wmi_static_assets() {
     _deploy_locale_catalogs "$src_dir"
 }
 
+_refresh_icon_cache() {
+    command -v gtk-update-icon-cache >/dev/null 2>&1 || return 0
+    _asus_soft gtk-update-icon-cache -f -t "${PREFIX:-}/usr/local/share/icons/hicolor"
+}
+
 deploy_wmi_component() {
-    local src_dir="$1" icon_share="${PREFIX:-}/usr/local/share"
+    local src_dir="$1"
     _deploy_wmi_binaries "$src_dir" || return 1
     _deploy_wmi_static_assets "$src_dir" || return 1
-    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-        _asus_soft gtk-update-icon-cache -f -t "$icon_share/icons/hicolor"
-    fi
-
+    _refresh_icon_cache
     _enable_ydotoold_if_available
 
-    if _install_unit "$src_dir" "asus-hotkey-daemon.service" "restart" 1; then
-        _report_wmi_unit_result
-        return $?
+    if ! _install_unit "$src_dir" "asus-hotkey-daemon.service" "restart" 1; then
+        echo "  ✗ WMI Hotkey daemon failed to restart." >&2
+        return 1
     fi
-
-    echo "  ✗ WMI Hotkey daemon failed to restart." >&2
-    return 1
+    _report_wmi_unit_result || return 1
+    deploy_settings_app "$src_dir"
 }
 
 _report_touchpad_unit_result() {
@@ -321,18 +322,22 @@ _report_touchpad_unit_result() {
     return 1
 }
 
-deploy_touchpad_component() {
+_deploy_touchpad_binaries() {
     local src_dir="$1"
     _copy_daemon_files "$src_dir" \
         bin/asus-touchpad-share.py bin/asus_touchpad_share.py bin/asus_touchpad_share_bounds.py bin/asus_common.py \
-        bin/asus_telemetry.py bin/asus_telemetry_config.py \
+        bin/asus_telemetry.py bin/asus_telemetry_config.py bin/asus_telemetry_identity.py \
         bin/asus_telemetry_errors.py bin/asus_telemetry_transport.py \
         shared_imports.py bin/asus-screenshot.sh || return 1
     if [[ -n "${BIN_DIR:-}" ]]; then
         chmod +x "$BIN_DIR/asus-touchpad-share.py" "$BIN_DIR/asus_touchpad_share.py" \
             "$BIN_DIR/asus-screenshot.sh" || return 1
     fi
+}
 
+deploy_touchpad_component() {
+    local src_dir="$1"
+    _deploy_touchpad_binaries "$src_dir" || return 1
     if _install_unit "$src_dir" "asus-touchpad-share.service" "restart" 1; then
         _report_touchpad_unit_result
         return $?
@@ -370,14 +375,19 @@ _chmod_sound_bins() {
     chmod +x "$BIN_DIR/asus-sound-fix.sh" "$BIN_DIR/asus_hda_verb.py"
 }
 
-deploy_sound_component() {
+_deploy_sound_files() {
     local src_dir="$1"
-    local probe_timeout="${SOUND_FIX_PROBE_TIMEOUT:-25}"
     _copy_install_relpaths "$src_dir" "$BIN_DIR/" \
         bin/asus-sound-fix.sh bin/asus_hda_verb.py || return 1
     _chmod_sound_bins || return 1
     _copy_install_file "$src_dir/systemd/asus-sound-fix.service" "$SYS_DIR/" || return 1
-    create_suspend_hook || return 1
+    create_suspend_hook
+}
+
+deploy_sound_component() {
+    local src_dir="$1"
+    local probe_timeout="${SOUND_FIX_PROBE_TIMEOUT:-25}"
+    _deploy_sound_files "$src_dir" || return 1
     _activate_sound_component "$probe_timeout"
 }
 

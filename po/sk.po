@@ -37,7 +37,12 @@ msgstr[1] "%d iba externé displeje"
 msgstr[2] "%d iba externé displeje"
 msgstr[3] "%d iba externé displeje"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Nižší limit udrží batériu dlhšie v dobrom stave."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Režim zobrazenia ASUS"
 
@@ -54,11 +59,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Nastavenie ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Nástroje ASUS ZenBook Linux Tools sú pripravené na použitie."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Nastavenia ASUS ZenBook"
 
@@ -75,6 +80,21 @@ msgstr ""
 "Pridá klávesové skratky Display Toggle, MyASUS Settings a Share pre GNOME, "
 "KDE Plasma, XFCE, LXQt, Cinnamon alebo MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Po 1 minúte"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Po 30 sekundách"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Po 5 minútach"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -84,13 +104,33 @@ msgstr "Všetky displeje (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Všetky displeje (hlavný + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Pri 95 °C beží ventilátor vždy na plné otáčky."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Dostupné komponenty:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Podsvietenie"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Vyvážený"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Batéria"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Stav batérie"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -104,9 +144,24 @@ msgstr "Kamera je povolená"
 msgid "Camera privacy"
 msgstr "Súkromie fotoaparátu"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Nabíjacie cykly: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Limit nabíjania"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Vyberte komponenty"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Zvoľte chladenie podľa teploty procesora"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -116,7 +171,7 @@ msgstr "Skratky škorice sú nakonfigurované."
 msgid "Components [default: all]:"
 msgstr "Komponenty [predvolené: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Nakonfigurujte skratky GNOME pre %s"
@@ -146,28 +201,64 @@ msgstr "Nakonfigurujte skratky MATE pre %s..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Nakonfigurujte skratky XFCE pre %s..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Chladenie"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Aktuálne rozloženie displeja"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Vlastná krivka"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Režim zobrazenia"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Displeje, zvuk, sieť a všetko ostatné"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Upraviť krivku"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Zadajte čísla alebo názvy komponentov oddelené čiarkami."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Profil fanúšika"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Rýchlosť ventilátora"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Plná rýchlosť"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Raz úplne nabiť"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "Nainštalované rozšírenie ASUS Window Swap GNOME."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Skratky GNOME sú nakonfigurované."
 
@@ -175,7 +266,12 @@ msgstr "Skratky GNOME sú nakonfigurované."
 msgid "Hardware features for your Linux desktop"
 msgstr "Hardvérové funkcie pre váš desktop Linux"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Vysoká"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Nainštalujte skripty a služby"
 
@@ -187,9 +283,13 @@ msgstr "Nainštalujte systémové závislosti"
 msgid "Installation cancelled by user."
 msgstr "Inštalácia bola zrušená používateľom."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Inštalácia dokončená."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "Nainštalované súčasti boli aktualizované."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -233,9 +333,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Plazmové skratky KDE sú nakonfigurované."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Klávesnica"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "Globálne kľúče LXQt sú nakonfigurované."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Nízka"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -250,28 +360,51 @@ msgstr "Hlavný displej"
 msgid "Main display only"
 msgstr "Len hlavný displej"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Stredná"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Režim: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Nikdy"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Neboli vybrané žiadne komponenty. Nič nebolo nainštalované."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Vypnuté"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Zapnuté"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Výkon"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Výkon (zvýšenie)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Režim Výkon tiež umožňuje procesoru odoberať viac energie, takže sa môže "
+"viac zahrievať."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -280,15 +413,35 @@ msgstr ""
 "Stlačte Enter na inštaláciu všetkých odporúčaných komponentov, alebo zadajte "
 "'all' alebo 'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Teplota procesora"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Tichý"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Tichý (Tichý)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Obnoviť"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Vráti sa na limit po úplnom nabití alebo po 24 hodinách."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Podsvietenie ScreenPad"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Jas obrazovky ScreenPad"
 
@@ -310,7 +463,12 @@ msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr ""
 "Vyberte len to, čo používate, aby ste sa vyhli zbytočným službám a skratkám."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Nastavenia nie sú dostupné"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -318,7 +476,7 @@ msgstr ""
 "Skratky zaregistrované pre Print/Super-Shift-s, XF86Launch1/XF86Tools a "
 "XF86Display (F8 zostal nezmenený)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Oprava zvuku nainštalovaná s hákom pozastavenia a obnovenia."
 
@@ -326,9 +484,34 @@ msgstr "Oprava zvuku nainštalovaná s hákom pozastavenia a obnovenia."
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space vyberie komponent. Enter potvrdí. Esc zruší."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Začína pri (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Nastavenia systému"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Nastavenia systému sa nepodarilo otvoriť."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Režim výberu textu."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Služba nastavení ASUS nie je spustená."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Zmenu sa nepodarilo použiť."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -339,7 +522,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Môže to trvať niekoľko minút, kým sa balíky stiahnu a nainštalujú."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -347,9 +530,14 @@ msgstr ""
 "Poslucháč gest touchpad Share je nainštalovaný (aktívny stav nie je overený "
 "v tomto prostredí)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Poslucháč gest touchpad Share nainštalovaný a aktívny."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Vypnúť, keď sa nepíše"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -369,6 +557,10 @@ msgstr "Prečo tento dialóg?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Konfigurované skratky XFCE."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "Nastavenia ZenBook boli nainštalované."
 
 #, sh-format
 #~ msgid ""

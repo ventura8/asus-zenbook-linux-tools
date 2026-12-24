@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d బాహ్య ప్రదర్శన మాత్రమే"
 msgstr[1] "%d బాహ్య ప్రదర్శనలు మాత్రమే"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "తక్కువ పరిమితి బ్యాటరీని ఎక్కువ కాలం ఆరోగ్యంగా ఉంచుతుంది."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "ASUS డిస్ప్లే మోడ్"
 
@@ -49,11 +54,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "ASUS ZenBook Linux సెటప్ %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux సాధనాలు ఉపయోగించడానికి సిద్ధంగా ఉన్నాయి."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "ASUS జెన్‌బుక్ సెట్టింగ్‌లు"
 
@@ -69,6 +74,21 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon లేదా MATE కోసం Display Toggle, MyASUS "
 "Settings మరియు Share కీబోర్డ్ షార్ట్‌కట్‌లను జోడిస్తుంది."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "1 నిమిషం తర్వాత"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "30 సెకన్ల తర్వాత"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "5 నిమిషాల తర్వాత"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -78,13 +98,33 @@ msgstr "అన్ని డిస్‌ప్లేలు (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "అన్ని డిస్‌ప్లేలు (మెయిన్ + స్క్రీన్‌ప్యాడ్)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "95 °C వద్ద ఫ్యాన్ ఎల్లప్పుడూ పూర్తి వేగంతో నడుస్తుంది."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "అందుబాటులో ఉన్న భాగాలు:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "బ్యాక్‌లైట్"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "సమతుల్యం"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "బ్యాటరీ"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "బ్యాటరీ ఆరోగ్యం"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -98,9 +138,24 @@ msgstr "కెమెరా ప్రారంభించబడింది"
 msgid "Camera privacy"
 msgstr "కెమెరా గోప్యత"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "ఛార్జ్ సైకిళ్లు: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "ఛార్జ్ పరిమితి"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "భాగాలను ఎంచుకోండి"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "ప్రాసెసర్ ఉష్ణోగ్రత ఆధారంగా శీతలీకరణను ఎంచుకోండి"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -110,7 +165,7 @@ msgstr "దాల్చిన చెక్క సత్వరమార్గా�
 msgid "Components [default: all]:"
 msgstr "భాగాలు [డిఫాల్ట్: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "%s కోసం గ్నోమ్ సత్వరమార్గాలను కాన్ఫిగర్ చేయండి"
@@ -140,28 +195,64 @@ msgstr "%s కోసం MATE సత్వరమార్గాలను కా�
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s కోసం XFCE సత్వరమార్గాలను కాన్ఫిగర్ చేయండి..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "శీతలీకరణ"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "ప్రస్తుత ప్రదర్శన లేఅవుట్"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "అనుకూల వక్రరేఖ"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "ప్రదర్శన మోడ్"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "డిస్‌ప్లేలు, ధ్వని, నెట్‌వర్క్ మరియు మిగతావన్నీ"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "వక్రరేఖను సవరించు"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "కామాలతో వేరు చేయబడిన భాగాల సంఖ్యలు లేదా పేర్లను నమోదు చేయండి."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "అభిమాని ప్రొఫైల్"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "ఫ్యాన్ వేగం"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "పూర్తి వేగం"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "ఒకసారి పూర్తిగా ఛార్జ్ చేయండి"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS విండో స్వాప్ ఎక్స్‌టెన్షన్ ఇన్‌స్టాల్ చేయబడింది."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "గ్నోమ్ సత్వరమార్గాలు కాన్ఫిగర్ చేయబడ్డాయి."
 
@@ -169,7 +260,12 @@ msgstr "గ్నోమ్ సత్వరమార్గాలు కాన్�
 msgid "Hardware features for your Linux desktop"
 msgstr "మీ Linux డెస్క్‌టాప్ కోసం హార్డ్‌వేర్ లక్షణాలు"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "ఎక్కువ"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "స్క్రిప్ట్‌లు మరియు సేవలను ఇన్‌స్టాల్ చేయండి"
 
@@ -181,9 +277,13 @@ msgstr "సిస్టమ్ డిపెండెన్సీలను ఇన�
 msgid "Installation cancelled by user."
 msgstr "వినియోగదారు ద్వారా ఇన్‌స్టాలేషన్ రద్దు చేయబడింది."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "ఇన్‌స్టాలేషన్ పూర్తయింది."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "స్థాపించిన భాగాలు నవీకరించబడ్డాయి."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -225,9 +325,19 @@ msgstr "చెల్లని ఎంపిక: %s. సంఖ్యలు (1,2,3,
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE ప్లాస్మా షార్ట్‌కట్‌లు కాన్ఫిగర్ చేయబడ్డాయి."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "కీబోర్డు"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt గ్లోబల్ కీలు కాన్ఫిగర్ చేయబడ్డాయి."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "తక్కువ"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -242,28 +352,49 @@ msgstr "ప్రధాన ప్రదర్శన"
 msgid "Main display only"
 msgstr "ప్రధాన ప్రదర్శన మాత్రమే"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "మధ్యస్థం"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "మోడ్: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "ఎప్పుడూ వద్దు"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "భాగాలు ఏవీ ఎంచుకోబడలేదు. ఏదీ ఇన్‌స్టాల్ చేయలేదు."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "ఆఫ్"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "ఆన్"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "పనితీరు"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "పనితీరు (బూస్ట్)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr "పనితీరు మోడ్ ప్రాసెసర్‌ను ఎక్కువ విద్యుత్ వాడుకోనిస్తుంది, కాబట్టి అది మరింత వేడెక్కవచ్చు."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -271,15 +402,35 @@ msgid ""
 msgstr ""
 "సిఫార్సు చేసిన అన్ని భాగాలను ఇన్‌స్టాల్ చేయడానికి Enter నొక్కండి, లేదా 'all' లేదా 'none' నమోదు చేయండి."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "ప్రాసెసర్ ఉష్ణోగ్రత"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "నిశ్శబ్దం"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "నిశ్శబ్దం (నిశ్శబ్దం)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "రీసెట్ చేయి"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "పూర్తిగా ఛార్జ్ అయినప్పుడు లేదా 24 గంటల తర్వాత పరిమితికి తిరిగి వస్తుంది."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "స్క్రీన్‌ప్యాడ్ బ్యాక్‌లైట్"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "స్క్రీన్‌ప్యాడ్ ప్రకాశం"
 
@@ -299,7 +450,12 @@ msgstr ""
 msgid "Select only what you use to avoid unnecessary services and shortcuts."
 msgstr "అనవసరమైన సేవలు మరియు సత్వరమార్గాలను నివారించడానికి మీరు ఉపయోగించే వాటిని మాత్రమే ఎంచుకోండి."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "అమరికలు అందుబాటులో లేవు"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -307,7 +463,7 @@ msgstr ""
 "ప్రింట్/సూపర్-షిఫ్ట్-లు, XF86Launch1/XF86Tools మరియు XF86Display కోసం నమోదు చేయబడిన "
 "సత్వరమార్గాలు (F8 మారలేదు)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "సస్పెండ్ మరియు రెజ్యూమ్ హుక్‌తో సౌండ్ ఫిక్స్ ఇన్‌స్టాల్ చేయబడింది."
 
@@ -315,9 +471,34 @@ msgstr "సస్పెండ్ మరియు రెజ్యూమ్ హు
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space ఒక భాగాన్ని ఎంచుకుంటుంది. Enter నిర్ధారిస్తుంది. Esc రద్దు చేస్తుంది."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "ప్రారంభ ఉష్ణోగ్రత (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "సిస్టమ్ అమరికలు"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "సిస్టమ్ అమరికలను తెరవలేకపోయాం."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "టెక్స్ట్ ఎంపిక మోడ్."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "ASUS అమరికల సేవ నడవడం లేదు."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "మార్పును వర్తింపజేయలేకపోయాం."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -328,15 +509,20 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "ప్యాకేజీలు డౌన్‌లోడ్ మరియు ఇన్‌స్టాల్ అవుతున్నప్పుడు దీనికి కొన్ని నిమిషాలు పట్టవచ్చు."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
 msgstr "టచ్‌ప్యాడ్ షేర్ సంజ్ఞ లిజనర్ ఇన్‌స్టాల్ చేయబడింది (ఈ వాతావరణంలో సక్రియ స్థితి ధృవీకరించబడలేదు)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "టచ్‌ప్యాడ్ షేర్ సంజ్ఞ వినేవారు ఇన్‌స్టాల్ చేయబడి, సక్రియంగా ఉన్నారు."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "టైప్ చేయనప్పుడు ఆపివేయి"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -354,6 +540,10 @@ msgstr "ఈ డైలాగ్ ఎందుకు?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "XFCE సత్వరమార్గాలు కాన్ఫిగర్ చేయబడ్డాయి."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "ZenBook అమరికలు స్థాపించబడ్డాయి."
 
 #, sh-format
 #~ msgid ""

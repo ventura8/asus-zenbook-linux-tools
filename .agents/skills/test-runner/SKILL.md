@@ -268,7 +268,7 @@ Keep opt-in disabled in ordinary hardware tests. Synthetic live probes use compo
 
    - `ubuntu:26.04`
    - `debian:trixie`
-   - `fedora:44`
+   - `fedora:45`
    - `rocky:10`
    - `opensuse/tumbleweed`
    - `archlinux:latest`

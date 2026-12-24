@@ -1,0 +1,35 @@
+[Unit]
+Description=ASUS ZenBook Settings Service (fan, battery, backlights)
+After=dbus.service polkit.service power-profiles-daemon.service
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+[Service]
+Type=dbus
+BusName=org.github.ventura8.AsusZenBook
+# Requires root: writes fan, battery and backlight sysfs nodes.
+User=root
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Optional opt-out and destination overrides; root-owned, mode 0600.
+EnvironmentFile=-/etc/asus-zenbook-linux-tools/telemetry.env
+ExecStart=/usr/local/bin/asus_settings_service.py
+# After a crash, hand a fan the curve left at full speed back to the firmware.
+ExecStopPost=-/usr/local/bin/asus_settings_service.py --restore-auto
+Restart=always
+RestartSec=3
+StateDirectory=asus-zenbook-linux-tools
+# Holds the "curve is active" marker read by ExecStopPost.
+RuntimeDirectory=asus-zenbook-settings
+LockPersonality=yes
+RestrictRealtime=yes
+# The ScreenPad helper uses runuser for the session, which strict modes break
+# (same reason as asus-hotkey-daemon.service).
+ProtectSystem=no
+ProtectHome=read-only
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -22,6 +22,8 @@ Recommends:     alsa-tools
 Recommends:     xdotool
 Recommends:     wmctrl
 Recommends:     power-profiles-daemon
+Recommends:     gtk4
+Recommends:     libadwaita
 %endif
 
 %if 0%{?rhel} || 0%{?rocky} || 0%{?almalinux}
@@ -30,6 +32,8 @@ Requires:       python3-gobject
 Recommends:     xdotool
 Recommends:     wmctrl
 Recommends:     power-profiles-daemon
+Recommends:     gtk4
+Recommends:     libadwaita
 %endif
 
 %if 0%{?suse_version}
@@ -42,6 +46,8 @@ Recommends:     ydotool
 Recommends:     xdotool
 Recommends:     wmctrl
 Recommends:     power-profiles-daemon
+Recommends:     typelib-1_0-Gtk-4_0
+Recommends:     typelib-1_0-Adw-1
 %endif
 
 %description
@@ -71,7 +77,7 @@ rm -rf %{buildroot}
 if [ "$1" -eq 1 ]; then
     _asus_configure_after_install ""
 else
-    _asus_daemon_reload_if_live
+    _asus_refresh_after_upgrade
 fi
 
 %preun

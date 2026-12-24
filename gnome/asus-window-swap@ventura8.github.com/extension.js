@@ -92,14 +92,6 @@ function _screenpadMonitorIndex() {
     return -1;
 }
 
-function _osdMonitorIndex() {
-    const screenpad = _screenpadMonitorIndex();
-    if (screenpad >= 0)
-        return screenpad;
-    // ScreenPad absent from layout (off / single-monitor) → primary.
-    return _primaryMonitorIndex();
-}
-
 function _resolveOsdIcon(icon) {
     const name = String(icon || 'display-brightness-symbolic');
     let gicon;
@@ -177,9 +169,9 @@ export default class AsusWindowSwapExtension extends Extension {
     }
 
     ShowOsd(icon, level) {
-        // GNOME 49+: showAll(icon, label, level, maxLevel) — same as volume/ShowOSD.
+        // GNOME 49+: showOne(monitorIndex, icon, label, level, maxLevel).
         // GNOME ≤48: show(monitorIndex, icon, label, level, maxLevel).
-        // Never call show(-1, ...) when showAll exists: on 49+ show() is
+        // Never call the ≤48 form when showOne exists: on 49+ show() is
         // show(icon, label, levelsMap) and the legacy arity throws → gdbus fails
         // → asus-screenpad.sh falls back to notifications only.
         const gicon = _resolveOsdIcon(icon);
@@ -189,16 +181,15 @@ export default class AsusWindowSwapExtension extends Extension {
         const osd = Main.osdWindowManager;
         if (!osd)
             throw new Error('ShowOsd: osdWindowManager unavailable');
-        // Always prefer the ScreenPad monitor so brightness feedback appears on
-        // the panel being adjusted (fall back to primary when ScreenPad is off).
-        const monitor = _osdMonitorIndex();
+        // Only ever on the ScreenPad, the panel being adjusted. Without one in
+        // the layout, fail so the caller falls back to a notification.
+        const monitor = _screenpadMonitorIndex();
+        if (monitor < 0)
+            throw new Error('ShowOsd: ScreenPad is not in the layout');
         if (typeof osd.showOne === 'function') {
             osd.showOne(monitor, gicon, null, lvl, 1);
             return;
         }
-        if (typeof osd.showAll === 'function')
-            osd.showAll(gicon, null, lvl, 1);
-        else
-            osd.show(monitor, gicon, null, lvl, 1);
+        osd.show(monitor, gicon, null, lvl, 1);
     }
 }

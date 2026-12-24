@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 ARTIFACTS_DIR="${ASUS_RPM_ARTIFACTS_DIR:-$REPO_ROOT/artifacts}"
 PACKAGE_NAME="${ASUS_RPM_PACKAGE_NAME:-asus-zenbook-linux-tools}"
-IMAGE="${ASUS_RPM_SMOKE_IMAGE:-fedora:44}"
+IMAGE="${ASUS_RPM_SMOKE_IMAGE:-fedora:45}"
 LOG_DIR="${REPO_ROOT}/reports/distro-logs"
 VERSION="$(tr -d '[:space:]' < "${REPO_ROOT}/VERSION")"
 

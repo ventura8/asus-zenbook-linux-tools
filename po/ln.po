@@ -32,7 +32,12 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d elakiseli ya libanda kaka"
 msgstr[1] "%d elakiseli ya libanda kaka"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Ndelo ya nse ebatelaka batri malamu mpo na ntango molai."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Mode ya kolakisa ASUS"
 
@@ -49,11 +54,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Configuration ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "ASUS ZenBook Linux Tools ezali prêt ya kosalela."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Paramètres ya ASUS ZenBook"
 
@@ -71,6 +76,21 @@ msgstr ""
 "Ekobakisa ba raccourci ya clavier Display Toggle, MyASUS Settings mpe Share "
 "mpo na GNOME, KDE Plasma, XFCE, LXQt, Cinnamon to MATE."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Nsima ya miniti 1"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Nsima ya segonde 30"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Nsima ya miniti 5"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -80,13 +100,33 @@ msgstr "Bilakiseli nyonso (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Ba écrans nionso (Principal + ScreenPad) ."
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Na 95 °C ventilatɛrɛ etambolaka ntango nyonso na mbangu mobimba."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Ba composants oyo ezali:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Mwinda ya nsima"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Ezali na bokatikati"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Batri"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Bokolongono ya batri"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -100,9 +140,24 @@ msgstr "Caméra efungolami"
 msgid "Camera privacy"
 msgstr "Bomoi ya moto ye moko ya kamera"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Bazongeli ya kotondisa: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Ndelo ya kotondisa"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Pona ba composants"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Pona bopɔlisi na kolanda molunge ya processeur"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -112,7 +167,7 @@ msgstr "Ba raccourcis ya cannelle e configuré."
 msgid "Components [default: all]:"
 msgstr "Biloko [défaut: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Bongisa ba raccourcis ya GNOME mpo na %s"
@@ -142,28 +197,64 @@ msgstr "Bongisa ba raccourcis ya MATE mpo na %s..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Bongisa ba raccourcis ya XFCE mpo na %s..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Bopɔlisi"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Bobongisi ya elakiseli ya lelo"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Courbe ya yo moko"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Mode ya kolakisa"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Baekran, mongongo, rezo mpe biloko mosusu nyonso"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Bongisa courbe"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Tyá mituya to bankombo ya biloko, oyo ekabwani na virgule."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Profil ya ba fans"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Mbangu ya ventilatɛrɛ"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Mbangu mobimba"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Kotondisa nyonso mbala moko"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Fenêtre Swap extension etiamaki."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Ba raccourcis ya GNOME e configuré."
 
@@ -171,7 +262,12 @@ msgstr "Ba raccourcis ya GNOME e configuré."
 msgid "Hardware features for your Linux desktop"
 msgstr "Makambo ya matériel mpo na bureau na yo ya Linux"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Likolo"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Botia ba scripts na ba services"
 
@@ -183,9 +279,13 @@ msgstr "Botia ba dépendances ya système"
 msgid "Installation cancelled by user."
 msgstr "Installation elongolami na mosaleli."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Installation esili."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "Biteni oyo etyamaki ezongisami sika."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -232,9 +332,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Ba raccourcis ya Plasma ebongisami."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Klavye"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Bafungola ya mokili mobimba ebongisi."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Nse"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -249,28 +359,51 @@ msgstr "Emoniseli ya monene"
 msgid "Main display only"
 msgstr "Emoniseli ya monene kaka"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Katikati"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Mode: %s Ezali ndenge moko na ."
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Ata mokolo moko te"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Baponaki biloko oyo esalaka yango te. Eloko moko etiamaki te."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "KOBANDA"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Na"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Makasi ya mosala"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Bosalisi (Boost) ."
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Makasi ya mosala epesaka mpe processeur nzela ya kosalela lotiliki mingi, "
+"yango wana ekoki kozala mɔtɔ koleka."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -279,15 +412,35 @@ msgstr ""
 "Tina Enter mpo kotya biloko nyonso oyo epesami conseil, to kotia 'all' tǒ "
 "'none'."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Molunge ya processeur"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Kimya"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Kimya (Ezali kimia) ."
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Zongisa na ebandeli"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Ezongaka na ndelo soki etondi to nsima ya ngonga 24."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "ScreenPad éclairage ya sima"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "ScreenPad kongenga ya kongenga"
 
@@ -310,7 +463,12 @@ msgstr ""
 "Pona kaka oyo osalelaka mpo na koboya ba services mpe ba raccourcis oyo "
 "ezali na ntina te."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Bibongiseli ezali te"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -318,7 +476,7 @@ msgstr ""
 "Ba raccourcis oyo ekomisami mpo na Print/Super-Shift-s, XF86Launch1/"
 "XF86Tools, mpe XF86Display (F8 etikali te)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Sound fix installé na crochet ya suspension na resume."
 
@@ -326,9 +484,34 @@ msgstr "Sound fix installé na crochet ya suspension na resume."
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space eponi élément. Enter endimisi. Esc elongoli."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Ebandaka na (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Bibongiseli ya système"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Ekokaki te kofungola bibongiseli ya système."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Mode ya kopona makomi."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Mosala ya bibongiseli ya ASUS ezali kotambola te."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Mbongwana ekokaki kosalema te."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -340,7 +523,7 @@ msgid ""
 msgstr ""
 "Yango ekoki kozwa ba minutes moko ntango ba paquets ezali kokitisa mpe kotya."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -348,9 +531,14 @@ msgstr ""
 "Touchpad Share gesture listener installé (état actif e vérifié te na "
 "environnement oyo)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share geste moyoki installé mpe active."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Boma ntango ozali kokoma te"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -369,6 +557,10 @@ msgstr "Mpo na nini dialogue oyo?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Ba raccourcis ya XFCE e configuré."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "Bibongiseli ya ZenBook etyami."
 
 #, sh-format
 #~ msgid ""

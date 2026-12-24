@@ -34,6 +34,8 @@ import sys
 
 path = Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
+# gettext 1.0 adds a flag that 0.2x does not know; both must produce the same template.
+text = text.replace(", sh-printf-format", "")
 lines = [
     '"POT-Creation-Date: 1970-01-01 00:00+0000\\n"'
     if line.startswith('"POT-Creation-Date:')
@@ -46,15 +48,13 @@ PY
 }
 
 _extract_catalog() {
-    local output_path="$1" temp_dir shell_pot python_pot python_subtitles_pot
+    local output_path="$1" temp_dir shell_pot python_pot
     temp_dir=$(mktemp -d)
     trap 'rm -rf "$temp_dir"' RETURN
     shell_pot="$temp_dir/shell.pot"
     python_pot="$temp_dir/python.pot"
-    python_subtitles_pot="$temp_dir/python-subtitles.pot"
 
-    # --force-po writes the output even when a keyword pass finds no strings
-    # (subtitle extraction is often empty after the preferences UI was removed).
+    # --force-po writes the output even when a keyword pass finds no strings.
     xgettext --force-po --language=Shell --from-code=UTF-8 --add-comments=TRANSLATORS: \
         --directory="$REPO_ROOT" \
         --keyword= \
@@ -67,10 +67,7 @@ _extract_catalog() {
 
     xgettext --force-po --language=Python --from-code=UTF-8 --add-comments=TRANSLATORS: \
         --directory="$REPO_ROOT" \
-        --keyword=gettext_message:1 --keyword=_message:1 --keyword=_row_text:1 \
-        --keyword=_new_page:1 --keyword=_new_group:2 \
-        --keyword=_add_switch:3 --keyword=_add_entry:3 \
-        --keyword=_add_action:2 --keyword=_register_search:2 \
+        --keyword=gettext_message:1 --keyword=_message:1 \
         --keyword=pgettext_message:1c,2 \
         --keyword=ngettext_message:1,2 --flag=gettext_message:1:python-format \
         --flag=ngettext_message:1:python-format --flag=ngettext_message:2:python-format \
@@ -78,16 +75,8 @@ _extract_catalog() {
         --msgid-bugs-address="https://github.com/ventura8/asus-zenbook-linux-tools/issues" \
         --output="$python_pot" "${PYTHON_SOURCES[@]}"
 
-    xgettext --force-po --language=Python --from-code=UTF-8 --add-comments=TRANSLATORS: \
-        --directory="$REPO_ROOT" \
-        --keyword=_row_text:2 --keyword=_add_switch:4 --keyword=_add_entry:4 \
-        --keyword=_add_action:3 --keyword=_register_search:3 \
-        --package-name="$DOMAIN" \
-        --msgid-bugs-address="https://github.com/ventura8/asus-zenbook-linux-tools/issues" \
-        --output="$python_subtitles_pot" "${PYTHON_SOURCES[@]}"
-
     msgcat --use-first --sort-output --output-file="$output_path" \
-        "$shell_pot" "$python_pot" "$python_subtitles_pot"
+        "$shell_pot" "$python_pot"
     _normalize_pot "$output_path"
     trap - RETURN
     rm -rf "$temp_dir"

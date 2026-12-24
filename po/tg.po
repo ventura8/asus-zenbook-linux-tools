@@ -30,7 +30,12 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d танҳо намоиши беруна"
 
-#: lib/install-gnome.sh:297 lib/install-kde.sh:179 lib/install-kde.sh:270
+#: bin/asus_settings_pages.py:118
+#, python-format
+msgid "A lower limit keeps the battery healthy for longer."
+msgstr "Маҳдудияти пасттар батареяро муддати дарозтар солим нигоҳ медорад."
+
+#: lib/install-gnome.sh:331 lib/install-kde.sh:179 lib/install-kde.sh:270
 msgid "ASUS Display Mode"
 msgstr "Ҳолати намоиши ASUS"
 
@@ -47,11 +52,11 @@ msgstr "ASUS ZenBook"
 msgid "ASUS ZenBook Linux Setup %s"
 msgstr "Танзими ASUS ZenBook Linux %s"
 
-#: install.sh:311
+#: install.sh:315
 msgid "ASUS ZenBook Linux Tools is ready to use."
 msgstr "Асбобҳои ASUS ZenBook Linux барои истифода омодаанд."
 
-#: lib/install-gnome.sh:307 lib/install-kde.sh:180 lib/install-kde.sh:271
+#: lib/install-gnome.sh:341 lib/install-kde.sh:180 lib/install-kde.sh:271
 msgid "ASUS ZenBook Settings"
 msgstr "Танзимоти ASUS ZenBook"
 
@@ -69,6 +74,21 @@ msgstr ""
 "Барои GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ё MATE миёнбурҳои клавиатураи "
 "Display Toggle, MyASUS Settings ва Share илова мекунад."
 
+#: bin/asus_settings_pages.py:153
+#, python-format
+msgid "After 1 minute"
+msgstr "Баъд аз 1 дақиқа"
+
+#: bin/asus_settings_pages.py:152
+#, python-format
+msgid "After 30 seconds"
+msgstr "Баъд аз 30 сония"
+
+#: bin/asus_settings_pages.py:154
+#, python-format
+msgid "After 5 minutes"
+msgstr "Баъд аз 5 дақиқа"
+
 #: bin/asus_display_mode_profiles.py:253
 #, python-format
 msgid "All displays (%s)"
@@ -78,13 +98,33 @@ msgstr "Ҳама намоишҳо (%s)"
 msgid "All displays (Main + ScreenPad)"
 msgstr "Ҳама намоишҳо (Main + ScreenPad)"
 
+#: bin/asus_settings_curve_page.py:86
+#, python-format
+msgid "At 95 °C the fan always runs at full speed."
+msgstr "Дар 95 °C вентилятор ҳамеша бо суръати пурра кор мекунад."
+
 #: lib/install-selection.sh:172
 msgid "Available components:"
 msgstr "Компонентҳои дастрас:"
 
+#: bin/asus_settings_pages.py:158
+#, python-format
+msgid "Backlight"
+msgstr "Равшании пасзамина"
+
 #: bin/asus-fan-toggle.sh:107 bin/asus-fan-toggle.sh:110
 msgid "Balanced"
 msgstr "Мувозинат"
+
+#: bin/asus_settings_pages.py:103
+#, python-format
+msgid "Battery"
+msgstr "Батарея"
+
+#: bin/asus_settings_pages.py:112
+#, python-format
+msgid "Battery health"
+msgstr "Саломатии батарея"
 
 #: bin/asus-camera-toggle.sh:263
 msgid "Camera disabled"
@@ -98,9 +138,24 @@ msgstr "Камера фаъол аст"
 msgid "Camera privacy"
 msgstr "Махфияти камера"
 
-#: install.sh:278
+#: bin/asus_settings_pages.py:137
+#, python-format
+msgid "Charge cycles: %d"
+msgstr "Давраҳои барқгирӣ: %d"
+
+#: bin/asus_settings_pages.py:117
+#, python-format
+msgid "Charge limit"
+msgstr "Маҳдудияти барқгирӣ"
+
+#: install.sh:282
 msgid "Choose components"
 msgstr "Компонентҳоро интихоб кунед"
+
+#: bin/asus_settings_pages.py:38
+#, python-format
+msgid "Choose the cooling by processor temperature"
+msgstr "Интихоби хунуккунӣ аз рӯи ҳарорати протсессор"
 
 #: lib/install-cinnamon.sh:299
 msgid "Cinnamon shortcuts configured."
@@ -110,7 +165,7 @@ msgstr "Миёнабурҳои Cinnamon танзим карда шуданд."
 msgid "Components [default: all]:"
 msgstr "Қисмҳо [пешфарз: all]:"
 
-#: lib/install-gnome.sh:580
+#: lib/install-gnome.sh:491
 #, sh-format
 msgid "Configure GNOME shortcuts for %s"
 msgstr "Миёнабурҳои GNOME-ро барои %s танзим кунед"
@@ -140,28 +195,64 @@ msgstr "Миёнабурҳои MATE-ро барои %s танзим кунед..
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Миёнабурҳои XFCE-ро барои %s танзим кунед..."
 
+#: bin/asus_settings_pages.py:30
+#, python-format
+msgid "Cooling"
+msgstr "Хунуккунӣ"
+
 #: bin/asus_display_mode_profiles.py:225
 #, python-format
 msgid "Current display layout"
 msgstr "Тарҳбандии ҳозираи намоиш"
 
+#: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
+#: bin/asus_settings_pages.py:37
+#, python-format
+msgid "Custom curve"
+msgstr "Хатти каҷи фармоишӣ"
+
 #: lib/asus-display-mutter.sh:148
 msgid "Display mode"
 msgstr "Ҳолати намоиш"
+
+#: bin/asus_settings_app.py:64
+#, python-format
+msgid "Displays, sound, network and everything else"
+msgstr "Дисплейҳо, садо, шабака ва ҳамаи чизҳои дигар"
+
+#: bin/asus_settings_pages.py:42
+#, python-format
+msgid "Edit curve"
+msgstr "Таҳрири хатти каҷ"
 
 #: lib/install-selection.sh:195
 msgid "Enter component numbers or names, separated by commas."
 msgstr "Рақамҳо ё номҳои ҷузъҳоро бо вергул ҷудо карда ворид кунед."
 
-#: bin/asus-fan-toggle.sh:248
+#: bin/asus-fan-toggle.sh:272
 msgid "Fan profile"
 msgstr "Профили мухлисон"
 
-#: lib/install-gnome.sh:537
+#: bin/asus_settings_pages.py:53
+#, python-format
+msgid "Fan speed"
+msgstr "Суръати вентилятор"
+
+#: bin/asus_settings_widgets.py:15
+#, python-format
+msgid "Full speed"
+msgstr "Суръати пурра"
+
+#: bin/asus_settings_pages.py:108
+#, python-format
+msgid "Fully charge once"
+msgstr "Як бор пурра барқ додан"
+
+#: lib/install-gnome-extension.sh:114
 msgid "GNOME ASUS Window Swap extension installed."
 msgstr "GNOME ASUS Window Swap васеъкунӣ насб карда шудааст."
 
-#: lib/install-gnome.sh:588
+#: lib/install-gnome.sh:499
 msgid "GNOME shortcuts configured."
 msgstr "Миёнабурҳои GNOME танзим карда шудаанд."
 
@@ -169,7 +260,12 @@ msgstr "Миёнабурҳои GNOME танзим карда шудаанд."
 msgid "Hardware features for your Linux desktop"
 msgstr "Хусусиятҳои сахтафзор барои мизи кории Linux"
 
-#: install.sh:305
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "High"
+msgstr "Баланд"
+
+#: install.sh:309
 msgid "Install scripts and services"
 msgstr "Скриптҳо ва хидматҳоро насб кунед"
 
@@ -181,9 +277,13 @@ msgstr "Вобастагии системаро насб кунед"
 msgid "Installation cancelled by user."
 msgstr "Насбкунӣ аз ҷониби корбар бекор карда шуд."
 
-#: install.sh:310
+#: install.sh:314
 msgid "Installation complete."
 msgstr "Насбкунӣ анҷом ёфт."
+
+#: lib/install-refresh.sh:147
+msgid "Installed components updated."
+msgstr "Ҷузъҳои насбшуда навсозӣ шуданд."
 
 #: bin/asus_install_selection_tui.py:516
 #, python-format
@@ -229,9 +329,19 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Миёнабурҳои KDE плазма танзим карда шудаанд."
 
+#: bin/asus_settings_pages.py:146
+#, python-format
+msgid "Keyboard"
+msgstr "Клавиатура"
+
 #: lib/install-lxqt.sh:376
 msgid "LXQt Global Keys configured."
 msgstr "Калидҳои глобалии LXQt танзим карда шудаанд."
+
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Low"
+msgstr "Паст"
 
 #: lib/install-mate.sh:216
 msgid "MATE shortcuts configured."
@@ -246,28 +356,51 @@ msgstr "Намоиши асосӣ"
 msgid "Main display only"
 msgstr "Танҳо намоиши асосӣ"
 
-#: bin/asus-fan-toggle.sh:249
+#: bin/asus_settings_pages.py:164
+#, python-format
+msgid "Medium"
+msgstr "Миёна"
+
+#: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Режим: %s"
 
-#: install.sh:284
+#: bin/asus_settings_pages.py:151
+#, python-format
+msgid "Never"
+msgstr "Ҳеҷ гоҳ"
+
+#: install.sh:288
 msgid "No components were selected. Nothing was installed."
 msgstr "Ягон ҷузъ интихоб нашудааст. Чизе насб нашуд."
 
-#: bin/asus-screenpad-toggle.sh:67
+#: bin/asus-screenpad-toggle.sh:81
 msgctxt "ScreenPad backlight state"
 msgid "Off"
 msgstr "Хомӯш"
 
-#: bin/asus-screenpad-toggle.sh:71
+#: bin/asus-screenpad-toggle.sh:86
 msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Дар бораи"
 
+#: bin/asus_settings_widgets.py:14
+#, python-format
+msgid "Performance"
+msgstr "Самаранокӣ"
+
 #: bin/asus-fan-toggle.sh:108
 msgid "Performance (Boost)"
 msgstr "Иҷрои (афзоиш)"
+
+#: bin/asus_settings_curve_page.py:85
+#, python-format
+msgid ""
+"Performance also lets the processor draw more power, so it can run hotter."
+msgstr ""
+"Реҷаи самаранокӣ ба протсессор имкон медиҳад, ки барқи бештар истифода "
+"барад, бинобар ин он метавонад бештар гарм шавад."
 
 #: lib/install-selection.sh:197
 msgid ""
@@ -276,15 +409,35 @@ msgstr ""
 "Барои насб кардани ҳамаи қисмҳои тавсияшуда Enter-ро пахш кунед ё 'all' ё "
 "'none' -ро ворид кунед."
 
+#: bin/asus_settings_pages.py:52
+#, python-format
+msgid "Processor temperature"
+msgstr "Ҳарорати протсессор"
+
+#: bin/asus_settings_widgets.py:12
+#, python-format
+msgid "Quiet"
+msgstr "Ором"
+
 #: bin/asus-fan-toggle.sh:109
 msgid "Quiet (Silent)"
 msgstr "Хомӯш (хомуш)"
 
-#: bin/asus-screenpad-toggle.sh:75
+#: bin/asus_settings_curve_page.py:95
+#, python-format
+msgid "Reset"
+msgstr "Аз нав танзим кардан"
+
+#: bin/asus_settings_pages.py:109
+#, python-format
+msgid "Returns to the limit when full or after 24 hours."
+msgstr "Ҳангоми пур шудан ё баъд аз 24 соат ба маҳдудият бармегардад."
+
+#: bin/asus-screenpad-toggle.sh:69
 msgid "ScreenPad backlight"
 msgstr "Нури паси ScreenPad"
 
-#: lib/asus-screenpad.sh:530
+#: lib/asus-screenpad.sh:538
 msgid "ScreenPad brightness"
 msgstr "Равшании ScreenPad"
 
@@ -307,7 +460,12 @@ msgstr ""
 "Танҳо он чизеро, ки шумо истифода мебаред, интихоб кунед, то аз хидматҳои "
 "нолозим ва миёнабурҳо канорагирӣ кунед."
 
-#: lib/install-gnome.sh:348
+#: bin/asus_settings_app.py:50
+#, python-format
+msgid "Settings are unavailable"
+msgstr "Танзимот дастнорас аст"
+
+#: lib/install-gnome.sh:392
 msgid ""
 "Shortcuts registered for Print/Super-Shift-s, XF86Launch1/XF86Tools, and "
 "XF86Display (F8 left unchanged)."
@@ -315,7 +473,7 @@ msgstr ""
 "Миёнабурҳо барои Print/Super-Shift-s, XF86Launch1/XF86Tools ва XF86Display "
 "ба қайд гирифта шудаанд (F8 бетағйир монд)."
 
-#: lib/install-components.sh:439
+#: lib/install-components.sh:449
 msgid "Sound fix installed with a suspend and resume hook."
 msgstr "Ислоҳи садо бо қалмоқчаи таваққуф ва дубора насб карда шудааст."
 
@@ -323,9 +481,34 @@ msgstr "Ислоҳи садо бо қалмоқчаи таваққуф ва ду
 msgid "Space selects a component. Enter confirms. Esc cancels."
 msgstr "Space қисмро интихоб мекунад. Enter тасдиқ мекунад. Esc бекор мекунад."
 
+#: bin/asus_settings_curve_page.py:43
+#, python-format
+msgid "Starts at (°C)"
+msgstr "Оғоз дар (°C)"
+
+#: bin/asus_settings_app.py:63
+#, python-format
+msgid "System Settings"
+msgstr "Танзимоти низом"
+
+#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#, python-format
+msgid "System Settings could not be opened."
+msgstr "Танзимоти низом кушода нашуд."
+
 #: lib/install-selection.sh:193
 msgid "Text selection mode."
 msgstr "Ҳолати интихоби матн."
+
+#: bin/asus_settings_app.py:51
+#, python-format
+msgid "The ASUS settings service is not running."
+msgstr "Хидмати танзимоти ASUS кор намекунад."
+
+#: bin/asus_settings_app.py:103
+#, python-format
+msgid "The change could not be applied."
+msgstr "Тағйирот татбиқ карда нашуд."
 
 #: lib/install-selection.sh:183
 msgid "The interface language follows your desktop session."
@@ -336,7 +519,7 @@ msgid ""
 "This can take a few minutes while packages are downloaded and installed."
 msgstr "Ҳангоми зеркашӣ ва насб шудани бастаҳо ин метавонад чанд дақиқа гирад."
 
-#: lib/install-components.sh:317
+#: lib/install-components.sh:318
 msgid ""
 "Touchpad Share gesture listener installed (active state not verified in this "
 "environment)."
@@ -344,9 +527,14 @@ msgstr ""
 "Шунавандаи имову ишораи сенсорӣ насб карда шудааст (ҳолати фаъол дар ин "
 "муҳит тасдиқ нашудааст)."
 
-#: lib/install-components.sh:312
+#: lib/install-components.sh:313
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорӣ шунавандаи имову ишора насб ва фаъол."
+
+#: bin/asus_settings_pages.py:149
+#, python-format
+msgid "Turn off when not typing"
+msgstr "Ҳангоми чоп накардан хомӯш кунед"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -366,6 +554,10 @@ msgstr "Чаро ин муколама?"
 #: lib/install-xfce.sh:193
 msgid "XFCE shortcuts configured."
 msgstr "Миёнабурҳои XFCE танзим карда шудаанд."
+
+#: lib/install-settings-app.sh:75
+msgid "ZenBook Settings installed."
+msgstr "Танзимоти ZenBook насб карда шуд."
 
 #, sh-format
 #~ msgid ""

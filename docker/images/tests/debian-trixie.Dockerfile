@@ -26,6 +26,11 @@ RUN apt-get update \
         libnotify-bin=* \
         python3-evdev=* \
         python3-gi=* \
+        gir1.2-gtk-4.0=* \
+        gir1.2-adw-1=* \
+        gjs=* \
+        xvfb=* \
+        xauth=* \
         gettext=* \
         alsa-tools=* \
         alsa-utils=* \

@@ -116,7 +116,7 @@ class TestPipelineCiParityPackaging(unittest.TestCase):
     def test_fedora_family_images_pin_exact_alsa_utils(self) -> None:
         """alsa-utils-* only installs alsabat; smoke needs the main alsa-utils RPM."""
         for rel in (
-            "docker/images/tests/fedora-44.Dockerfile",
+            "docker/images/tests/fedora-45.Dockerfile",
             "docker/images/tests/rocky-10.Dockerfile",
             "docker/images/tests/almalinux-10.Dockerfile",
         ):
@@ -191,7 +191,7 @@ class TestPipelineCiParityPackaging(unittest.TestCase):
             self.repo_root / "scripts/release_package_kinds.sh"
         ).read_text(encoding="utf-8")
         expected = [
-            "rpm-fedora-44",
+            "rpm-fedora-45",
             "rpm-rocky-10",
             "rpm-opensuse-tw",
             "arch",
@@ -242,7 +242,7 @@ class TestPipelineCiParityPackaging(unittest.TestCase):
         self.assertIn("scripts/run_release_package_smoke.sh", modes)
         self.assertIn("release-package-native-smoke", modes)
         self.assertIn("release-package-portable-smoke", modes)
-        self.assertIn("rpm-fedora-44 rpm-rocky-10 rpm-opensuse-tw arch", modes)
+        self.assertIn("rpm-fedora-45 rpm-rocky-10 rpm-opensuse-tw arch", modes)
         self.assertIn("appimage flatpak snap", modes)
         self.assertIn("step_post_lint_gates_parallel", modes)
         self.assertIn("_start_coverage_matrix_shards", modes)

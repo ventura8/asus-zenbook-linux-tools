@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>ASUS ZenBook Linux Tools</vendor>
+  <vendor_url>https://github.com/ventura8/asus-zenbook-linux-tools</vendor_url>
+  <action id="org.github.ventura8.AsusZenBook.change-settings">
+    <description>Change ZenBook fan, battery and backlight settings</description>
+    <message>Changing these settings is allowed only from the active local session</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>
