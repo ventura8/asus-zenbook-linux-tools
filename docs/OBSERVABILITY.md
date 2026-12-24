@@ -82,7 +82,8 @@ to get a new one. Opting out creates no ID; purging the package or uninstalling 
 Every log has `schema_version=1` and an event timestamp. Durations remain numeric milliseconds.
 Feature names and outcomes come from fixed catalogs. Completion success means the helper returned zero;
 it does not prove a desktop action was visible. No keystrokes, pointer coordinates, screenshot content,
-window titles, usernames, hardware or machine IDs, chosen settings, temperatures, fan curves, IP fields, user files or command arguments are collected.
+window titles, usernames, hardware or machine IDs, chosen settings, temperatures, fan curves,
+IP fields, user files or command arguments are collected.
 The remote service necessarily sees the connection's network address. The project application's ingestion transformations
 remove backend-added user/IP context from stored events; custom destinations need equivalent operator configuration.
 

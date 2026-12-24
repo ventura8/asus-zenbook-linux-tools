@@ -175,7 +175,8 @@ class CurveView(Gtk.Widget):
         snapshot.append_color(_faded(text, 0.7), marker)
 
     def _draw_handles(self, snapshot: Gtk.Snapshot, accent: Gdk.RGBA) -> None:
-        white = Gdk.RGBA(red=1, green=1, blue=1, alpha=1)
+        white = Gdk.RGBA()
+        white.parse("white")
         for level in self._model.enabled[1:]:
             center = self.x_for(self._model.start(level)), self.y_for(level)
             radius = HANDLE + 2 if level == self._dragged else HANDLE

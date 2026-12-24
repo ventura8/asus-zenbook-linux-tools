@@ -202,7 +202,7 @@ Hooks into `Asus WMI hotkeys` (and related input) with ~300 ms helper debounce
   LXQt / Cinnamon / MATE interactive region capture).
 * **Touchpad / Touchscreen Toggle:** Native path (daemon forwards unmapped WMI
   `KEY_TOUCHPAD_TOGGLE`).
-* **Fn+F12 / MyASUS Key:** opens [ZenBook Settings](#-5-zenbook-settings). Without
+* **Fn+F12 / MyASUS Key:** opens ZenBook Settings (section 5 below). Without
   GTK 4 or libadwaita it opens the desktop's own Settings app instead.
 * **Localized UI:** Setup, notifications, display labels, and shortcuts follow the
   desktop session language automatically via GNU gettext.

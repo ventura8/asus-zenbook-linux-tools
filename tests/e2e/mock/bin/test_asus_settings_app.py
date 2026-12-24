@@ -4,6 +4,7 @@ Real GTK on a virtual display talks over a real message bus to the real
 service, which writes a temporary sysfs tree.
 """
 
+import atexit
 import importlib
 import json
 import os
@@ -36,7 +37,8 @@ class SettingsWindowTestCase(unittest.TestCase):
         """Open the display before GTK loads; it cannot change afterwards."""
         if "display" not in SHARED:
             SHARED["display"] = start_display()
-            unittest.addModuleCleanup(stop_process, SHARED["display"])
+            # GTK ends the process when its display goes away, so later test modules need it too.
+            atexit.register(stop_process, SHARED["display"])
             directory = tempfile.mkdtemp()
             unittest.addModuleCleanup(shutil.rmtree, directory)
             bus = PrivateBus(directory)
@@ -45,8 +47,10 @@ class SettingsWindowTestCase(unittest.TestCase):
             SHARED["bus"] = bus
             SHARED["app"] = importlib.import_module("asus_settings_app")
             gio = importlib.import_module("asus_settings_gtk").Gio
-            gio.bus_get_sync(gio.BusType.SYSTEM, None).set_exit_on_close(False)
-            gio.bus_get_sync(gio.BusType.SESSION, None).set_exit_on_close(False)
+            # Keep both: Gio replaces a released connection with one that ends the process on close.
+            SHARED["connections"] = [gio.bus_get_sync(kind, None) for kind in (gio.BusType.SYSTEM, gio.BusType.SESSION)]
+            for connection in SHARED["connections"]:
+                connection.set_exit_on_close(False)
             # One application per process, as in real use; each test opens a window.
             client = importlib.import_module("asus_settings_client").SettingsClient()
             SHARED["application"] = SHARED["app"].SettingsApp(client)
@@ -232,15 +236,17 @@ class TestMainPage(SettingsWindowTestCase):
         self.screen.wait(lambda: called.exists() and called.stat().st_size, "the helper to run")
         self.assertEqual(called.read_text(encoding="utf-8").strip(), "--system-settings")
 
-    def test_system_settings_failures_are_explained(self):
-        """Both a missing helper and a failing one."""
-        message = "System Settings could not be opened."
-        for helper in (None, "#!/bin/sh\nexit 1\n"):
-            with self.subTest(helper=helper):
-                self._click_system_settings(helper)
-                self.screen.wait(lambda: message in self.screen.texts(), "the message")
-                self.screen.window.toasts.dismiss_all()
-                self.screen.wait(lambda: message not in self.screen.texts(), "the message to go")
+    def _expect_system_settings_message(self, helper):
+        self._click_system_settings(helper)
+        self.screen.wait(lambda: "System Settings could not be opened." in self.screen.texts(), "the message")
+
+    def test_missing_system_settings_helper_is_explained(self):
+        """The launcher is not installed."""
+        self._expect_system_settings_message(None)
+
+    def test_failing_system_settings_helper_is_explained(self):
+        """The launcher runs but opens nothing."""
+        self._expect_system_settings_message("#!/bin/sh\nexit 1\n")
 
     def test_refresh_does_not_swallow_a_click(self):
         """State arriving during the switch animation leaves the click alone."""
