@@ -73,6 +73,11 @@ class TestSettingsInstall(SettingsInstallTestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def _installed_settings_files(self):
+        paths = [self.bin_dir / name for name in self._settings_modules()]
+        paths += [self.dest_dir / name for name in STATIC_FILES]
+        return [str(path) for path in paths if path.exists()]
+
     def test_uninstall_leaves_nothing(self):
         """Removal covers the same lists as installation."""
         self._install()
@@ -84,9 +89,7 @@ class TestSettingsInstall(SettingsInstallTestCase):
         self._systemctl('case "$1" in is-active) echo inactive; exit 3 ;; esac')
         result = run_shell_script(PROJECT_ROOT / "uninstall.sh", env=self.environment, timeout=25)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-        left = [name for name in self._settings_modules() if (self.bin_dir / name).exists()]
-        left += [name for name in STATIC_FILES if (self.dest_dir / name).exists()]
-        self.assertEqual(left, [])
+        self.assertEqual(self._installed_settings_files(), [])
         self.assertFalse(state.exists())
         self.assertFalse((self.sys_dir / UNIT).exists())
 
