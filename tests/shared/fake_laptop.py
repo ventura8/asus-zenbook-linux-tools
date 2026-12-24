@@ -2,6 +2,7 @@
 
 import shutil
 import tempfile
+import time
 from pathlib import Path
 
 NODES = {
@@ -47,11 +48,21 @@ class FakeLaptop:
         """Change one node, as the kernel would."""
         path = self.sysfs / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(f"{value}\n", encoding="utf-8")
+        # Real nodes are never empty; a plain file is while it is rewritten, so swap it in.
+        new = path.with_name(f".{path.name}.new")
+        new.write_text(f"{value}\n", encoding="utf-8")
+        if path.exists():
+            shutil.copymode(path, new)
+        new.replace(path)
 
     def read(self, name):
-        """Current text of one node."""
-        return (self.sysfs / name).read_text(encoding="utf-8").strip()
+        """Current text of one node, waiting out a rewrite by the service."""
+        for _ in range(100):
+            text = (self.sysfs / name).read_text(encoding="utf-8").strip()
+            if text:
+                return text
+            time.sleep(0.005)
+        return ""
 
     def number(self, name):
         """Current integer in one node."""
