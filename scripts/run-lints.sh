@@ -526,6 +526,7 @@ _run_systemd_verify() {
         cp bin/asus-hotkey-daemon.py "$_SYSTEMD_VERIFY_TMP_BIN/asus-hotkey-daemon.py"
         cp bin/asus-touchpad-share.py "$_SYSTEMD_VERIFY_TMP_BIN/asus-touchpad-share.py"
         cp bin/asus-sound-fix.sh "$_SYSTEMD_VERIFY_TMP_BIN/asus-sound-fix.sh"
+        cp bin/asus_settings_service.py "$_SYSTEMD_VERIFY_TMP_BIN/asus_settings_service.py"
         chmod +x "$_SYSTEMD_VERIFY_TMP_BIN"/*
         local svc_count=0 had_nullglob=0
         if shopt -q nullglob; then
