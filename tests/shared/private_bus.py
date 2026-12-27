@@ -1,6 +1,7 @@
 """A private D-Bus and the real settings service running on it."""
 
 import os
+import select
 import shlex
 import signal
 import subprocess
@@ -39,6 +40,17 @@ def stop_process(process):
             process.wait(timeout=5)
     if process.stdout is not None:
         process.stdout.close()
+
+
+def _stop_process(pid):
+    # The service gives up its name before it puts the hardware back, so wait for its exit.
+    process = os.pidfd_open(pid)
+    try:
+        os.kill(pid, signal.SIGTERM)
+        if not select.select([process], [], [], 10)[0]:
+            raise TimeoutError(f"process {pid} did not stop")
+    finally:
+        os.close(process)
 
 
 def _start_daemon(command, log):
@@ -115,7 +127,8 @@ class PrivateBus:
     def stop_started_service(self):
         """Stop the running service without withdrawing the offer."""
         if self.has_name(BUS_NAME):
-            os.kill(self._ask_bus("GetConnectionUnixProcessID", BUS_NAME)[0], signal.SIGTERM)
+            pid = self._ask_bus("GetConnectionUnixProcessID", BUS_NAME)[0]
+            _stop_process(pid)
             self.wait_for_name(BUS_NAME, False)
 
     def _ask_bus(self, method, *names):

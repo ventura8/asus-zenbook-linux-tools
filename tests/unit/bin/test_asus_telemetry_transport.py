@@ -4,7 +4,7 @@ import http.client
 import json
 import threading
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, PropertyMock, patch
 
 from bin import asus_telemetry_transport
 from bin.asus_telemetry_config import Settings
@@ -87,6 +87,21 @@ class LogTransportTests(unittest.TestCase):
         self.assertEqual((transport.delivered, transport.failed), (2, 0))
         self.assertEqual(connection.request.call_count, 2)
         self.assertGreater(sum(asus_telemetry_transport.OFFLINE_DELAYS), 240)
+
+    def test_waiting_for_the_network_leaves_the_server_attempts(self):
+        """A server that is busy once after a long wait is still asked again."""
+        connection = MagicMock()
+        connection.connect.side_effect = [OSError("no route")] * 6 + [None, None]
+        type(connection.getresponse.return_value).status = PropertyMock(side_effect=[503, 202])
+        with (
+            patch.object(http.client, "HTTPSConnection", return_value=connection),
+            patch.object(asus_telemetry_transport, "OFFLINE_DELAYS", (0.001,) * 6),
+            patch.object(asus_telemetry_transport, "SERVER_DELAYS", (0.001,) * 2),
+        ):
+            transport = LogTransport(SETTINGS)
+            transport.deliver({})
+            transport.close()
+        self.assertEqual((transport.delivered, transport.failed), (1, 0))
 
     def test_waiting_for_the_network_is_bounded(self):
         """A laptop that stays offline gives the event up."""

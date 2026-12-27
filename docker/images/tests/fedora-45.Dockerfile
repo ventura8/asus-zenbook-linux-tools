@@ -8,7 +8,7 @@ RUN dnf -y install --setopt=install_weak_deps=False --nodocs \
     python3-pip-26.1.2 \
     python3-devel-3.15.3 \
     gcc-16.2.1 \
-    git-2.56.1 \
+    git-2.98.0 \
     curl-8.21.0 \
     sudo-1.9.17 \
     ca-certificates-2026.2.94_v10.0.405 \
