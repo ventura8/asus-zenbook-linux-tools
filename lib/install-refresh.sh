@@ -32,9 +32,22 @@ _refresh_settings_unit() {
     local src_dir="$1" is_new=1
     _refresh_has_unit "$_ASUS_SETTINGS_UNIT" && is_new=0
     _copy_install_file "$src_dir/systemd/$_ASUS_SETTINGS_UNIT" "$SYS_DIR/" || return 1
-    [[ "$is_new" = "1" ]] || return 0
-    _refresh_systemctl enable "$_ASUS_SETTINGS_UNIT" || return 1
+    _refresh_settings_needs_enable "$is_new" || return 0
+    _refresh_enable_settings_unit || return 1
     _REFRESH_START_SETTINGS=1
+}
+
+_refresh_enable_settings_unit() {
+    _refresh_systemctl enable "$_ASUS_SETTINGS_UNIT" || return 1
+    _asus_settings_drop_old_boot_link
+    return $?
+}
+
+_refresh_settings_needs_enable() {
+    # The old boot link means enabled, but possibly dropped by systemd at boot.
+    local is_new="$1"
+    [[ "$is_new" = "1" ]] || [[ -L "$(_asus_settings_old_boot_link)" ]]
+    return $?
 }
 
 _refresh_touchpad() {

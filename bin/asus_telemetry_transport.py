@@ -1,6 +1,7 @@
 """Bounded background delivery to Better Stack's HTTPS Logs API."""
 
 import http.client
+import itertools
 import json
 import logging
 import queue
@@ -10,6 +11,11 @@ import uuid
 from urllib.parse import urlsplit
 
 _LOG = logging.getLogger(__name__)
+
+OFFLINE = 0
+SERVER_DELAYS = (0.25, 0.5)
+# Daemons start before the network does, and Wi-Fi can take minutes to connect.
+OFFLINE_DELAYS = (0.25, 0.5, 5, 10, 20, 30, 60, 60, 60, 60)
 
 
 def create_transport(settings):
@@ -112,18 +118,29 @@ class LogTransport:
         host, path, body, headers = self.request(event)
         connection = http.client.HTTPSConnection(host, timeout=2)
         try:
+            if not self.connect(connection):
+                return OFFLINE
             connection.request("POST", path, body, headers)
             return connection.getresponse().status
         finally:
             connection.close()
+
+    @staticmethod
+    def connect(connection):
+        """Tell "no network yet" apart from a server that failed to answer."""
+        try:
+            connection.connect()
+        except OSError:
+            return False
+        return True
 
     def request(self, event):
         """Build the selected analytics protocol without changing worker behavior."""
         return log_request(self.settings, event)
 
     def deliver(self, event):
-        """Retry transient failures at most twice, with interruptible backoff."""
-        for attempt in range(3):
+        """Retry transient failures a bounded number of times, with interruptible backoff."""
+        for attempt in itertools.count():
             status = self.attempt(event)
             if status in (200, 202):
                 self.delivered += 1
@@ -143,11 +160,12 @@ class LogTransport:
 
     def retry(self, status, attempt):
         """Permanent rejection and exhausted budgets must not cause retry storms."""
-        if status != 429 and status < 500:
+        delays = OFFLINE_DELAYS if status == OFFLINE else SERVER_DELAYS
+        if status not in (OFFLINE, 429) and status < 500:
             return False
-        if attempt == 2:
+        if attempt >= len(delays):
             return False
-        return not self.stopping.wait(0.25 * (2**attempt))
+        return not self.stopping.wait(delays[attempt])
 
     def run(self):
         """Drain accepted events until shutdown; no unbounded disk spool."""

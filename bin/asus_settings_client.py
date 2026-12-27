@@ -15,7 +15,7 @@ class SettingsClient:
     def __init__(self) -> None:
         self._connection = None
 
-    def _call(self, method: str, arguments, done: Callable[[object], None]) -> None:
+    def _call(self, method: str, arguments, done: Callable[[object], None], start: bool) -> None:
         def finished(connection, result) -> None:
             try:
                 reply = connection.call_finish(result)
@@ -37,16 +37,19 @@ class SettingsClient:
             method,
             arguments,
             None,
-            Gio.DBusCallFlags.NO_AUTO_START,
+            Gio.DBusCallFlags.NONE if start else Gio.DBusCallFlags.NO_AUTO_START,
             TIMEOUT_MS,
             None,
             finished,
         )
 
-    def fetch(self, done: Callable[[dict | None], None]) -> None:
-        """Deliver the current state, or None when the service is away."""
-        self._call("GetState", None, lambda reply: done(reply[0] if reply else None))
+    def fetch(self, done: Callable[[dict | None], None], start: bool = False) -> None:
+        """Deliver the current state, or None when the service is away.
+
+        ``start`` lets the bus start a stopped service first.
+        """
+        self._call("GetState", None, lambda reply: done(reply[0] if reply else None), start)
 
     def change(self, method: str, arguments, done: Callable[[bool], None]) -> None:
         """Request a change; ``done`` learns whether it was applied."""
-        self._call(method, arguments, lambda reply: done(reply is not None))
+        self._call(method, arguments, lambda reply: done(reply is not None), True)

@@ -1,6 +1,8 @@
 """A private D-Bus and the real settings service running on it."""
 
 import os
+import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -17,6 +19,7 @@ CONFIG = """<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configurat
 <busconfig>
   <type>session</type>
   <listen>unix:dir={directory}</listen>
+  <servicedir>{directory}/services</servicedir>
   <auth>EXTERNAL</auth>
   <policy context="default">
     <allow send_destination="*" eavesdrop="true"/><allow eavesdrop="true"/><allow own="*"/>
@@ -38,8 +41,10 @@ def stop_process(process):
         process.stdout.close()
 
 
-def _start_daemon(command):
-    return subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
+def _start_daemon(command, log):
+    # Activation messages, also of failures a test wants, stay out of the test output.
+    with log.open("w", encoding="utf-8") as stream:
+        return subprocess.Popen(command, stdout=subprocess.PIPE, stderr=stream, text=True)
 
 
 class PrivateBus:
@@ -48,11 +53,13 @@ class PrivateBus:
     def __init__(self, directory):
         self._answer = Path(directory) / "polkit-answer"
         self.allow("yes")
-        # No service directories: nothing from the host desktop may start here.
+        # Our own service directory only: nothing from the host desktop may start here.
+        self._services = Path(directory) / "services"
+        self._services.mkdir()
         config = Path(directory) / "bus.conf"
         config.write_text(CONFIG.format(directory=directory), encoding="utf-8")
         command = ["dbus-daemon", f"--config-file={config}", "--nofork", "--nopidfile", "--print-address=1"]
-        self._daemon = _start_daemon(command)
+        self._daemon = _start_daemon(command, Path(directory) / "bus.log")
         self.address = self._daemon.stdout.readline().strip()
         self.connection = Gio.DBusConnection.new_for_address_sync(
             self.address,
@@ -84,20 +91,50 @@ class PrivateBus:
         self.wait_for_name(BUS_NAME)
         return service
 
-    def has_name(self, name):
-        """Whether somebody owns a bus name."""
+    def offer_service(self, laptop):
+        """Let the bus start the service on request, as systemd does for the system bus."""
+        settings = {**self.environment, **laptop.environment}
+        assignments = [f"{name}={value}" for name, value in settings.items()]
+        self._offer(["/usr/bin/env", *assignments, sys.executable, str(REPO_ROOT / "bin/asus_settings_service.py")])
+
+    def offer_broken_service(self):
+        """The bus knows the service, but it exits at once."""
+        self._offer(["/bin/false"])
+
+    def _offer(self, command):
+        text = f"[D-BUS Service]\nName={BUS_NAME}\nExec={shlex.join(command)}\n"
+        (self._services / f"{BUS_NAME}.service").write_text(text, encoding="utf-8")
+        self._ask_bus("ReloadConfig")
+
+    def withdraw_service(self):
+        """Forget the offer and stop a service the bus has started."""
+        (self._services / f"{BUS_NAME}.service").unlink(missing_ok=True)
+        self._ask_bus("ReloadConfig")
+        self.stop_started_service()
+
+    def stop_started_service(self):
+        """Stop the running service without withdrawing the offer."""
+        if self.has_name(BUS_NAME):
+            os.kill(self._ask_bus("GetConnectionUnixProcessID", BUS_NAME)[0], signal.SIGTERM)
+            self.wait_for_name(BUS_NAME, False)
+
+    def _ask_bus(self, method, *names):
         reply = self.connection.call_sync(
             "org.freedesktop.DBus",
             "/org/freedesktop/DBus",
             "org.freedesktop.DBus",
-            "NameHasOwner",
-            GLib.Variant("(s)", (name,)),
+            method,
+            GLib.Variant("(s)", names) if names else None,
             None,
             Gio.DBusCallFlags.NONE,
             5000,
             None,
         )
-        return reply.unpack()[0]
+        return reply.unpack()
+
+    def has_name(self, name):
+        """Whether somebody owns a bus name."""
+        return self._ask_bus("NameHasOwner", name)[0]
 
     def wait_for_name(self, name, present=True):
         """Wait until a program is ready, or gone."""

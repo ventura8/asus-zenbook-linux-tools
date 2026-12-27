@@ -32,4 +32,8 @@ RestrictNamespaces=yes
 RestrictSUIDSGID=yes
 
 [Install]
-WantedBy=multi-user.target
+# Not multi-user.target: power-profiles-daemon starts after that target, so waiting
+# for it from there is an ordering cycle and systemd drops one of the two at boot.
+WantedBy=graphical.target
+# The name D-Bus activation starts; it exists only while the service is enabled.
+Alias=dbus-org.github.ventura8.AsusZenBook.service

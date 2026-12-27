@@ -6,6 +6,7 @@ import threading
 import unittest
 from unittest.mock import MagicMock, patch
 
+from bin import asus_telemetry_transport
 from bin.asus_telemetry_config import Settings
 from bin.asus_telemetry_errors import create_client
 from bin.asus_telemetry_transport import LogTransport, create_transport
@@ -68,6 +69,61 @@ class LogTransportTests(unittest.TestCase):
         self.assertEqual(connection.close.call_count, 3)
         self.assertNotIn("private", str(captured.output))
         self.assertEqual(transport.failed, 1)
+
+    def test_events_wait_for_the_network_at_boot(self):
+        """Wi-Fi that connects after the daemons started loses no event."""
+        connection = MagicMock()
+        connection.connect.side_effect = [OSError("no route")] * 6 + [None, None]
+        connection.getresponse.return_value.status = 202
+        with (
+            patch.object(http.client, "HTTPSConnection", return_value=connection),
+            patch.object(asus_telemetry_transport, "OFFLINE_DELAYS", (0.001,) * 6),
+        ):
+            transport = LogTransport(SETTINGS)
+            self.assertTrue(transport.submit({"event": "app.started"}))
+            self.assertTrue(transport.submit({"event": "helper.completed"}))
+            transport.pending.join()
+            transport.close()
+        self.assertEqual((transport.delivered, transport.failed), (2, 0))
+        self.assertEqual(connection.request.call_count, 2)
+        self.assertGreater(sum(asus_telemetry_transport.OFFLINE_DELAYS), 240)
+
+    def test_waiting_for_the_network_is_bounded(self):
+        """A laptop that stays offline gives the event up."""
+        connection = MagicMock()
+        connection.connect.side_effect = OSError("no route")
+        with (
+            patch.object(http.client, "HTTPSConnection", return_value=connection),
+            patch.object(asus_telemetry_transport, "OFFLINE_DELAYS", (0.001,) * 3),
+        ):
+            transport = LogTransport(SETTINGS)
+            with self.assertLogs("bin.asus_telemetry_transport", level="WARNING"):
+                transport.deliver({})
+            transport.close()
+        self.assertEqual(connection.connect.call_count, 4)
+        self.assertEqual(connection.close.call_count, 4)
+        self.assertEqual(transport.failed, 1)
+
+    def test_shutdown_does_not_wait_for_the_network(self):
+        """Stopping a daemon while offline stays fast."""
+        waiting = threading.Event()
+        connection = MagicMock()
+
+        def refuse():
+            waiting.set()
+            raise OSError("no route")
+
+        connection.connect.side_effect = refuse
+        with (
+            patch.object(http.client, "HTTPSConnection", return_value=connection),
+            patch.object(asus_telemetry_transport, "OFFLINE_DELAYS", (60,)),
+            self.assertLogs("bin.asus_telemetry_transport", level="WARNING"),
+        ):
+            transport = LogTransport(SETTINGS)
+            transport.submit({})
+            self.assertTrue(waiting.wait(timeout=2))
+            transport.close()
+            self.assertFalse(transport.worker.is_alive())
 
     def test_queue_overflow_drops_without_blocking_producer(self):
         """A stuck network cannot grow the queue beyond 128 records."""
