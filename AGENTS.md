@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.1.0`, displayed as `v1.1.0`). After bumping `VERSION`, run
+  (currently `1.1.1`, displayed as `v1.1.1`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -100,6 +100,13 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 - **Scope:** essentials only. Hide hardware that is absent; do not add what the desktop's Settings already covers.
 - **Bus interface:** accept fixed names and ranges only, never paths or commands. polkit decides who may write.
   Read every write back and return `.Error.Failed` on a mismatch.
+- **Boot order:** the unit is `WantedBy=graphical.target`, never `multi-user.target`: power-profiles-daemon has
+  `After=multi-user.target`, so 1.1.0's combination was an ordering cycle and systemd dropped either service at boot.
+  Check every `After=` on a desktop daemon with `tests/e2e/mock/bin/test_asus_settings_boot.py` (`systemd-analyze verify`).
+  `systemctl enable` keeps old links, so install and refresh remove the old one with `_asus_settings_drop_old_boot_link`.
+- **Bus activation:** `assets/dbus/*.service` starts the unit through its `Alias=`, which exists only while the unit is
+  enabled, so a disabled service stays off. Only opening the window, pressing the key again or making a change may start
+  it. The refresh timer must keep `NO_AUTO_START`, or it undoes `systemctl stop` and uninstall.
 - **Fan safety:** firmware here has whole modes only (`pwm1_enable` `0` full, `2` automatic; ASUS curve calls
   return `-19`). Never leave a mode the service cannot undo: sensor error, stop, crash (`ExecStopPost
   --restore-auto`) and disabling the curve all return to automatic, and 95 °C always forces full speed. The fan key clears full speed
@@ -117,8 +124,8 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   a service the user disabled. Before 1.1.0, upgrades left the old files in `/usr/local`.
 - **Tests:** `tests/shared/` has a fake laptop (sysfs), a private bus, a polkit stand-in and an Xvfb screen.
   `tests/e2e/mock/bin/test_asus_settings_service.py` and `test_asus_settings_app.py` drive the real service and
-  real window with `xdotool`. One `Gtk.Application` per test process; the private bus has no service directories,
-  so host portals never start. These run in the Debian coverage image; they skip only where GTK or Xvfb is missing.
+  real window with `xdotool`. One `Gtk.Application` per test process; the private bus has only its own service directory
+  (`offer_service()`), so host portals never start. These run in the Debian coverage image; they skip only where GTK or Xvfb is missing.
 
 - `extract_pot.sh` drops the `sh-printf-format` flag that gettext 1.0 adds, so hosts and the lint image (0.23)
   generate an identical template. Keep such version differences in `_normalize_pot`.
@@ -2265,6 +2272,8 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 - Only fixed event/feature/outcome catalogs and numeric timings leave the device. Never serialize input events, log arguments,
   exception text, locals, user paths, host identity or screenshot content. Preserve safe exception type, errno and frame locations.
 - Hardware event paths only enqueue telemetry; network I/O runs on bounded workers. Keep bounded queue, retry and shutdown budgets.
+- A failed connection (`OFFLINE`) is retried for about five minutes, because daemons start before the network. Server errors
+  keep three attempts. Both waits must end at once on shutdown.
 - Transport or SDK startup failures must remain local diagnostics and never prevent hardware daemons from starting.
 - Verify both ingestion destinations independently before release. Missing laptop telemetry is not a service outage.
 - Maintain `docs/OBSERVABILITY.md` and the telemetry contract/network tests when changing schemas or reporting behavior.

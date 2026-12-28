@@ -11,6 +11,11 @@ from urllib.parse import urlsplit
 
 _LOG = logging.getLogger(__name__)
 
+OFFLINE = 0
+SERVER_DELAYS = (0.25, 0.5)
+# Daemons start before the network does, and Wi-Fi can take minutes to connect.
+OFFLINE_DELAYS = (0.25, 0.5, 5, 10, 20, 30, 60, 60, 60, 60)
+
 
 def create_transport(settings):
     """An unavailable worker disables Logs independently from error reporting."""
@@ -112,24 +117,38 @@ class LogTransport:
         host, path, body, headers = self.request(event)
         connection = http.client.HTTPSConnection(host, timeout=2)
         try:
+            if not self.connect(connection):
+                return OFFLINE
             connection.request("POST", path, body, headers)
             return connection.getresponse().status
         finally:
             connection.close()
+
+    @staticmethod
+    def connect(connection):
+        """Tell "no network yet" apart from a server that failed to answer."""
+        try:
+            connection.connect()
+        except OSError:
+            return False
+        return True
 
     def request(self, event):
         """Build the selected analytics protocol without changing worker behavior."""
         return log_request(self.settings, event)
 
     def deliver(self, event):
-        """Retry transient failures at most twice, with interruptible backoff."""
-        for attempt in range(3):
+        """Retry transient failures a bounded number of times, with interruptible backoff."""
+        failures = {True: 0, False: 0}
+        while True:
             status = self.attempt(event)
             if status in (200, 202):
                 self.delivered += 1
                 return
-            if not self.retry(status, attempt):
+            offline = status == OFFLINE
+            if not self.retry(status, failures[offline]):
                 break
+            failures[offline] += 1
         self.failed += 1
         if self.failed == 1:
             _LOG.warning("Better Stack delivery failed; see telemetry counters")
@@ -141,13 +160,17 @@ class LogTransport:
         except (OSError, http.client.HTTPException):
             return 503
 
-    def retry(self, status, attempt):
-        """Permanent rejection and exhausted budgets must not cause retry storms."""
-        if status != 429 and status < 500:
+    def retry(self, status, failures):
+        """Permanent rejection and exhausted budgets must not cause retry storms.
+
+        Waiting for the network and server errors have separate budgets.
+        """
+        delays = OFFLINE_DELAYS if status == OFFLINE else SERVER_DELAYS
+        if status not in (OFFLINE, 429) and status < 500:
             return False
-        if attempt == 2:
+        if failures >= len(delays):
             return False
-        return not self.stopping.wait(0.25 * (2**attempt))
+        return not self.stopping.wait(delays[failures])
 
     def run(self):
         """Drain accepted events until shutdown; no unbounded disk spool."""

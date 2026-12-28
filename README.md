@@ -76,7 +76,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.1.0 && cd "$(mktemp -d)" &&
+TAG=v1.1.1 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&

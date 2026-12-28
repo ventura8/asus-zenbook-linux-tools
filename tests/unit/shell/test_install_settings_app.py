@@ -14,6 +14,7 @@ from tests.unit.shell.shell_test_utils import PROJECT_ROOT, run_bash_c, run_shel
 UNIT = "asus-settings.service"
 STATIC_FILES = (
     "etc/dbus-1/system.d/org.github.ventura8.AsusZenBook.conf",
+    "usr/share/dbus-1/system-services/org.github.ventura8.AsusZenBook.service",
     "usr/share/polkit-1/actions/org.github.ventura8.AsusZenBook.policy",
     "usr/local/share/applications/org.github.ventura8.AsusZenBookSettings.desktop",
     "usr/local/share/icons/hicolor/scalable/apps/asus-zenbook-linux-tools.svg",
@@ -135,6 +136,38 @@ class TestRefresh(SettingsInstallTestCase):
         self.assertEqual(self._refresh().returncode, 0)
         changed = [call for call in self._systemctl_calls() if call.split()[0] in ("enable", "start")]
         self.assertEqual(changed, [])
+
+    def _old_boot_link(self):
+        """Enable the unit the way 1.1.0 did."""
+        link = self.sys_dir / "multi-user.target.wants" / UNIT
+        link.parent.mkdir(exist_ok=True)
+        link.symlink_to(self.sys_dir / UNIT)
+        return link
+
+    def test_boot_target_of_an_enabled_service_is_corrected(self):
+        """1.1.0 made an ordering cycle, so systemd could drop the service at boot."""
+        self._install()
+        link = self._old_boot_link()
+        self.assertEqual(self._refresh().returncode, 0)
+        self.assertFalse(link.is_symlink())
+        calls = self._systemctl_calls()
+        self.assertLess(calls.index(f"enable {UNIT}"), calls.index("daemon-reload"))
+        self.assertIn(f"start {UNIT}", calls)
+
+    def test_old_boot_link_is_kept_when_enabling_fails(self):
+        """A failed upgrade must not leave the service disabled."""
+        self._install()
+        link = self._old_boot_link()
+        self._systemctl('[ "$1" = enable ] && exit 1')
+        self.assertNotEqual(self._refresh().returncode, 0)
+        self.assertTrue(link.is_symlink())
+
+    def test_installing_again_corrects_the_boot_target(self):
+        """The installer itself repairs an existing setup too."""
+        self._install()
+        link = self._old_boot_link()
+        self._install()
+        self.assertFalse(link.is_symlink())
 
     def test_other_components_are_refreshed(self):
         """Touchpad and sound files are updated when installed."""

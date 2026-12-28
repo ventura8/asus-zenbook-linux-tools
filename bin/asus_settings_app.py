@@ -33,7 +33,7 @@ class SettingsWindow(Adw.ApplicationWindow):
         self.navigation = Adw.NavigationView()
         self.toasts = Adw.ToastOverlay(child=self.navigation)
         self._build(title)
-        self.refresh()
+        self.connect_service()
         GLib.timeout_add_seconds(REFRESH_SECONDS, self._on_timer)
         self.connect("close-request", self._on_close)
 
@@ -71,6 +71,16 @@ class SettingsWindow(Adw.ApplicationWindow):
         return group
 
     # State -------------------------------------------------------------------
+
+    def connect_service(self) -> None:
+        """Ask for the state and let the bus start a stopped service.
+
+        Only opening the window does this. The timer must not, or a service
+        stopped by an administrator or an uninstall would come straight back.
+        """
+        if self.stack.get_visible_child_name() == "unavailable":
+            self.stack.set_visible_child_name("loading")
+        self._client.fetch(self.show_state, start=True)
 
     def refresh(self) -> None:
         """Ask the service for its state."""
@@ -116,7 +126,9 @@ class SettingsWindow(Adw.ApplicationWindow):
     def _on_timer(self) -> bool:
         if self.get_application() is None:
             return GLib.SOURCE_REMOVE
-        self.refresh()
+        # A starting service would answer this with "not running".
+        if self.stack.get_visible_child_name() != "loading":
+            self.refresh()
         return GLib.SOURCE_CONTINUE
 
     def _on_close(self, _window: Gtk.Window) -> bool:
@@ -152,7 +164,11 @@ class SettingsApp(Adw.Application):
 
     def do_activate(self) -> None:
         """Open the window, or bring the existing one forward."""
-        window = self.get_active_window() or SettingsWindow(self, self._client)
+        window = self.get_active_window()
+        if window is None:
+            window = SettingsWindow(self, self._client)
+        else:
+            window.connect_service()
         window.present()
 
 

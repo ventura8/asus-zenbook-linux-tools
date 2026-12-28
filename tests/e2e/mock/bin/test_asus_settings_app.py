@@ -266,6 +266,76 @@ class TestMainPage(SettingsWindowTestCase):
         self.assertEqual(self.laptop.number(nodes.FAN_PROFILE), 0)
 
 
+class TestServiceStart(SettingsWindowTestCase):
+    """Opening the window is enough to get a stopped service running."""
+
+    def setUp(self):
+        """Offer the service on the bus without starting it."""
+        super().setUp()
+        self.bus.offer_service(self.laptop)
+        self.addCleanup(self.bus.withdraw_service)
+
+    @staticmethod
+    def _wait_for_page(screen, page):
+        screen.wait(lambda: screen.window.stack.get_visible_child_name() == page, f"the {page} page")
+
+    def test_opening_the_window_starts_the_service(self):
+        """The service did not start at boot; the settings work all the same."""
+        self.assertFalse(self.bus.has_name(BUS_NAME))
+        screen = self.open_window()
+        self.choose(screen, "Performance")
+        self.expect(screen, nodes.FAN_PROFILE, 1)
+
+    def test_a_service_stopped_on_purpose_stays_stopped_until_asked(self):
+        """The open window only watches; pressing the key again starts it."""
+        screen = self.open_window()
+        self.bus.stop_started_service()
+        self._wait_for_page(screen, "unavailable")
+        screen.spin(self.app_module.REFRESH_SECONDS + 1)
+        self.assertFalse(self.bus.has_name(BUS_NAME))
+        SHARED["application"].activate()
+        self._wait_for_page(screen, "settings")
+        self.assertTrue(self.bus.has_name(BUS_NAME))
+
+    def test_a_change_starts_the_service(self):
+        """A choice made just after the service stopped is still applied."""
+        screen = self.open_window()
+        self.bus.stop_started_service()
+        screen.window.change("SetFanMode", self.gtk.GLib.Variant("(s)", ("performance",)))
+        self.expect(screen, nodes.FAN_PROFILE, 1)
+
+    def test_a_service_that_cannot_start_is_explained(self):
+        """The window does not wait forever, and asking twice is harmless."""
+        self.bus.offer_broken_service()
+        screen = self.open_window("unavailable")
+        self.assertIn("The ASUS settings service is not running.", screen.texts())
+        SHARED["application"].activate()
+        SHARED["application"].activate()
+        self.assertEqual(screen.window.stack.get_visible_child_name(), "loading")
+        self._wait_for_page(screen, "unavailable")
+
+    def test_every_choice_survives_a_restart(self):
+        """What the user chose is applied and shown again after a reboot."""
+        screen = self.open_window()
+        self.choose(screen, "60%")
+        self.expect(screen, nodes.BATTERY_LIMIT, 60)
+        self.choose(screen, "High", within="Backlight")
+        self.expect(screen, nodes.KEYBOARD, 3)
+        self.toggle(screen, self.switch_of(screen, "Custom curve"))
+        self.expect(screen, nodes.FAN_PROFILE, 2)
+        self._close(SHARED["application"], screen)
+        self.bus.stop_started_service()
+        self.laptop.write(nodes.BATTERY_LIMIT, 100)
+        self.laptop.write(nodes.FAN_PROFILE, 0)
+        screen = self.open_window()
+        self.expect(screen, nodes.BATTERY_LIMIT, 60)
+        self.expect(screen, nodes.FAN_PROFILE, 2)
+        toggles = self.gtk.Gtk.ToggleButton
+        for text in ("60%", "High"):
+            self.assertTrue(screen.with_text(toggles, text).get_active(), text)
+        self.assertTrue(self.switch_of(screen, "Custom curve").get_active())
+
+
 class TestCurveEditor(SettingsWindowTestCase):
     """The curve page: graph, rows, reset and saving."""
 

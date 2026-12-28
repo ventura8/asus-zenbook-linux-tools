@@ -4,6 +4,7 @@
 
 _ASUS_SETTINGS_UNIT="asus-settings.service"
 _ASUS_SETTINGS_DBUS_CONF="org.github.ventura8.AsusZenBook.conf"
+_ASUS_SETTINGS_DBUS_ACTIVATION="org.github.ventura8.AsusZenBook.service"
 _ASUS_SETTINGS_POLICY="org.github.ventura8.AsusZenBook.policy"
 _ASUS_SETTINGS_DESKTOP="org.github.ventura8.AsusZenBookSettings.desktop"
 _ASUS_SETTINGS_ICON="asus-zenbook-linux-tools.svg"
@@ -33,6 +34,7 @@ _asus_settings_static_dests() {
     local prefix="${PREFIX:-}"
     printf '%s\t%s\n' \
         "assets/dbus/$_ASUS_SETTINGS_DBUS_CONF" "$prefix/etc/dbus-1/system.d" \
+        "assets/dbus/$_ASUS_SETTINGS_DBUS_ACTIVATION" "$prefix/usr/share/dbus-1/system-services" \
         "assets/polkit/$_ASUS_SETTINGS_POLICY" "$prefix/usr/share/polkit-1/actions" \
         "assets/applications/$_ASUS_SETTINGS_DESKTOP" "$prefix/usr/local/share/applications" \
         "assets/icons/$_ASUS_SETTINGS_ICON" "$prefix/usr/local/share/icons/hicolor/scalable/apps"
@@ -65,6 +67,18 @@ _deploy_settings_files() {
     _asus_reload_dbus_config
 }
 
+_asus_settings_old_boot_link() {
+    # 1.1.0 enabled the unit here, which made an ordering cycle at boot.
+    printf '%s\n' "$SYS_DIR/multi-user.target.wants/$_ASUS_SETTINGS_UNIT"
+    return $?
+}
+
+_asus_settings_drop_old_boot_link() {
+    # Call after enabling: "systemctl enable" adds new links but keeps old ones.
+    rm -f "$(_asus_settings_old_boot_link)"
+    return $?
+}
+
 deploy_settings_app() {
     local src_dir="$1"
     _deploy_settings_files "$src_dir" || return 1
@@ -72,6 +86,7 @@ deploy_settings_app() {
         echo "  ✗ ZenBook Settings service failed to start after installation." >&2
         return 1
     fi
+    _asus_settings_drop_old_boot_link || return 1
     _install_component_print_ok "$(_asus_gettext "ZenBook Settings installed.")"
 }
 

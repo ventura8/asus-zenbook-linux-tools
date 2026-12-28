@@ -1,3 +1,13 @@
+asus-zenbook-linux-tools (1.1.1) resolute; urgency=medium
+
+  * Start the ZenBook Settings service on every boot: remove an ordering cycle
+    with power-profiles-daemon that made systemd drop one of the two.
+  * Start a stopped service when the settings window opens.
+  * Keep telemetry events until the network is up after boot.
+  * Add boot order, service start and restart tests for ZenBook Settings.
+
+ -- ventura8 <alexandrescu.sergiu@gmail.com>  Mon, 28 Dec 2026 01:00:00 +0200
+
 asus-zenbook-linux-tools (1.1.0) resolute; urgency=medium
 
   * Add ZenBook Settings: fan modes and stepped curves, battery charge limit,

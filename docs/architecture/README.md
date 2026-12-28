@@ -48,7 +48,7 @@
 │   └── asus-zenbook-configure
 ├── assets/
 │   ├── applications/       # ZenBook Settings launcher
-│   ├── dbus/               # system bus policy for asus-settings.service
+│   ├── dbus/               # system bus policy and activation for asus-settings.service
 │   ├── polkit/             # who may change settings
 │   └── coverage.svg
 ├── bin/
@@ -250,6 +250,8 @@ flowchart LR
     service --> state[settings.json in /var/lib]
 ```
 
+- The service starts with `graphical.target`, after power-profiles-daemon. Opening the
+  window also starts it through D-Bus activation, unless the user disabled the unit.
 - The bus interface accepts fixed names and ranges only, never paths or commands.
   polkit allows the active local session without a password and refuses others.
 - Every write is read back; a mismatch is an error in the window, not a success.

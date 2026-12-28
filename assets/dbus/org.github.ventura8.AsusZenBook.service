@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.github.ventura8.AsusZenBook
+Exec=/bin/false
+User=root
+SystemdService=dbus-org.github.ventura8.AsusZenBook.service

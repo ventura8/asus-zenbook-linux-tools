@@ -279,7 +279,7 @@ msgstr ""
 msgid "Installation complete."
 msgstr ""
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr ""
 
@@ -469,7 +469,7 @@ msgstr ""
 msgid "System Settings"
 msgstr ""
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr ""
@@ -483,7 +483,7 @@ msgstr ""
 msgid "The ASUS settings service is not running."
 msgstr ""
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr ""
@@ -529,6 +529,6 @@ msgstr ""
 msgid "XFCE shortcuts configured."
 msgstr ""
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:90
 msgid "ZenBook Settings installed."
 msgstr ""

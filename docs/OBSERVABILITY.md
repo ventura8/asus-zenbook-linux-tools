@@ -97,7 +97,9 @@ A stopped or offline laptop is not an outage signal. Do not configure missing-he
 
 Each daemon allows 60 events per minute and three repeated error reports per stage/class per minute.
 This bounds process traffic, not account spending or cross-process restart storms; set account budgets separately.
-Logs use a 128-record memory queue, a two-second network timeout and at most three delivery attempts.
+Logs use a 128-record memory queue, a two-second network timeout and at most three attempts to deliver to a reachable server.
+While no connection is possible, for example before Wi-Fi connects after boot, an event is retried for about five minutes.
+Errors sent through the optional Sentry SDK do not wait like this: an error raised before the network is up can be lost.
 Only 429, server failures and network errors retry. Authentication failures, quota responses and redirects do not.
 Overload drops records without blocking the hardware event loop. There is no disk spool or delivery guarantee.
 Each destination has a two-second shutdown flush budget. Failed delivery produces a local diagnostic;
