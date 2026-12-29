@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.1.1`, displayed as `v1.1.1`). After bumping `VERSION`, run
+  (currently `1.1.2`, displayed as `v1.1.2`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -112,6 +112,9 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   --restore-auto`) and disabling the curve all return to automatic, and 95 °C always forces full speed. The fan key clears full speed
   first (`_clear_full_speed` in `asus-fan-toggle.sh`). Tests for it must set `SYS_CLASS_ROOT` to a temporary
   directory, or they change the real fan.
+- **Launching:** `asus-control-center.sh` starts the window with `systemd-run --user`. `runuser` alone leaves it in
+  `asus-hotkey-daemon.service`, where polkit finds no session and answers every change with `.Error.Denied`.
+  Check key launches through the key (or a transient system unit): starting the app from a terminal hides this.
 - **Widgets:** a state refresh must go through `show_switch()` and equivalents that write only when the value
   differs. `Gtk.Switch.set_active` ends a running click animation and swallows the user's click. Closing the
   window must flush a pending curve edit.
