@@ -43,8 +43,8 @@ _install_flatpak_host_deps() {
     fi
     flatpak --user remote-add --if-not-exists flathub \
         https://flathub.org/repo/flathub.flatpakrepo
-    flatpak --user install -y flathub org.freedesktop.Platform//24.08 \
-        org.freedesktop.Sdk//24.08
+    flatpak --user install -y flathub org.freedesktop.Platform//26.08 \
+        org.freedesktop.Sdk//26.08
 }
 
 _lxd_run() {

@@ -1,4 +1,4 @@
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 ARG TARGETARCH
 ARG DEBIAN_FRONTEND=noninteractive
@@ -31,22 +31,22 @@ RUN apt-get update \
     && rm -f /tmp/nodesource.asc \
     && apt-get update \
     && apt-get install -y --no-install-recommends nodejs=* \
-    && npm install -g --ignore-scripts npm@12.2.1 markdownlint-cli@0.50.0 \
+    && npm install -g --ignore-scripts npm@12.2.3 markdownlint-cli@0.50.1 \
     && rm -rf /root/.npm \
     && rm -rf /var/lib/apt/lists/* \
     && case "${TARGETARCH}" in \
         amd64) \
             hadolint_arch=x86_64; \
-            hadolint_sha256=c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507; \
+            hadolint_sha256=5b4c1223c8490760ac79cc6993233a265c6f939ebd76c6abe86b4780b4753c68; \
             ;; \
         arm64) \
             hadolint_arch=arm64; \
-            hadolint_sha256=f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d; \
+            hadolint_sha256=61f3c19cecbc4f68966210e2af62add08648b7d321ef60e92f3710b8834cce3f; \
             ;; \
         *) echo "unsupported TARGETARCH for hadolint: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
     && curl -fsSL --proto '=https' --tlsv1.2 \
-        "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-${hadolint_arch}" \
+        "https://github.com/hadolint/hadolint/releases/download/v2.18.0/hadolint-linux-${hadolint_arch}" \
         -o /usr/local/bin/hadolint \
     && echo "${hadolint_sha256}  /usr/local/bin/hadolint" | sha256sum -c - \
     && chmod +x /usr/local/bin/hadolint

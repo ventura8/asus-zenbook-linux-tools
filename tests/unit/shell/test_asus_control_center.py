@@ -105,6 +105,15 @@ class TestAsusControlCenterUnit(unittest.TestCase):
         self.assertIn("org.gnome.Settings", logged)
         self.assertIn("org.freedesktop.Application.Activate", logged)
 
+    def _install_systemd_run(self, body):
+        """Stand in for the user's systemd, which test machines may lack."""
+        log = os.path.join(self.tmp_dir, "systemd-run.log")
+        write_fake_executable(
+            os.path.join(self.mock_bin, "systemd-run"),
+            f'#!/bin/sh\necho "$XDG_RUNTIME_DIR $*" >> "{log}"\n{body}\n',
+        )
+        return Path(log)
+
     def _install_settings_app(self, check_status):
         """Stand in for the GTK application, which needs a display."""
         log = os.path.join(self.tmp_dir, "app.log")
@@ -130,8 +139,26 @@ class TestAsusControlCenterUnit(unittest.TestCase):
 
     def test_key_opens_our_settings_first(self):
         """The MyASUS key opens ZenBook Settings, not the desktop's settings."""
+        self._install_systemd_run("exit 1")
         log = self._install_settings_app(0)
         self.assertEqual(self._launches(log, 2), ["start --check", "start "])
+
+    def test_stalled_user_systemd_leaves_time_for_the_fallback(self):
+        """The hotkey daemon stops the helper after five seconds."""
+        self._install_systemd_run("exec sleep 30")
+        log = self._install_settings_app(0)
+        started = time.monotonic()
+        self.assertEqual(self._launches(log, 2), ["start --check", "start "])
+        self.assertLess(time.monotonic() - started, 4.5)
+
+    def test_key_starts_the_window_in_the_user_session(self):
+        """polkit refuses every change from a window inside the hotkey service."""
+        requests = self._install_systemd_run('while [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"')
+        log = self._install_settings_app(0)
+        self.assertEqual(self._launches(log, 2), ["start --check", "start "])
+        request = requests.read_text(encoding="utf-8")
+        self.assertTrue(request.startswith(f"{self.tmp_dir}/{_MOCK_USER_ID} --user "), request)
+        self.assertIn("DBUS_SESSION_BUS_ADDRESS=", request.split(" -- ", 1)[1])
 
     def test_missing_gtk_falls_back_to_system_settings(self):
         """Without GTK 4 or libadwaita the key still opens something useful."""

@@ -1,4 +1,4 @@
-FROM archlinux:base-devel@sha256:767de6eaa40dcfeda5263a48737ea03a782caabdf3a403b6e6a203c7fd333681
+FROM archlinux:base-devel@sha256:b24d40a3edadc14246e3a45f250e92e4f3b64a2ba56d0ba9af91e22e3f5f9dd8
 
 COPY docker/images/tests/scripts/archlinux-mirrorlist /etc/pacman.d/mirrorlist
 COPY docker/images/tests/scripts/pacman-retry.sh /tmp/pacman-retry.sh

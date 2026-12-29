@@ -25,6 +25,19 @@ def _source_snapshot(body: str, env: dict | None = None, timeout: int = 5):
     return run_bash_c(script, env=env, timeout=timeout)
 
 
+class TestLxqtSectionIds(unittest.TestCase):
+    """Section numbers must be compared as decimal numbers."""
+
+    def test_highest_id_accepts_leading_zeros(self) -> None:
+        """A number such as 08 is eight, not an invalid octal number."""
+        with tempfile.TemporaryDirectory() as tmp:
+            conf = Path(tmp) / "globalkeyshortcuts.conf"
+            conf.write_text("[Meta%2BP.3]\n[Meta%2BA.08]\n[Meta%2BB.007]\n[General]\n", encoding="utf-8")
+            proc = _source_snapshot(f"_lxqt_max_section_id {shlex.quote(str(conf))}")
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertEqual(proc.stdout.strip(), "8")
+
+
 class TestLxqtSnapshotConf(unittest.TestCase):
     """_lxqt_snapshot_conf must not treat read failures as empty conf."""
 

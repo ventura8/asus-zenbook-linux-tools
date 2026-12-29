@@ -32,13 +32,17 @@ _log() { printf '[movefocused-nested-e2e] %s\n' "$*"; }
 _soft_skip() { _log "SOFT-SKIP: $*"; exit 0; }
 _fail() { echo "[movefocused-nested-e2e] ERROR: $*" >&2; exit 1; }
 
-_require_cmd() { command -v "$1" >/dev/null 2>&1; }
+_require_cmd() {
+    local cmd="$1"
+    command -v "$cmd" >/dev/null 2>&1
+    return $?
+}
 
 _cleanup_pid() {
     local pid="$1" wait_for_exit="${2:-0}"
-    [ -n "$pid" ] || return 0
+    [[ -n "$pid" ]] || return 0
     kill "$pid" 2>/dev/null || true
-    if [ "$wait_for_exit" = 1 ]; then
+    if [[ "$wait_for_exit" = 1 ]]; then
         wait "$pid" 2>/dev/null || true
     fi
 }
@@ -46,7 +50,7 @@ _cleanup_pid() {
 _cleanup() {
     _cleanup_pid "${WIN_PID}" 0
     _cleanup_pid "${SHELL_PID}" 1
-    if [ -n "${MF_TMP_DIR}" ]; then
+    if [[ -n "${MF_TMP_DIR}" ]]; then
         rm -rf "${MF_TMP_DIR}"
     fi
 }
@@ -62,7 +66,7 @@ _init_mf_temp_files() {
 
 _extension_tree_ok() {
     local ext="$REPO_ROOT/gnome/$UUID"
-    [ -f "$ext/metadata.json" ] && [ -f "$ext/extension.js" ]
+    [[ -f "$ext/metadata.json" ]] && [[ -f "$ext/extension.js" ]]
 }
 
 _require_runtime_pkgs() {
@@ -76,7 +80,7 @@ _require_runtime_pkgs() {
 }
 
 _prepare_runtime_dir() {
-    if [ -z "${XDG_RUNTIME_DIR:-}" ] || [ ! -d "${XDG_RUNTIME_DIR}" ]; then
+    if [[ -z "${XDG_RUNTIME_DIR:-}" ]] || [[ ! -d "${XDG_RUNTIME_DIR}" ]]; then
         XDG_RUNTIME_DIR="$(mktemp -d "${TMPDIR:-/tmp}/asus-mf-rt.XXXXXX")"
     fi
     chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null || true
@@ -93,7 +97,8 @@ _install_extension_user() {
 }
 
 _dbus_obj_ready() {
-    gdbus introspect --session --dest org.gnome.Shell --object-path "$1" \
+    local object_path="$1"
+    gdbus introspect --session --dest org.gnome.Shell --object-path "$object_path" \
         >/dev/null 2>&1
 }
 
@@ -104,7 +109,7 @@ _wait_dbus_obj() {
             _log "  ✓ ${label} ready"
             return 0
         fi
-        if [ -n "${SHELL_PID}" ] && ! kill -0 "${SHELL_PID}" 2>/dev/null; then
+        if [[ -n "${SHELL_PID}" ]] && ! kill -0 "${SHELL_PID}" 2>/dev/null; then
             _log "  · gnome-shell exited while waiting for ${label}"
             return 1
         fi
@@ -115,9 +120,9 @@ _wait_dbus_obj() {
 
 _assert_shell_started() {
     # Require session D-Bus name before Tier A; prefer live process too.
-    if [ -n "${SHELL_PID}" ] && kill -0 "${SHELL_PID}" 2>/dev/null; then
+    if [[ -n "${SHELL_PID}" ]] && kill -0 "${SHELL_PID}" 2>/dev/null; then
         _log "  ✓ gnome-shell process alive (pid=${SHELL_PID})"
-    elif [ -n "${SHELL_PID}" ]; then
+    elif [[ -n "${SHELL_PID}" ]]; then
         _log "  · gnome-shell process not alive (pid=${SHELL_PID})"
     fi
     if ! _dbus_obj_ready /org/gnome/Shell; then
@@ -188,6 +193,7 @@ _wait_focused_monitor() {
                 printf '%s' "$out" >"$MF_TIER_A_OUT"
                 return 0
                 ;;
+            *) ;;
         esac
         sleep 0.25
     done
@@ -235,7 +241,7 @@ _run_inside_session() {
 _run_movefocused_session() {
     local status=0
     # dbus-run-session isolates nested Shell from the caller's ambient session.
-    if [ "${ASUS_MF_NESTED_INNER:-}" = "1" ]; then
+    if [[ "${ASUS_MF_NESTED_INNER:-}" = "1" ]]; then
         if _run_inside_session; then
             status=0
         else
@@ -252,12 +258,13 @@ _run_movefocused_session() {
 }
 
 _report_movefocused_status() {
-    case "$1" in
+    local status="$1"
+    case "$status" in
         0) _log "MoveFocused nested E2E finished (limited; not laptop panel proof)" ;;
         2) _fail "Tier A GetFocusedMonitor failed after nested Shell started" ;;
         *)
             _soft_skip \
-                "nested Shell/extension failed to start after packages present (status=$1)"
+                "nested Shell/extension failed to start after packages present (status=$status)"
             ;;
     esac
 }

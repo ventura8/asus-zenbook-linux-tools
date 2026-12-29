@@ -65,7 +65,7 @@ class SettingsWindowTestCase(unittest.TestCase):
         self.bus.allow("yes")
         self.service = None
 
-    def start_service(self):
+    def _start_service(self):
         """Run the service until the test ends."""
         self.service = self.bus.start_service(self.laptop)
         self.addCleanup(self.bus.wait_for_name, BUS_NAME, False)
@@ -117,7 +117,7 @@ class SettingsWindowTestCase(unittest.TestCase):
         """Wait until a hardware node has a value."""
         screen.wait(lambda: self.laptop.number(node) == value, f"{node} = {value}, now {self.laptop.read(node)}")
 
-    def saved(self):
+    def _saved(self):
         """What the service has stored."""
         return json.loads((self.laptop.state / "settings.json").read_text(encoding="utf-8"))
 
@@ -128,7 +128,7 @@ class TestMainPage(SettingsWindowTestCase):
     def setUp(self):
         """Open the window on a complete laptop."""
         super().setUp()
-        self.start_service()
+        self._start_service()
         self.screen = self.open_window()
 
     def test_readings_are_live(self):
@@ -166,7 +166,7 @@ class TestMainPage(SettingsWindowTestCase):
         self.expect(self.screen, nodes.FAN_PROFILE, 2)
         balanced = self.screen.with_text(self.gtk.Gtk.ToggleButton, "Balanced")
         self.screen.wait(lambda: curve.get_active() and not balanced.get_active(), "the curve to take over")
-        self.assertTrue(self.saved()["curve_enabled"])
+        self.assertTrue(self._saved()["curve_enabled"])
         self.choose(self.screen, "Performance")
         self.expect(self.screen, nodes.FAN_PROFILE, 1)
         self.screen.wait(lambda: not curve.get_active(), "the switch to go off")
@@ -204,7 +204,7 @@ class TestMainPage(SettingsWindowTestCase):
 
     def _saved_timeout(self):
         path = self.laptop.state / "settings.json"
-        return self.saved()["keyboard_timeout"] if path.exists() else None
+        return self._saved()["keyboard_timeout"] if path.exists() else None
 
     def test_screenpad_slider_and_switch(self):
         """Dragging dims the panel; off and on return to the same level."""
@@ -342,7 +342,7 @@ class TestCurveEditor(SettingsWindowTestCase):
     def setUp(self):
         """Open the editor through its button."""
         super().setUp()
-        self.start_service()
+        self._start_service()
         self.screen = self.open_window()
         row = self.screen.with_text(self.gtk.Adw.ActionRow, "Custom curve")
         self.screen.click(self.screen.widgets(self.gtk.Gtk.Button, row)[0])
@@ -352,7 +352,7 @@ class TestCurveEditor(SettingsWindowTestCase):
 
     def _saved_curve(self):
         path = self.laptop.state / "settings.json"
-        return self.saved()["curve"] if path.exists() else None
+        return self._saved()["curve"] if path.exists() else None
 
     def _handle(self, level, temperature):
         left = self.view.x_for(temperature) / self.view.get_width()
@@ -366,7 +366,7 @@ class TestCurveEditor(SettingsWindowTestCase):
         self.screen.drag(self._handle("quiet", 35), self._handle("quiet", 60))
         self.screen.spin(0.6)
         self.assertEqual(self._saved_curve(), {"quiet": 0, "balanced": 70, "full": 85})
-        self.assertFalse(self.saved()["curve_enabled"])
+        self.assertFalse(self._saved()["curve_enabled"])
 
     def test_rows_enable_and_change_steps(self):
         """Switches and number fields edit the same curve."""
@@ -375,7 +375,7 @@ class TestCurveEditor(SettingsWindowTestCase):
         row = self.screen.with_text(self.gtk.Adw.ActionRow, "Performance")
         spin = self.screen.widgets(self.gtk.Gtk.SpinButton, row)[0]
         more = self.screen.widgets(self.gtk.Gtk.Button, spin)[-1]
-        before = self.saved()["curve"]["performance"]
+        before = self._saved()["curve"]["performance"]
         self.screen.click(more)
         self.screen.wait(lambda: self._saved_curve()["performance"] == before + 1, "one degree more")
         self.toggle(self.screen, self.switch_of(self.screen, "Quiet"))
@@ -389,7 +389,7 @@ class TestCurveEditor(SettingsWindowTestCase):
         self.screen.wait(self.screen.window.groups[0].curve_row.switch.get_active, "the running curve")
         self.screen.click(self.screen.with_text(self.gtk.Gtk.Button, "Reset"))
         self.screen.wait(lambda: self._saved_curve() == {"quiet": 0, "balanced": 60, "full": 85}, "the default")
-        self.assertTrue(self.saved()["curve_enabled"])
+        self.assertTrue(self._saved()["curve_enabled"])
 
     def test_closing_at_once_keeps_the_edit(self):
         """The window waits for the service before it goes away."""
@@ -417,7 +417,7 @@ class TestOtherLaptops(SettingsWindowTestCase):
             self.laptop.remove(name)
         self.laptop.remove(nodes.SCREENPAD)
         self.laptop.write("class/leds/asus::kbd_backlight/max_brightness", 2)
-        self.start_service()
+        self._start_service()
         screen = self.open_window()
         texts = screen.texts()
         for absent in ("Cooling", "Battery", "ScreenPad"):
@@ -429,14 +429,14 @@ class TestOtherLaptops(SettingsWindowTestCase):
         """Modes still work without a sensor or a fan counter."""
         self.laptop.remove(nodes.TEMPERATURE)
         self.laptop.remove("class/hwmon/hwmon7/fan1_input")
-        self.start_service()
+        self._start_service()
         self.assertEqual(self.open_window().texts().count("–"), 2)
 
     def test_service_away_and_back(self):
         """The window explains the problem and recovers by itself."""
         screen = self.open_window("unavailable")
         self.assertIn("Settings are unavailable", screen.texts())
-        self.start_service()
+        self._start_service()
         screen.wait(lambda: screen.window.stack.get_visible_child_name() == "settings", "the service to be noticed")
         stop_process(self.service)
         screen.wait(lambda: screen.window.stack.get_visible_child_name() == "unavailable", "the loss to be noticed")
@@ -452,7 +452,7 @@ class TestOtherLaptops(SettingsWindowTestCase):
 
     def test_second_launch_reuses_the_window(self):
         """Pressing the key again brings the same window forward."""
-        self.start_service()
+        self._start_service()
         screen = self.open_window()
         application = screen.window.get_application()
         application.activate()

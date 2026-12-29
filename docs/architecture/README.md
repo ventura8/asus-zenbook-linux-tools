@@ -234,6 +234,8 @@
 - Opens ZenBook Settings first. If the app is not installed, or its `--check`
   reports missing GTK 4 / libadwaita, it opens the matching desktop's native Settings
   app on GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, and MATE.
+- ZenBook Settings starts through `systemd-run --user`. A window left in the hotkey daemon's
+  system service is outside the login session, and polkit refuses all its changes.
 - `--system-settings` skips ZenBook Settings; the link inside the window uses it.
 - GNOME tries `org.gnome.Settings` D-Bus Activate first; other families launch
   family-specific settings CLIs or `.desktop` files.

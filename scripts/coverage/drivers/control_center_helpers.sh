@@ -20,7 +20,10 @@ _run_zenbook_settings_launch() {
     _soft_expect 0 _parse_control_center_args --system-settings >/dev/null
     _kcov_make_stub "$tmp/app" 'exit 0'
     _kcov_make_stub "$tmp/gdbus" 'exit 0'
+    _kcov_make_stub "$tmp/systemd-run" 'exit 0'
     PATH="$tmp:$PATH"
+    _soft_expect 0 launch_control_center "$me" "$tmp/bus"
+    _kcov_make_stub "$tmp/systemd-run" 'exit 1'
     _soft_expect 0 launch_control_center "$me" "$tmp/bus"
     _soft_expect 0 launch_control_center "$me" "$tmp/bus" 1
     _kcov_make_stub "$tmp/app" 'exit 1'

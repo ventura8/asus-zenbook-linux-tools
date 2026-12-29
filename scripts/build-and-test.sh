@@ -39,7 +39,7 @@ _coverage_data_file() {
     printf '%s\n' "$REPO_ROOT/.coverage.${slug}"
 }
 
-if [ -z "${COVERAGE_FILE:-}" ]; then
+if [[ -z "${COVERAGE_FILE:-}" ]]; then
     COVERAGE_FILE="$(_coverage_data_file)"
     export COVERAGE_FILE
 fi
@@ -63,32 +63,33 @@ USAGE_EOF
 }
 
 is_container_runtime() {
-    if [ -f /.dockerenv ]; then
+    if [[ -f /.dockerenv ]]; then
         return 0
     fi
-    if [ -r /proc/1/cgroup ] && grep -Eq '(docker|containerd|kubepods|podman)' /proc/1/cgroup; then
+    if [[ -r /proc/1/cgroup ]] && grep -Eq '(docker|containerd|kubepods|podman)' /proc/1/cgroup; then
         return 0
     fi
     return 1
 }
 
 _handle_mode_arg() {
-    if _set_pipeline_mode_flag "$1"; then
-        if [ -n "${_PIPELINE_MODE_SET:-}" ] && [ "$_PIPELINE_MODE_SET" != "$1" ]; then
-            echo "Conflicting pipeline mode flags: already '$_PIPELINE_MODE_SET', got '$1'" >&2
+    local arg="$1"
+    if _set_pipeline_mode_flag "$arg"; then
+        if [[ -n "${_PIPELINE_MODE_SET:-}" ]] && [[ "$_PIPELINE_MODE_SET" != "$arg" ]]; then
+            echo "Conflicting pipeline mode flags: already '$_PIPELINE_MODE_SET', got '$arg'" >&2
             usage >&2
             exit 1
         fi
-        _PIPELINE_MODE_SET="$1"
+        _PIPELINE_MODE_SET="$arg"
         return 0
     fi
-    case "$1" in
+    case "$arg" in
         -h|--help)
             usage
             exit 0
             ;;
         *)
-            echo "Unknown argument: $1" >&2
+            echo "Unknown argument: $arg" >&2
             usage >&2
             exit 1
             ;;
@@ -111,7 +112,7 @@ _is_truthy() {
 _ensure_distro_logs_dir() {
     local slug="${REPORT_DISTRO_SLUG:-}"
     local base="$REPO_ROOT/reports/distro-logs"
-    if [ -n "$slug" ]; then
+    if [[ -n "$slug" ]]; then
         slug="$(_sanitize_report_distro_slug "$slug")"
         DISTRO_LOG_DIR="$base/$slug"
     else
@@ -276,12 +277,12 @@ _coverage_percent_from_data_file() {
 }
 
 _coverage_percent_from_artifact_file() {
-    [ -f "$COVERAGE_PERCENT_FILE" ] || return 1
+    [[ -f "$COVERAGE_PERCENT_FILE" ]] || return 1
     awk 'NF { print $1; exit }' "$COVERAGE_PERCENT_FILE"
 }
 
 _coverage_percent_from_data_if_available() {
-    [ -f "${COVERAGE_FILE:-$REPO_ROOT/.coverage}" ] || return 1
+    [[ -f "${COVERAGE_FILE:-$REPO_ROOT/.coverage}" ]] || return 1
     _coverage_percent_from_data_file
 }
 
@@ -291,9 +292,9 @@ _persist_coverage_percent_artifact() {
 }
 
 _coverage_available_for_sudo_user() {
-    [ "$(id -u)" -eq 0 ] || return 1
-    [ -n "${SUDO_USER:-}" ] || return 1
-    [ "$SUDO_USER" != root ] || return 1
+    [[ "$(id -u)" -eq 0 ]] || return 1
+    [[ -n "${SUDO_USER:-}" ]] || return 1
+    [[ "$SUDO_USER" != root ]] || return 1
     command -v runuser >/dev/null 2>&1 || return 1
     runuser -u "$SUDO_USER" -- python3 -m coverage --version &>/dev/null
 }
@@ -325,7 +326,7 @@ _maybe_persist_coverage_percent() {
     local include_pattern="$1"
     local percent=""
     percent=$(_coverage_percent_from_data_file "$include_pattern") || percent=""
-    [ -n "$percent" ] || return 0
+    [[ -n "$percent" ]] || return 0
     _persist_coverage_percent_artifact "$percent"
 }
 
@@ -369,13 +370,13 @@ step_coverage_merge() {
 }
 
 is_ci_environment() {
-    [ -n "${CI:-}" ] || [ -n "${GITHUB_ACTIONS:-}" ]
+    [[ -n "${CI:-}" ]] || [[ -n "${GITHUB_ACTIONS:-}" ]]
 }
 
 _coverage_percent_from_coverage_gate_log() {
     _ensure_distro_logs_dir
     local log_file="$DISTRO_LOG_DIR/coverage-gate.log"
-    [ -f "$log_file" ] || return 1
+    [[ -f "$log_file" ]] || return 1
     _extract_total_coverage_percent < "$log_file"
 }
 
@@ -392,7 +393,7 @@ _resolve_badge_coverage_percent() {
 
 _invoking_user_home() {
     # Resolve the invoking user's home without elevating into root's PATH.
-    if [ -n "${SUDO_USER:-}" ]; then
+    if [[ -n "${SUDO_USER:-}" ]]; then
         getent passwd "$SUDO_USER" | cut -d: -f6
         return 0
     fi
@@ -402,11 +403,11 @@ _invoking_user_home() {
 _prepend_invoking_user_local_bin() {
     local user_home local_bin
     # Never put a user-writable ~/.local/bin on root's PATH.
-    [ "$(id -u)" -eq 0 ] && return 0
+    [[ "$(id -u)" -eq 0 ]] && return 0
     user_home=$(_invoking_user_home)
     user_home="${user_home:-}"
     local_bin="${user_home}/.local/bin"
-    [ -n "$user_home" ] && [ -d "$local_bin" ] || return 0
+    [[ -n "$user_home" ]] && [[ -d "$local_bin" ]] || return 0
     PATH="${local_bin}:${PATH}"
     export PATH
 }
@@ -414,7 +415,7 @@ _prepend_invoking_user_local_bin() {
 _poetry_run_as_invoker() {
     local poetry_bin
     poetry_bin=$(command -v poetry) || return 1
-    if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ]; then
+    if [[ -n "${SUDO_USER:-}" ]] && [[ "$(id -u)" -eq 0 ]]; then
         sudo -u "$SUDO_USER" -H -- "$poetry_bin" -C "$REPO_ROOT" run "$@"
         return $?
     fi
@@ -423,15 +424,15 @@ _poetry_run_as_invoker() {
 
 _echo_if_executable() {
     local path="$1"
-    [ -n "$path" ] && [ -x "$path" ] || return 1
+    [[ -n "$path" ]] && [[ -x "$path" ]] || return 1
     printf '%s\n' "$path"
 }
 
 _anybadge_from_invoker_local_bin() {
     local user_home
-    [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ] || return 1
+    [[ -n "${SUDO_USER:-}" ]] && [[ "$(id -u)" -eq 0 ]] || return 1
     user_home=$(_invoking_user_home)
-    [ -n "$user_home" ] || return 1
+    [[ -n "$user_home" ]] || return 1
     _echo_if_executable "$user_home/.local/bin/anybadge"
 }
 
@@ -443,6 +444,7 @@ _anybadge_from_poetry() {
             echo "Invalid anybadge path from poetry: ${candidate:-<empty>}" >&2
             return 1
             ;;
+        *) ;;
     esac
     _echo_if_executable "$candidate" || {
         echo "anybadge path is not executable: $candidate" >&2
@@ -462,7 +464,7 @@ _resolve_anybadge_launcher() {
 
 _run_anybadge() {
     local percent="$1" output_file="$2" anybadge_bin="$3"
-    if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ]; then
+    if [[ -n "${SUDO_USER:-}" ]] && [[ "$(id -u)" -eq 0 ]]; then
         sudo -u "$SUDO_USER" -H -- "$anybadge_bin" --overwrite --label "coverage" \
             --value "$percent" --suffix "%" --file "$output_file" \
             50=red 75=orange 90=green >/dev/null
@@ -507,7 +509,7 @@ update_local_coverage_badge() {
 }
 
 _print_host_mode_hint() {
-    if [ "$MODE" = "lints-only" ]; then
+    if [[ "$MODE" = "lints-only" ]]; then
         echo "Run lints in Docker with: ./scripts/lint-in-docker.sh" >&2
         echo "  (or: ASUS_LINT_WAVE=cheap|heavy ./scripts/lint-in-docker.sh)" >&2
         return 0

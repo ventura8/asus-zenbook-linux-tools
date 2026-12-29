@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "asus-zenbook-linux-tools"
-version = "1.1.1"
+version = "1.1.2"
 description = "ASUS ZenBook Linux support tools"
 authors = ["Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com>"]
 package-mode = false
@@ -14,7 +14,7 @@ sentry-sdk = "==3.1.0"
 [tool.poetry.group.dev.dependencies]
 PyYAML = "==6.0.5"
 anybadge = "==1.18.0"
-coverage = "==7.18.0"
+coverage = "==7.18.1"
 pylint = "==4.2.1"
 pytest = "==9.2.0"
 pytest-timeout = "==2.4.0"

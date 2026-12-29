@@ -44,7 +44,7 @@ class SettingsTestCase(unittest.TestCase):
             self.now += 2
             self.core.tick()
 
-    def saved(self):
+    def _saved(self):
         """What a restart would load."""
         return store_module.SettingsStore().load()
 
@@ -78,7 +78,7 @@ class TestFanModes(SettingsTestCase):
         self.core.set_fan_curve(True, CURVE)
         self.core.set_fan_mode("performance")
         self.assertFalse(self.core.state()["curve_enabled"])
-        self.assertFalse(self.saved().curve_enabled)
+        self.assertFalse(self._saved().curve_enabled)
         self.assertFalse(follower.curve_marker().exists())
 
 
@@ -111,7 +111,7 @@ class TestFanCurve(SettingsTestCase):
         self.tick()
         self.assertEqual(self._fan(), (1, 2))
         self.assertFalse(self.core.state()["curve_enabled"])
-        self.assertFalse(self.saved().curve_enabled)
+        self.assertFalse(self._saved().curve_enabled)
         self.assertFalse(self.core.needs_ticks)
 
     def test_lost_sensor_hands_the_fan_back_until_it_returns(self):
@@ -134,7 +134,7 @@ class TestFanCurve(SettingsTestCase):
         with self.assertLogs("asus_settings_follower", "WARNING"):
             self.core.resume()
         self.assertFalse(self.core.state()["curve_enabled"])
-        self.assertFalse(self.saved().curve_enabled)
+        self.assertFalse(self._saved().curve_enabled)
 
     def test_stop_and_sleep_release_the_fan_and_resume_restarts(self):
         """The firmware is in charge whenever the service is not."""
@@ -175,7 +175,7 @@ class TestFanCurve(SettingsTestCase):
         self.laptop.remove(nodes.FAN_OVERRIDE)
         with self.assertRaises(core_module.InvalidRequest):
             self.core.set_fan_curve(True, CURVE)
-        self.assertEqual(self.saved().curve, CURVE)
+        self.assertEqual(self._saved().curve, CURVE)
 
     def test_idle_follower_ignores_ticks(self):
         """Nothing is driven once the curve is off."""
@@ -278,7 +278,7 @@ class TestLights(SettingsTestCase):
         self.assertEqual(self.core.state()["keyboard"], 1)
         self.core.keyboard.wake()
         self.assertEqual(self.laptop.number(nodes.KEYBOARD), 1)
-        self.assertEqual(self.saved().keyboard_timeout, 30)
+        self.assertEqual(self._saved().keyboard_timeout, 30)
 
     def test_choice_made_while_dark_wins(self):
         """Neither a chosen level nor a firmware change is overwritten."""

@@ -4,6 +4,7 @@
 [![OS: Linux](https://img.shields.io/badge/OS-Linux%20Multi--DE-orange.svg)](https://www.kernel.org/)
 [![Python: 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
 [![Shell: Bash](https://img.shields.io/badge/Shell-Bash-4EAA25.svg)](https://www.gnu.org/software/bash/)
+[![Downloads](https://img.shields.io/github/downloads/ventura8/asus-zenbook-linux-tools/total?label=Downloads)](https://github.com/ventura8/asus-zenbook-linux-tools/releases)
 [![Coverage](assets/coverage.svg)](assets/coverage.svg)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=asus-zenbook-linux-tools&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=asus-zenbook-linux-tools)
 
@@ -76,7 +77,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.1.1 && cd "$(mktemp -d)" &&
+TAG=v1.1.2 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&

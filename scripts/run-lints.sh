@@ -322,7 +322,7 @@ step_markdownlint() {
             echo "$MARKDOWNLINT_PASSED_MSG"
             return
         fi
-        npx -y markdownlint-cli@0.49.1 "${MD_FILES[@]}"
+        npx -y markdownlint-cli@0.50.1 "${MD_FILES[@]}"
         echo "$MARKDOWNLINT_PASSED_MSG"
     else
         echo "  ✗ markdownlint / npx not installed." >&2

@@ -55,7 +55,7 @@ _release_docker_rm() {
     docker run --rm \
         -v "${repo_root}:/workspace:Z" \
         -w /workspace \
-        alpine:3.20 \
+        alpine:3.25 \
         sh -c 'rm -rf -- "$@"' _ "${rel_paths[@]}"
 }
 
@@ -75,7 +75,7 @@ _release_wipe_dir_contents() {
     docker run --rm \
         -v "${repo_root}:/workspace:Z" \
         -w /workspace \
-        alpine:3.20 \
+        alpine:3.25 \
         sh -c 'rel="$1"; uid="$2"; gid="$3"; rm -rf "/workspace/${rel}" && mkdir -p "/workspace/${rel}" && chown "${uid}:${gid}" "/workspace/${rel}"' \
         _ "$rel" "$host_uid" "$host_gid"
 }
@@ -85,7 +85,7 @@ _release_docker_rm_rpm_build_trees() {
     docker run --rm \
         -v "${repo_root}:/workspace:Z" \
         -w /workspace \
-        alpine:3.20 \
+        alpine:3.25 \
         sh -c 'rm -rf /workspace/.rpm-build /workspace/.rpm-build-*'
     return $?
 }

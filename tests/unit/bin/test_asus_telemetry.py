@@ -155,8 +155,10 @@ class TelemetryContractsTests(unittest.TestCase):
             def fail(failure=error):
                 raise failure
 
-            with patch.object(telemetry, "load_settings", return_value=Settings("hotkey", "1.0.13")), self.assertRaises(type(error)):
-                telemetry.observed_daemon("hotkey")(fail)()
+            daemon = telemetry.observed_daemon("hotkey")(fail)
+            settings = patch.object(telemetry, "load_settings", return_value=Settings("hotkey", "1.0.13"))
+            with settings, self.assertRaises(type(error)):
+                daemon()
             self.assertIs(threading.excepthook, original)
         with patch.object(telemetry, "load_settings", return_value=Settings("hotkey", "1.0.13")):
             self.assertEqual(telemetry.observed_daemon("hotkey")(lambda: 9)(), 9)

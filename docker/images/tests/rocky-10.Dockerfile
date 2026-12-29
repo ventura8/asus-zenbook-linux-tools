@@ -2,8 +2,8 @@
 FROM rockylinux/rockylinux:10@sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG KCOV_VERSION=v43
-ARG KCOV_SHA256=4cbba86af11f72de0c7514e09d59c7927ed25df7cebdad087f6d3623213b95bf
+ARG KCOV_VERSION=v44
+ARG KCOV_SHA256=b3842b5d918699e2ce428be4c8e8232dc4083e2b28a16bf3ecb1d226e25fdb85
 
 # Rocky 10: no ydotool/alsa-tools/xdotool/python3-evdev RPMs in base+EPEL (same as Alma 10).
 # Poetry installs evdev; PyGObject via pip against 3.13.
@@ -34,9 +34,9 @@ RUN chmod +x /tmp/el10-kcov-libcurl.sh \
         sqlite-3.46.1 \
         sqlite-devel-3.46.1 \
         zlib-ng-compat-devel-2.2.3 \
-        openssl-devel-3.5.9 \
+        openssl-devel-3.5.10 \
         which-2.21 \
-        git-2.52.0 \
+        git-2.52.1 \
         dbus-daemon-1.14.10 \
         dbus-devel-1.14.10 \
         pkgconf-pkg-config-2.1.0 \

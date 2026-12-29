@@ -23,18 +23,20 @@ _lxqt_section_id_matches_key() {
     esac
 }
 
+_lxqt_matching_header() {
+    local line="$1" key="$2" hdr
+    [[ "$line" == \[*\] ]] || return 1
+    hdr=$(_lxqt_hdr_from_line "$line")
+    _lxqt_section_id_matches_key "$hdr" "$key" || return 1
+    printf '%s\n' "$hdr"
+    return 0
+}
+
 _lxqt_find_section_for_key() {
-    local conf="$1" key="$2" line hdr
-    [ -f "$conf" ] || return 1
-    while IFS= read -r line || [ -n "$line" ]; do
-        case "$line" in
-            \[*\])
-                hdr=$(_lxqt_hdr_from_line "$line")
-                _lxqt_section_id_matches_key "$hdr" "$key" || continue
-                printf '%s\n' "$hdr"
-                return 0
-                ;;
-        esac
+    local conf="$1" key="$2" line
+    [[ -f "$conf" ]] || return 1
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        _lxqt_matching_header "$line" "$key" && return 0
     done < "$conf"
     return 1
 }
@@ -42,24 +44,29 @@ _lxqt_find_section_for_key() {
 _lxqt_bump_max_file() {
     local max_file="$1" id="$2" cur
     [[ "$id" =~ ^[0-9]+$ ]] || return 0
+    # Arithmetic would read a leading zero as octal.
+    id="${id#"${id%%[!0]*}"}"
+    id="${id:-0}"
     cur=$(cat "$max_file" 2>/dev/null || echo 0)
-    [ "$id" -gt "$cur" ] || return 0
+    [[ "$id" -gt "$cur" ]] || return 0
     printf '%s\n' "$id" > "$max_file"
 }
 
+_lxqt_bump_max_from_line() {
+    local max_file="$1" line="$2" hdr
+    [[ "$line" == \[*\] ]] || return 0
+    hdr=$(_lxqt_hdr_from_line "$line")
+    _lxqt_bump_max_file "$max_file" "${hdr##*.}"
+    return $?
+}
+
 _lxqt_max_section_id() {
-    local conf="$1" line hdr id max_file
+    local conf="$1" line max_file
     max_file=$(mktemp) || return 1
     printf '0\n' > "$max_file"
-    if [ -f "$conf" ]; then
-        while IFS= read -r line || [ -n "$line" ]; do
-            case "$line" in
-                \[*\])
-                    hdr=$(_lxqt_hdr_from_line "$line")
-                    id="${hdr##*.}"
-                    _lxqt_bump_max_file "$max_file" "$id"
-                    ;;
-            esac
+    if [[ -f "$conf" ]]; then
+        while IFS= read -r line || [[ -n "$line" ]]; do
+            _lxqt_bump_max_from_line "$max_file" "$line"
         done < "$conf"
     fi
     cat "$max_file"
@@ -68,13 +75,13 @@ _lxqt_max_section_id() {
 
 _lxqt_extract_section() {
     local conf="$1" section_id="$2"
-    [ -f "$conf" ] || return 1
+    [[ -f "$conf" ]] || return 1
     awk -v sid="$section_id" 'BEGIN { found=0 } /^\[/ { h=$0; sub(/^\[/,"",h); sub(/\]$/,"",h); if (found) exit 0; found=(h==sid) } found { print } END { if (!found) exit 1 }' "$conf"
 }
 
 _lxqt_conf_without_section() {
     local conf="$1" section_id="$2"
-    [ -f "$conf" ] || return 0
+    [[ -f "$conf" ]] || return 0
     awk -v sid="$section_id" '/^\[/ { h=$0; sub(/^\[/,"",h); sub(/\]$/,"",h); skip=(h==sid); if (!skip) print; next } !skip { print }' "$conf"
 }
 
@@ -86,8 +93,8 @@ _lxqt_format_section() {
 
 _lxqt_backup_dest_ok() {
     local dest="$1"
-    [ -f "$dest" ] && return 0
-    [ -f "${dest}.absent" ]
+    [[ -f "$dest" ]] && return 0
+    [[ -f "${dest}.absent" ]]
 }
 
 _lxqt_require_one_backup() {
@@ -96,7 +103,7 @@ _lxqt_require_one_backup() {
         echo "  ✗ LXQt configuration failed: backup missing for $backup_name." >&2
         return 1
     }
-    [ -f "${dest}.section" ] || {
+    [[ -f "${dest}.section" ]] || {
         echo "  ✗ LXQt configuration failed: section id missing for $backup_name." >&2
         return 1
     }
@@ -106,7 +113,7 @@ _lxqt_require_backup_files() {
     local config_dir="$1"
     local key backup_name comment exec_cmd
     while IFS='|' read -r key backup_name comment exec_cmd; do
-        [ -n "$backup_name" ] || continue
+        [[ -n "$backup_name" ]] || continue
         _lxqt_require_one_backup "$config_dir/$backup_name" "$backup_name" || return 1
     done < <(_lxqt_shortcut_table)
 }
@@ -124,7 +131,7 @@ _lxqt_backup_one() {
     dest="$config_dir/$backup_name"
     _lxqt_backup_dest_ok "$dest" && return 0
     section_id=$(_lxqt_find_section_for_key "$conf" "$key" || true)
-    [ -n "$section_id" ] || {
+    [[ -n "$section_id" ]] || {
         _lxqt_mark_backup_absent "$dest"
         return $?
     }
@@ -135,7 +142,7 @@ _lxqt_backup_all() {
     local conf="$1" config_dir="$2"
     local key backup_name comment exec_cmd
     while IFS='|' read -r key backup_name comment exec_cmd; do
-        [ -n "$key" ] || continue
+        [[ -n "$key" ]] || continue
         _lxqt_backup_one "$conf" "$config_dir" "$key" "$backup_name" || return 1
     done < <(_lxqt_shortcut_table)
 }
@@ -150,22 +157,22 @@ _lxqt_section_numeric_id() {
 _lxqt_note_section_max_file() {
     local max_file="$1" section_id="$2" num
     num=$(_lxqt_section_numeric_id "$section_id" || true)
-    [ -n "$num" ] || return 0
+    [[ -n "$num" ]] || return 0
     _lxqt_bump_max_file "$max_file" "$num"
 }
 
 _lxqt_reuse_or_read_section_file() {
     local dest="$1" max_file="$2" section_id
-    [ -f "${dest}.section" ] || return 1
+    [[ -f "${dest}.section" ]] || return 1
     section_id=$(cat "${dest}.section" 2>/dev/null) || return 1
-    [ -n "$section_id" ] || return 1
+    [[ -n "$section_id" ]] || return 1
     _lxqt_note_section_max_file "$max_file" "$section_id"
 }
 
 _lxqt_choose_section_id() {
     local conf="$1" key="$2" max_file="$3" section_id cur
     section_id=$(_lxqt_find_section_for_key "$conf" "$key" || true)
-    if [ -z "$section_id" ]; then
+    if [[ -z "$section_id" ]]; then
         cur=$(cat "$max_file")
         section_id="${key}.$((cur + 1))"
         printf '%s\n' "$((cur + 1))" > "$max_file"
@@ -187,7 +194,7 @@ _lxqt_assign_all_section_ids() {
     local conf="$1" config_dir="$2" max_file="$3"
     local key backup_name comment exec_cmd
     while IFS='|' read -r key backup_name comment exec_cmd; do
-        [ -n "$key" ] || continue
+        [[ -n "$key" ]] || continue
         _lxqt_assign_section_id "$conf" "$key" "$config_dir/$backup_name" "$max_file" || return 1
     done < <(_lxqt_shortcut_table)
 }
@@ -206,7 +213,7 @@ _lxqt_prepare_section_ids() {
 
 _lxqt_append_blank_if_nonempty() {
     local path="$1"
-    [ -s "$path" ] || return 0
+    [[ -s "$path" ]] || return 0
     printf '\n'
 }
 
@@ -216,7 +223,7 @@ _lxqt_apply_one_to_file() {
     tmp_body=$(mktemp) || return 1
     _lxqt_conf_without_section "$conf" "$section_id" > "$tmp_body"
     st=$?
-    [ "$st" -eq 0 ] || {
+    [[ "$st" -eq 0 ]] || {
         _lxqt_rm_tmp "$tmp_body"
         return "$st"
     }
@@ -233,13 +240,13 @@ _lxqt_apply_one_to_file() {
 _lxqt_read_section_id_file() {
     local dest="$1" section_id
     section_id=$(cat "${dest}.section" 2>/dev/null) || return 1
-    [ -n "$section_id" ] || return 1
+    [[ -n "$section_id" ]] || return 1
     printf '%s\n' "$section_id"
 }
 
 _lxqt_seed_work_file() {
     local conf="$1" work="$2"
-    [ -f "$conf" ] || {
+    [[ -f "$conf" ]] || {
         : > "$work"
         return $?
     }
@@ -259,7 +266,7 @@ _lxqt_apply_table_to_work() {
     local key backup_name comment exec_cmd next
     next=$(cat "$next_file")
     while IFS='|' read -r key backup_name comment exec_cmd; do
-        [ -n "$key" ] || continue
+        [[ -n "$key" ]] || continue
         _lxqt_apply_row "$work" "$next" "$config_dir/$backup_name" \
             "$comment" "$exec_cmd" || return 1
         next=$(mktemp) || return 1
