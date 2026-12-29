@@ -114,6 +114,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   directory, or they change the real fan.
 - **Launching:** `asus-control-center.sh` starts the window with `systemd-run --user`. `runuser` alone leaves it in
   `asus-hotkey-daemon.service`, where polkit finds no session and answers every change with `.Error.Denied`.
+  Keep its `timeout` well under the daemon's 5 s helper limit, or a stalled user systemd leaves no time for the fallback.
   Check key launches through the key (or a transient system unit): starting the app from a terminal hides this.
 - **Widgets:** a state refresh must go through `show_switch()` and equivalents that write only when the value
   differs. `Gtk.Switch.set_active` ends a running click animation and swallows the user's click. Closing the

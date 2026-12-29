@@ -172,10 +172,11 @@ _zenbook_settings_app_path() {
 _start_in_user_session() {
     # The hotkey daemon is a system service, and polkit refuses changes from a
     # window left in its cgroup. The user's systemd puts it in the session.
+    # The daemon stops this helper after 5 s, so leave time for the fallback.
     local target_user="$1" app="$2"
     shift 2
     _run_as_user "$target_user" env "$@" \
-        timeout 5 systemd-run --user --quiet --collect --slice=app.slice \
+        timeout 2 systemd-run --user --quiet --collect --slice=app.slice \
         --property=Type=exec -- env "$@" "$app" </dev/null >/dev/null 2>&1
     return $?
 }

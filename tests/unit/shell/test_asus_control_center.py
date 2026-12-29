@@ -143,6 +143,14 @@ class TestAsusControlCenterUnit(unittest.TestCase):
         log = self._install_settings_app(0)
         self.assertEqual(self._launches(log, 2), ["start --check", "start "])
 
+    def test_stalled_user_systemd_leaves_time_for_the_fallback(self):
+        """The hotkey daemon stops the helper after five seconds."""
+        self._install_systemd_run("exec sleep 30")
+        log = self._install_settings_app(0)
+        started = time.monotonic()
+        self.assertEqual(self._launches(log, 2), ["start --check", "start "])
+        self.assertLess(time.monotonic() - started, 4.5)
+
     def test_key_starts_the_window_in_the_user_session(self):
         """polkit refuses every change from a window inside the hotkey service."""
         requests = self._install_systemd_run('while [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"')
