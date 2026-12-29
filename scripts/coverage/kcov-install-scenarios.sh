@@ -459,14 +459,16 @@ _run_kcov_screenshot_family_scenarios() {
         _kcov_bind_unix_bus "$tmp/ydotool.sock"
         _soft ln -sf "$tmp/ydotool.sock" "$tmp/bus_root/$uid/.ydotool_socket" 2>/dev/null
         _kcov_expect_run_env "0" "$kcov_root" ss_gnome_keychord PATH="$tmp:$PATH" \
-            RUN_USER_ROOT="$tmp/bus_root" ASUS_DESKTOP_FAMILY=gnome \
+            RUN_USER_ROOT="$tmp/bus_root" STATE_DIR="$tmp/state" ASUS_DESKTOP_FAMILY=gnome \
             YDOTOOL_SOCKET="$tmp/ydotool.sock" \
             DISPLAY=:0 ./bin/asus-screenshot.sh
         rm -f "$tmp/ydotool.sock"
         # Keep a failing ydotool stub so PATH does not fall through to a real one.
         _kcov_make_stub "$tmp/ydotool" "$_KCOV_STUB_BODY_FAIL"
+        # An empty list is replaced, not extended.
+        printf '#!/bin/sh\necho "[]"\n' > "$tmp/gsettings"
         _kcov_expect_run_env "0" "$kcov_root" ss_gnome_xdotool PATH="$tmp:$PATH" \
-            RUN_USER_ROOT="$tmp/bus_root" ASUS_DESKTOP_FAMILY=gnome \
+            RUN_USER_ROOT="$tmp/bus_root" STATE_DIR="$tmp/state-empty" ASUS_DESKTOP_FAMILY=gnome \
             DISPLAY=:0 ./bin/asus-screenshot.sh
         # Already-bound show-screenshot-ui short-circuit.
         printf '#!/bin/sh\necho ["<Super><Shift>s"]\n' > "$tmp/gsettings"
