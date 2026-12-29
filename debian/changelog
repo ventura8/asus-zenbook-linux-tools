@@ -2,6 +2,7 @@ asus-zenbook-linux-tools (1.1.2) resolute; urgency=medium
 
   * Start ZenBook Settings in the user's session when the MyASUS key opens it,
     so polkit accepts its changes.
+  * Fix the open SonarQube findings and update all dependencies.
 
  -- ventura8 <alexandrescu.sergiu@gmail.com>  Tue, 29 Dec 2026 10:55:37 +0200
 

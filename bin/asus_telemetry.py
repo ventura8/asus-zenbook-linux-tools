@@ -34,8 +34,11 @@ _SETTINGS_FEATURES = {
     "screenpad-level",
 }
 _FEATURES = _HELPER_FEATURES | _SETTINGS_FEATURES
-_EVENTS = {"app.started", "app.stopped", "helper.completed", "runtime.warning", "daemon.failed", "thread.failed", "verification.failed"}
-_ERRORS = {"runtime.warning", "daemon.failed", "thread.failed", "verification.failed"}
+_RUNTIME_WARNING = "runtime.warning"
+_DAEMON_FAILED = "daemon.failed"
+_THREAD_FAILED = "thread.failed"
+_ERRORS = {_RUNTIME_WARNING, _DAEMON_FAILED, _THREAD_FAILED, "verification.failed"}
+_EVENTS = _ERRORS | {"app.started", "app.stopped", "helper.completed"}
 _OUTCOMES = {"success", "failed", "timeout", "unavailable", "cancelled"}
 
 
@@ -110,8 +113,8 @@ class Telemetry(logging.Handler):
         if not record.name.startswith("asus_") or record.name.startswith("asus_telemetry"):
             return
         error = record.exc_info[1] if record.exc_info else None
-        self.failure("runtime.warning", error, record)
-        self.event("runtime.warning", outcome="failed")
+        self.failure(_RUNTIME_WARNING, error, record)
+        self.event(_RUNTIME_WARNING, outcome="failed")
 
     def close(self):
         """Flush each independent destination with a bounded shutdown wait."""
@@ -202,7 +205,7 @@ def run_observed(reporter, function, args, kwargs):
     logging.getLogger().addHandler(reporter)
 
     def thread_failed(arguments):
-        reporter.failure("thread.failed", arguments.exc_value)
+        reporter.failure(_THREAD_FAILED, arguments.exc_value)
         old_hook(arguments)
 
     threading.excepthook = thread_failed
@@ -211,7 +214,7 @@ def run_observed(reporter, function, args, kwargs):
         return function(*args, **kwargs)
     except (Exception, SystemExit) as error:
         if not isinstance(error, SystemExit) or error.code not in (0, None):
-            reporter.failure("daemon.failed", error)
+            reporter.failure(_DAEMON_FAILED, error)
         raise
     finally:
         reporter.event("app.stopped")

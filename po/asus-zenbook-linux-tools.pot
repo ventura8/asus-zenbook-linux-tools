@@ -124,15 +124,15 @@ msgstr ""
 msgid "Battery health"
 msgstr ""
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr ""
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr ""
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr ""
 

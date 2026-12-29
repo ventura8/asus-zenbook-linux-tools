@@ -24,9 +24,9 @@ _flatpak_run_as_builder_user() {
 }
 
 _flatpak_has_runtime() {
-    _flatpak_run_as_builder_user flatpak --user info org.freedesktop.Platform//24.08 \
+    _flatpak_run_as_builder_user flatpak --user info org.freedesktop.Platform//26.08 \
         >/dev/null 2>&1 \
-        && _flatpak_run_as_builder_user flatpak --user info org.freedesktop.Sdk//24.08 \
+        && _flatpak_run_as_builder_user flatpak --user info org.freedesktop.Sdk//26.08 \
             >/dev/null 2>&1
 }
 
@@ -57,7 +57,7 @@ _flatpak_wipe_staging() {
         docker run --rm \
             -v "${REPO_ROOT}:/workspace:Z" \
             -w /workspace \
-            alpine:3.20 \
+            alpine:3.25 \
             sh -c 'rm -rf /workspace/.flatpak-builder \
                 /workspace/packaging/flatpak/builddir \
                 /workspace/packaging/flatpak/repo'
@@ -86,8 +86,8 @@ fi
 if ! _flatpak_has_runtime; then
     _ensure_flathub_remote
     _flatpak_run_as_builder_user flatpak --user install -y flathub \
-        org.freedesktop.Platform//24.08 \
-        org.freedesktop.Sdk//24.08
+        org.freedesktop.Platform//26.08 \
+        org.freedesktop.Sdk//26.08
 fi
 
 _flatpak_wipe_staging

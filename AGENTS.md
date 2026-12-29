@@ -719,7 +719,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   geo/fastly.mirror.pkgbuild.com) before `-Syu`. Dockerfiles may keep
   empty-ARG no-op bake paths for local experiments; CI/matrix never pass a
   non-empty build-arg.
-  Rocky/Alma/RHEL 10 XFCE builds pinned `xfconf` 4.18.1 from
+  Rocky/Alma/RHEL 10 XFCE builds pinned `xfconf` 4.18.3 from
   source at runtime (EPEL has `libxfce4util` but not `xfconf`; use image
   `curl`/`curl-minimal` already on PATH — do not `dnf install curl`, which conflicts
   with `curl-minimal`).
@@ -963,7 +963,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   `.coverage-percent.<slug>` from `REPORT_DISTRO_SLUG` so bind-mounted coverage artifacts do not race.
   Local `--full` badge updates resolve `anybadge` from PATH, `.venv/bin/anybadge`,
   the invoker's `~/.local/bin` under sudo, or poetry; create `.venv` with
-  `anybadge==1.16.0` when poetry is unavailable on the host. Badge percents must match
+  `anybadge==1.18.0` when poetry is unavailable on the host. Badge percents must match
   `^[0-9]+([.][0-9]+)?$` (decimals allowed). Badge write failures
   warn and continue (`return 0`); do not fail the pipeline solely on badge I/O.
   Pure Debian (`ID=debian`) does not package `ydotool`; the installer skips it

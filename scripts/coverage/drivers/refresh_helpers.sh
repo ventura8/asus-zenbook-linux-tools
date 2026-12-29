@@ -70,6 +70,7 @@ _run_settings_app_paths() {
     _soft_expect 0 deploy_settings_app "$REPO_ROOT"
     KCOV_FAIL=restart _soft_expect 1 deploy_settings_app "$REPO_ROOT"
     _soft_expect 0 _asus_remove_settings_files failed
+    _soft_expect 0 test "$failed" = 0
     # Without a staged root the bus is asked to read the new policy (stubbed here).
     PREFIX="" _soft_expect 0 _asus_reload_dbus_config
 }

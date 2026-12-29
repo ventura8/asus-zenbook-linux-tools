@@ -1,4 +1,4 @@
-FROM opensuse/leap:16.0@sha256:952857883a24c24a64c8bc67d7d1a8f9d4800ad4fbe075fc4566ff9af706cb8b
+FROM opensuse/leap:16.0@sha256:3e90b7ebaa1b6e6dd3334a3a1b73cf4b5dfcc9c37aabd1a90002e9a4f140edb6
 
 # Leap lacks ydotool (unlike Tumbleweed); xdotool covers Display Toggle OSD fallback.
 RUN zypper --non-interactive refresh \

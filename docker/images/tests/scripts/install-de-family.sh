@@ -17,9 +17,9 @@ case "$FAMILY" in
 esac
 
 # EL10 EPEL ships libxfce4util 4.18.x but not xfconf — build matching upstream.
-_XFCONF_VERSION="4.18.1"
+_XFCONF_VERSION="4.18.3"
 _XFCONF_TARBALL_URL="https://archive.xfce.org/src/xfce/xfconf/4.18/xfconf-${_XFCONF_VERSION}.tar.bz2"
-_XFCONF_TARBALL_SHA256="d9714751bbcfdc5a59340da6ef8ddfc0807221587b962d907f97dc0a8a002257"
+_XFCONF_TARBALL_SHA256="c56cc69056f6947b2c60b165ec1e4c2b0acf26a778da5f86c89ffce24d5ebd98"
 
 declare -A APT_FAMILY_PACKAGES=(
     [gnome]="dconf-cli gsettings-desktop-schemas"

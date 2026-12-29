@@ -56,7 +56,8 @@ class TestSettingsStore(unittest.TestCase):
     def test_failed_save_keeps_the_old_file_and_leaves_no_litter(self):
         """A full disk must not damage what is already saved."""
         self.store.save(store_module.SavedSettings(battery_limit=60))
+        changed = store_module.SavedSettings(battery_limit=80)
         with patch.object(os, "replace", side_effect=OSError("disk full")), self.assertRaises(OSError):
-            self.store.save(store_module.SavedSettings(battery_limit=80))
+            self.store.save(changed)
         self.assertEqual(self.store.load().battery_limit, 60)
         self.assertEqual([path.name for path in self.root.iterdir()], ["settings.json"])

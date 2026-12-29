@@ -136,9 +136,9 @@ _run_kcov_fan_scenarios() {
     local tmp mode
     # Force sysfs path: host powerprofilesctl would otherwise succeed with no node.
     # Never touch the fan override of the computer running the scenarios.
-    local -x SYS_CLASS_ROOT="/tmp/asus-fan-missing-$$/class"
+    local class_root="/tmp/asus-fan-missing-$$/class"
     _kcov_expect_run_env "1" "$kcov_root" fan_no_node \
-        ASUS_FAN_USE_PPD=0 SYS_PLATFORM_ROOT="/tmp/asus-fan-missing-$$" \
+        ASUS_FAN_USE_PPD=0 SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="/tmp/asus-fan-missing-$$" \
         ./bin/asus-fan-toggle.sh
     for mode in 0 1 2; do
         (
@@ -146,7 +146,7 @@ _run_kcov_fan_scenarios() {
             trap _kcov_rm_scenario_tmp EXIT
             echo "$mode" > "$tmp/f"; chmod 666 "$tmp/f"
             _kcov_expect_run_env "0" "$kcov_root" "fan_mode_$mode" \
-                SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" ASUS_FAN_USE_PPD=0 \
+                SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" ASUS_FAN_USE_PPD=0 \
                 ./bin/asus-fan-toggle.sh
         )
     done
@@ -157,7 +157,7 @@ _run_kcov_fan_scenarios() {
         printf 'balanced\n' > "$tmp/ppd"
         _make_fake_powerprofilesctl "$tmp/bin" "$tmp/ppd"
         _kcov_expect_run_env "0" "$kcov_root" fan_ppd_balanced \
-            PATH="$tmp/bin:$PATH" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            PATH="$tmp/bin:$PATH" SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=1 ./bin/asus-fan-toggle.sh
     )
     (
@@ -167,7 +167,7 @@ _run_kcov_fan_scenarios() {
         printf 'performance\n' > "$tmp/ppd"
         _make_fake_powerprofilesctl "$tmp/bin" "$tmp/ppd"
         _kcov_expect_run_env "0" "$kcov_root" fan_ppd_performance \
-            PATH="$tmp/bin:$PATH" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            PATH="$tmp/bin:$PATH" SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=1 ./bin/asus-fan-toggle.sh
     )
     (
@@ -177,7 +177,7 @@ _run_kcov_fan_scenarios() {
         printf 'power-saver\n' > "$tmp/ppd"
         _make_fake_powerprofilesctl "$tmp/bin" "$tmp/ppd"
         _kcov_expect_run_env "0" "$kcov_root" fan_ppd_power_saver \
-            PATH="$tmp/bin:$PATH" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            PATH="$tmp/bin:$PATH" SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=1 ./bin/asus-fan-toggle.sh
     )
     (
@@ -187,7 +187,7 @@ _run_kcov_fan_scenarios() {
         printf 'balanced\n' > "$tmp/ppd"
         _make_fake_powerprofilesctl "$tmp/bin" "$tmp/ppd" fail
         _kcov_expect_run_env "0" "$kcov_root" fan_ppd_set_fallback \
-            PATH="$tmp/bin:$PATH" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            PATH="$tmp/bin:$PATH" SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=1 ./bin/asus-fan-toggle.sh
     )
     (
@@ -197,7 +197,7 @@ _run_kcov_fan_scenarios() {
         printf 'weird-profile\n' > "$tmp/ppd"
         _make_fake_powerprofilesctl "$tmp/bin" "$tmp/ppd"
         _kcov_expect_run_env "0" "$kcov_root" fan_ppd_unrecognized \
-            PATH="$tmp/bin:$PATH" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            PATH="$tmp/bin:$PATH" SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=1 ./bin/asus-fan-toggle.sh
     )
     (
@@ -205,14 +205,14 @@ _run_kcov_fan_scenarios() {
         trap _kcov_rm_scenario_tmp EXIT
         echo 0 > "$tmp/f"; chmod 666 "$tmp/f"
         _kcov_expect_run_env "0" "$kcov_root" fan_ppd_disabled \
-            SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=0 ./bin/asus-fan-toggle.sh
         _kcov_expect_run_env "1" "$kcov_root" fan_ppd_invalid \
-            SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
+            SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp" ASUS_FAN_NODE="$tmp/f" \
             ASUS_FAN_USE_PPD=2 ./bin/asus-fan-toggle.sh
         # Outside override is ignored; empty platform tree → no node (sysfs-only).
         _kcov_expect_run_env "1" "$kcov_root" fan_node_outside_warn \
-            SYS_PLATFORM_ROOT="$tmp/empty-platform" ASUS_FAN_NODE="/etc/hostname" \
+            SYS_CLASS_ROOT="$class_root" SYS_PLATFORM_ROOT="$tmp/empty-platform" ASUS_FAN_NODE="/etc/hostname" \
             ASUS_FAN_USE_PPD=0 ./bin/asus-fan-toggle.sh
     )
     _kcov_expect_run_env "0" "$kcov_root" fan_helpers \
