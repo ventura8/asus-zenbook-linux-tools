@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d mung tampilan njaba"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Wates sing luwih endhek njaga baterei tetep sèhat luwih suwé."
@@ -72,17 +72,17 @@ msgstr ""
 "Nambahake lerampung keyboard Display Toggle, MyASUS Settings, lan Share "
 "kanggo GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, utawa MATE."
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "Sawisé 1 menit"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "Sawisé 30 detik"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "Sawisé 5 menit"
@@ -105,7 +105,7 @@ msgstr "Ing 95 °C kipas tansah mlaku kanthi kacepetan kebak."
 msgid "Available components:"
 msgstr "Komponen sing kasedhiya:"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "Lampu mburi"
@@ -114,34 +114,34 @@ msgstr "Lampu mburi"
 msgid "Balanced"
 msgstr "Imbang"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "Baterei"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "Kasèhatan baterei"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "Kamera dipateni"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "Kamera diaktifake"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "Privasi kamera"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Siklus ngisi daya: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "Wates ngisi daya"
@@ -150,7 +150,7 @@ msgstr "Wates ngisi daya"
 msgid "Choose components"
 msgstr "Pilih komponen"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Pilih pendinginan miturut suhu prosesor"
@@ -193,7 +193,7 @@ msgstr "Konfigurasi trabasan MATE kanggo %s..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konfigurasi trabasan XFCE kanggo %s..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "Pendinginan"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "Tata letak tampilan saiki"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "Kurva khusus"
@@ -218,7 +218,7 @@ msgstr "Mode tampilan"
 msgid "Displays, sound, network and everything else"
 msgstr "Layar, swara, jaringan lan liya-liyané"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "Owah kurva"
@@ -231,7 +231,7 @@ msgstr "Ketik nomer utawa jeneng komponen, dipisahake karo koma."
 msgid "Fan profile"
 msgstr "Profil penggemar"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "Kacepetan kipas"
@@ -241,7 +241,7 @@ msgstr "Kacepetan kipas"
 msgid "Full speed"
 msgstr "Kacepetan kebak"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "Isi kebak sapisan"
@@ -258,7 +258,7 @@ msgstr "Trabasan GNOME dikonfigurasi."
 msgid "Hardware features for your Linux desktop"
 msgstr "Fitur hardware kanggo desktop Linux sampeyan"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "Dhuwur"
@@ -279,7 +279,7 @@ msgstr "Instalasi dibatalake dening pangguna."
 msgid "Installation complete."
 msgstr "Instalasi rampung."
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "Komponen sing dipasang wis dianyari."
 
@@ -325,7 +325,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Trabasan KDE Plasma dikonfigurasi."
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "Papan ketik"
@@ -334,7 +334,12 @@ msgstr "Papan ketik"
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys diatur."
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "Beban: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "Endhek"
@@ -352,17 +357,22 @@ msgstr "Tampilan utama"
 msgid "Main display only"
 msgstr "Mung tampilan utama"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "Sedheng"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "Memori: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Modus: %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "Ora tau"
@@ -405,7 +415,7 @@ msgstr ""
 "Pencet Enter kanggo nginstal kabeh komponen sing disaranake, utawa tulis "
 "'all' utawa 'none'."
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "Suhu prosesor"
@@ -424,7 +434,7 @@ msgstr "Sepi (Senyap)"
 msgid "Reset"
 msgstr "Balèkaké setelan awal"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Bali menyang wates nalika kebak utawa sawisé 24 jam."
@@ -487,7 +497,7 @@ msgstr "Diwiwiti ing (°C)"
 msgid "System Settings"
 msgstr "Setelan Sistem"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "Setelan Sistem ora bisa dibukak."
@@ -501,7 +511,7 @@ msgstr "Mode pilihan teks."
 msgid "The ASUS settings service is not running."
 msgstr "Layanan setelan ASUS ora mlaku."
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "Owah-owahan ora bisa ditrapaké."
@@ -527,10 +537,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener diinstal lan aktif."
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Pateni nalika ora ngetik"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "Dipateni kanggo ngirit daya"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "Nggunakake sensor suhu prosesor"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -551,7 +571,7 @@ msgstr "Kenapa dialog iki?"
 msgid "XFCE shortcuts configured."
 msgstr "Trabasan XFCE dikonfigurasi."
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "Setelan ZenBook wis dipasang."
 

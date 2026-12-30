@@ -4,6 +4,7 @@ from collections.abc import Callable
 
 from asus_i18n import gettext_message, pgettext_message
 from asus_settings_gtk import Adw, GLib, Gtk
+from asus_settings_reading_rows import ReadingRows
 from asus_settings_widgets import ChoiceButtons, DropDownRow, SwitchRow, choice_row, level_name
 
 Change = Callable[[str, GLib.Variant], None]
@@ -32,6 +33,7 @@ class CoolingGroup(Adw.PreferencesGroup):
         self._curve: dict[str, int] = {}
         self._temperature = self._reading()
         self._speed = self._reading()
+        self._details = ReadingRows()
         self.modes = ChoiceButtons(self._on_mode)
         self.curve_row = SwitchRow(
             gettext_message("Custom curve"),
@@ -45,16 +47,19 @@ class CoolingGroup(Adw.PreferencesGroup):
         self._add_rows()
 
     def _add_rows(self) -> None:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_top=18, margin_bottom=12)
-        box.set_margin_start(12)
-        box.set_margin_end(12)
         readings = Gtk.Box(homogeneous=True)
         readings.append(self._labelled(self._temperature, gettext_message("Processor temperature")))
         readings.append(self._labelled(self._speed, gettext_message("Fan speed")))
-        box.append(readings)
-        box.append(self.modes)
-        self.add(Adw.PreferencesRow(child=box, activatable=False, focusable=False))
+        self._add_padded(readings, 18)
+        self._details.add_to(self)
+        self._add_padded(self.modes, 12)
         self.add(self.curve_row)
+
+    def _add_padded(self, child: Gtk.Widget, vertical: int) -> None:
+        box = Gtk.Box(margin_top=vertical, margin_bottom=vertical, margin_start=12, margin_end=12)
+        child.set_hexpand(True)
+        box.append(child)
+        self.add(Adw.PreferencesRow(child=box, activatable=False, focusable=False))
 
     @staticmethod
     def _reading() -> Gtk.Label:
@@ -74,6 +79,7 @@ class CoolingGroup(Adw.PreferencesGroup):
         for mode in [mode for mode in available if mode not in self.modes.values]:
             self.modes.add(mode, level_name(mode), MODE_ICONS[mode])
         self._show_readings(state.get("temperature"), state.get("fan_rpm"))
+        self._details.show_state(state)
         self._curve = state["curve"]
         self.modes.select(None if state["curve_enabled"] else state.get("fan_mode"))
         self.curve_row.show_active(state["curve_enabled"])

@@ -33,7 +33,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d බාහිර සංදර්ශකය පමණි"
 msgstr[1] "%d බාහිර සංදර්ශක පමණි"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "අඩු සීමාවක් බැටරිය වැඩි කාලයක් හොඳ තත්ත්වයෙන් තබා ගනී."
@@ -75,17 +75,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon හෝ MATE සඳහා Display Toggle, MyASUS "
 "Settings සහ Share යතුරුපුවරු කෙටිමං එකතු කරයි."
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "මිනිත්තු 1කට පසු"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "තත්පර 30කට පසු"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "මිනිත්තු 5කට පසු"
@@ -108,7 +108,7 @@ msgstr "95 °C දී විදුලි පංකාව සැමවිටම �
 msgid "Available components:"
 msgstr "පවතින සංරචක:"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "පසු ආලෝකය"
@@ -117,34 +117,34 @@ msgstr "පසු ආලෝකය"
 msgid "Balanced"
 msgstr "සමබරයි"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "බැටරිය"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "බැටරියේ සෞඛ්‍යය"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "කැමරාව අබල කර ඇත"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "කැමරාව සබල කර ඇත"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "කැමරා පෞද්ගලිකත්වය"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "ආරෝපණ චක්‍ර: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "ආරෝපණ සීමාව"
@@ -153,7 +153,7 @@ msgstr "ආරෝපණ සීමාව"
 msgid "Choose components"
 msgstr "සංරචක තෝරන්න"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "සකසනයේ උෂ්ණත්වය අනුව සිසිලනය තෝරන්න"
@@ -196,7 +196,7 @@ msgstr "%s සඳහා MATE කෙටිමං වින්‍යාස කර�
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s සඳහා XFCE කෙටිමං වින්‍යාස කරන්න..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "සිසිලනය"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "වත්මන් සංදර්ශක පිරිසැලසුම"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "අභිරුචි වක්‍රය"
@@ -221,7 +221,7 @@ msgstr "සංදර්ශක මාදිලිය"
 msgid "Displays, sound, network and everything else"
 msgstr "සංදර්ශක, ශබ්දය, ජාලය සහ අනෙක් සියල්ල"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "වක්‍රය සංස්කරණය කරන්න"
@@ -234,7 +234,7 @@ msgstr "කොමාවෙන් වෙන් කරන ලද සංරචක �
 msgid "Fan profile"
 msgstr "රසික පැතිකඩ"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "පංකා වේගය"
@@ -244,7 +244,7 @@ msgstr "පංකා වේගය"
 msgid "Full speed"
 msgstr "උපරිම වේගය"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "එක් වරක් සම්පූර්ණයෙන් ආරෝපණය කරන්න"
@@ -261,7 +261,7 @@ msgstr "GNOME කෙටිමං වින්‍යාස කර ඇත."
 msgid "Hardware features for your Linux desktop"
 msgstr "ඔබේ ලිනක්ස් ඩෙස්ක්ටොප් සඳහා දෘඪාංග විශේෂාංග"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "ඉහළ"
@@ -282,7 +282,7 @@ msgstr "පරිශීලකයා විසින් ස්ථාපනය අ
 msgid "Installation complete."
 msgstr "ස්ථාපනය සම්පූර්ණයි."
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "ස්ථාපිත සංරචක යාවත්කාලීන කරන ලදී."
 
@@ -326,7 +326,7 @@ msgstr "වලංගු නොවන තේරීම: %s. අංක (1,2,3,4), �
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE ප්ලාස්මා කෙටිමං වින්‍යාස කර ඇත."
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "යතුරුපුවරුව"
@@ -335,7 +335,12 @@ msgstr "යතුරුපුවරුව"
 msgid "LXQt Global Keys configured."
 msgstr "LXQt ගෝලීය යතුරු වින්‍යාස කර ඇත."
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "භාරය: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "අඩු"
@@ -353,17 +358,22 @@ msgstr "ප්රධාන සංදර්ශකය"
 msgid "Main display only"
 msgstr "ප්‍රධාන සංදර්ශකය පමණි"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "මධ්‍යම"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "මතකය: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "මාදිලිය: %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "කිසිදා නැත"
@@ -404,7 +414,7 @@ msgid ""
 msgstr ""
 "නිර්දේශිත සියලු සංරචක ස්ථාපනය කිරීමට Enter ඔබන්න, නැතහොත් 'all' හෝ 'none' ඇතුළත් කරන්න."
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "සකසනයේ උෂ්ණත්වය"
@@ -423,7 +433,7 @@ msgstr "නිහඬ (නිහඬ)"
 msgid "Reset"
 msgstr "යළි සකසන්න"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "පිරුණු විට හෝ පැය 24කට පසු සීමාවට ආපසු යයි."
@@ -483,7 +493,7 @@ msgstr "ආරම්භය (°C)"
 msgid "System Settings"
 msgstr "පද්ධති සැකසුම්"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "පද්ධති සැකසුම් විවෘත කළ නොහැකි විය."
@@ -497,7 +507,7 @@ msgstr "පෙළ තේරීමේ මාදිලිය."
 msgid "The ASUS settings service is not running."
 msgstr "ASUS සැකසුම් සේවාව ක්‍රියාත්මක නොවේ."
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "වෙනස යෙදිය නොහැකි විය."
@@ -523,10 +533,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener ස්ථාපනය කර සක්‍රියයි."
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "යතුරු ලියනය නොකරන විට නිවා දමන්න"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "බලය ඉතිරි කිරීමට ක්‍රියාවිරහිත කර ඇත"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "සකසනයේ උෂ්ණත්ව සංවේදකය භාවිත කරයි"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -546,7 +566,7 @@ msgstr "ඇයි මේ දෙබස?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE කෙටිමං වින්‍යාස කර ඇත."
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "ZenBook සැකසුම් ස්ථාපනය කරන ලදී."
 

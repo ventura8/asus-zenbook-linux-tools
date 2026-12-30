@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr ""
@@ -72,17 +72,17 @@ msgid ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, or MATE."
 msgstr ""
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr ""
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr ""
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr ""
@@ -105,7 +105,7 @@ msgstr ""
 msgid "Available components:"
 msgstr ""
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr ""
@@ -114,12 +114,12 @@ msgstr ""
 msgid "Balanced"
 msgstr ""
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr ""
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr ""
@@ -136,12 +136,12 @@ msgstr ""
 msgid "Camera privacy"
 msgstr ""
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr ""
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr ""
@@ -150,7 +150,7 @@ msgstr ""
 msgid "Choose components"
 msgstr ""
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr ""
@@ -193,7 +193,7 @@ msgstr ""
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr ""
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr ""
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr ""
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr ""
@@ -218,7 +218,7 @@ msgstr ""
 msgid "Displays, sound, network and everything else"
 msgstr ""
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr ""
@@ -231,7 +231,7 @@ msgstr ""
 msgid "Fan profile"
 msgstr ""
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr ""
@@ -241,7 +241,7 @@ msgstr ""
 msgid "Full speed"
 msgstr ""
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr ""
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Hardware features for your Linux desktop"
 msgstr ""
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr ""
@@ -317,7 +317,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr ""
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr ""
@@ -326,7 +326,12 @@ msgstr ""
 msgid "LXQt Global Keys configured."
 msgstr ""
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr ""
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr ""
@@ -344,9 +349,14 @@ msgstr ""
 msgid "Main display only"
 msgstr ""
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
+msgstr ""
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
 msgstr ""
 
 #: bin/asus-fan-toggle.sh:273
@@ -354,7 +364,7 @@ msgstr ""
 msgid "Mode: %s"
 msgstr ""
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr ""
@@ -393,7 +403,7 @@ msgid ""
 "Press Enter to install all recommended components, or enter 'all' or 'none'."
 msgstr ""
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr ""
@@ -412,7 +422,7 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr ""
@@ -507,9 +517,19 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
+msgstr ""
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr ""
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
 msgstr ""
 
 #: lib/install-components.sh:98
@@ -529,6 +549,6 @@ msgstr ""
 msgid "XFCE shortcuts configured."
 msgstr ""
 
-#: lib/install-settings-app.sh:90
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr ""

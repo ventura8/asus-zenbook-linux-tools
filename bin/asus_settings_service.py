@@ -48,6 +48,8 @@ STATE_TYPES = {
     "fan_mode": "s",
     "temperature": "d",
     "fan_rpm": "i",
+    "cpu": "a{sv}",
+    "gpus": "aa{sv}",
     "curve": "a{si}",
     "curve_enabled": "b",
     "battery_limit": "i",
@@ -58,6 +60,18 @@ STATE_TYPES = {
     "keyboard_max": "i",
     "keyboard_timeout": "i",
     "screenpad": "i",
+}
+
+READING_TYPES = {
+    "name": "s",
+    "asleep": "b",
+    "shared_sensor": "b",
+    "temperature": "d",
+    "load": "i",
+    "clock": "i",
+    "power": "d",
+    "memory_used": "i",
+    "memory_total": "i",
 }
 
 # Fixed telemetry names; requested values are never reported.
@@ -74,8 +88,15 @@ FEATURES = {
 
 def state_variant(state: dict[str, object]) -> GLib.Variant:
     """Pack the state dictionary with fixed value types."""
-    packed = {name: GLib.Variant(STATE_TYPES[name], value) for name, value in state.items()}
-    return GLib.Variant("(a{sv})", (packed,))
+    readings = {
+        "cpu": _packed(state["cpu"], READING_TYPES),
+        "gpus": [_packed(gpu, READING_TYPES) for gpu in state["gpus"]],
+    }
+    return GLib.Variant("(a{sv})", (_packed({**state, **readings}, STATE_TYPES),))
+
+
+def _packed(values: dict[str, object], types: dict[str, str]) -> dict[str, GLib.Variant]:
+    return {name: GLib.Variant(types[name], value) for name, value in values.items()}
 
 
 def is_authorized(connection: Gio.DBusConnection, sender: str) -> bool:

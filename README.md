@@ -77,7 +77,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.1.2 && cd "$(mktemp -d)" &&
+TAG=v1.2.0 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -216,6 +216,8 @@ laptop does not have.
 
 * **Cooling:** live temperature and fan speed; Quiet, Balanced, Performance or
   Full speed; or a **custom curve** that switches between them by CPU temperature.
+* **Processor and graphics:** live load, clock, power and memory of the processor
+  and of each graphics card, with the cards' temperatures.
 * **Battery:** charge limit of 60, 80 or 100 %, a one-time full charge that ends
   when full or after 24 hours, battery health and charge cycles.
 * **Keyboard:** backlight level, and when it turns off while you are not typing.

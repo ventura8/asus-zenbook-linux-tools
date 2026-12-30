@@ -140,6 +140,31 @@ class TestMainPage(SettingsWindowTestCase):
         self.laptop.write("class/hwmon/hwmon7/fan1_input", 3100)
         self.screen.wait(lambda: {"61 °C", "3100 RPM"} <= set(self.screen.texts()), "new readings")
 
+    def test_processor_details(self):
+        """Name, clock and memory appear once the laptop reports them."""
+        self.laptop.add_processor()
+        self.screen.wait(lambda: "11th Gen Intel Core i9-11900H" in self.screen.texts(), "the processor")
+        row = self.screen.with_text(self.gtk.Adw.ActionRow, "11th Gen Intel Core i9-11900H")
+        self.assertIn("3000 MHz", row.get_subtitle())
+        self.assertIn("Memory: 11.5 / 31 GB", row.get_subtitle())
+
+    def test_graphics_cards_below_the_processor(self):
+        """Rows appear with live readings, and a sleeping card says so."""
+        self.assertNotIn("Intel UHD Graphics", self.screen.texts())
+        self.laptop.add_graphics_cards()
+        self.screen.wait(lambda: "55 °C" in self.screen.texts(), "the graphics cards")
+        row = self.gtk.Adw.ActionRow
+        nvidia = self.screen.with_text(row, "NVIDIA GeForce RTX 3080")
+        self.assertEqual(nvidia.get_subtitle(), "Load: 7% · 210 MHz · 14.7 W · Memory: 0.5 / 8 GB")
+        intel = self.screen.with_text(row, "Intel UHD Graphics")
+        self.assertIn("Uses the processor's temperature sensor", intel.get_subtitle())
+        heights = [self.screen.point(widget)[1] for widget in (intel, nvidia)]
+        processor = self.screen.with_text(self.gtk.Adw.PreferencesRow, "Processor temperature")
+        self.assertEqual([self.screen.point(processor)[1], *heights], sorted([self.screen.point(processor)[1], *heights]))
+        self.laptop.sleep_nvidia()
+        self.screen.wait(lambda: nvidia.get_subtitle() == "Turned off to save power", "the card to sleep")
+        self.assertIn("–", self.screen.texts())
+
     def test_every_fan_mode(self):
         """Each button changes the firmware and stays selected."""
         for text, node, value in (

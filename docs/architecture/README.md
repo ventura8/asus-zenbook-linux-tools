@@ -249,6 +249,7 @@ flowchart LR
     service -->|allowed?| polkit
     service --> profiles[powerprofilesctl / throttle_thermal_policy]
     service --> sysfs[pwm1_enable, battery limit, keyboard, ScreenPad]
+    service -->|read only| readings["proc, hwmon, drm, RAPL, nvidia-smi"]
     service --> state[settings.json in /var/lib]
 ```
 
@@ -261,6 +262,8 @@ flowchart LR
   samples every 2 s, steps up at once, and steps down after 10 s and 4 °C.
   Full speed is forced at 95 °C. A sensor error, stop or crash (`ExecStopPost`)
   returns the fan to firmware control.
+- Graphics readings run on a worker thread; the main loop waits at most 0.3 s for them,
+  because a stuck driver must not delay the fan curve. A suspended card is never queried.
 - Hardware the laptop lacks is absent from the state, and the window hides it.
 - The window and service modules are listed in `lib/install-settings-app.sh`.
 

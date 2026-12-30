@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d танҳо намоиши беруна"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Маҳдудияти пасттар батареяро муддати дарозтар солим нигоҳ медорад."
@@ -74,17 +74,17 @@ msgstr ""
 "Барои GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ё MATE миёнбурҳои клавиатураи "
 "Display Toggle, MyASUS Settings ва Share илова мекунад."
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "Баъд аз 1 дақиқа"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "Баъд аз 30 сония"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "Баъд аз 5 дақиқа"
@@ -107,7 +107,7 @@ msgstr "Дар 95 °C вентилятор ҳамеша бо суръати пу
 msgid "Available components:"
 msgstr "Компонентҳои дастрас:"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "Равшании пасзамина"
@@ -116,34 +116,34 @@ msgstr "Равшании пасзамина"
 msgid "Balanced"
 msgstr "Мувозинат"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "Батарея"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "Саломатии батарея"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "Камера хомӯш карда шудааст"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "Камера фаъол аст"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "Махфияти камера"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Давраҳои барқгирӣ: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "Маҳдудияти барқгирӣ"
@@ -152,7 +152,7 @@ msgstr "Маҳдудияти барқгирӣ"
 msgid "Choose components"
 msgstr "Компонентҳоро интихоб кунед"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Интихоби хунуккунӣ аз рӯи ҳарорати протсессор"
@@ -195,7 +195,7 @@ msgstr "Миёнабурҳои MATE-ро барои %s танзим кунед..
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Миёнабурҳои XFCE-ро барои %s танзим кунед..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "Хунуккунӣ"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "Тарҳбандии ҳозираи намоиш"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "Хатти каҷи фармоишӣ"
@@ -220,7 +220,7 @@ msgstr "Ҳолати намоиш"
 msgid "Displays, sound, network and everything else"
 msgstr "Дисплейҳо, садо, шабака ва ҳамаи чизҳои дигар"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "Таҳрири хатти каҷ"
@@ -233,7 +233,7 @@ msgstr "Рақамҳо ё номҳои ҷузъҳоро бо вергул ҷуд
 msgid "Fan profile"
 msgstr "Профили мухлисон"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "Суръати вентилятор"
@@ -243,7 +243,7 @@ msgstr "Суръати вентилятор"
 msgid "Full speed"
 msgstr "Суръати пурра"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "Як бор пурра барқ додан"
@@ -260,7 +260,7 @@ msgstr "Миёнабурҳои GNOME танзим карда шудаанд."
 msgid "Hardware features for your Linux desktop"
 msgstr "Хусусиятҳои сахтафзор барои мизи кории Linux"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "Баланд"
@@ -281,7 +281,7 @@ msgstr "Насбкунӣ аз ҷониби корбар бекор карда ш
 msgid "Installation complete."
 msgstr "Насбкунӣ анҷом ёфт."
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "Ҷузъҳои насбшуда навсозӣ шуданд."
 
@@ -329,7 +329,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Миёнабурҳои KDE плазма танзим карда шудаанд."
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "Клавиатура"
@@ -338,7 +338,12 @@ msgstr "Клавиатура"
 msgid "LXQt Global Keys configured."
 msgstr "Калидҳои глобалии LXQt танзим карда шудаанд."
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "Сарборӣ: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "Паст"
@@ -356,17 +361,22 @@ msgstr "Намоиши асосӣ"
 msgid "Main display only"
 msgstr "Танҳо намоиши асосӣ"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "Миёна"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "Хотира: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Режим: %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "Ҳеҷ гоҳ"
@@ -409,7 +419,7 @@ msgstr ""
 "Барои насб кардани ҳамаи қисмҳои тавсияшуда Enter-ро пахш кунед ё 'all' ё "
 "'none' -ро ворид кунед."
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "Ҳарорати протсессор"
@@ -428,7 +438,7 @@ msgstr "Хомӯш (хомуш)"
 msgid "Reset"
 msgstr "Аз нав танзим кардан"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Ҳангоми пур шудан ё баъд аз 24 соат ба маҳдудият бармегардад."
@@ -491,7 +501,7 @@ msgstr "Оғоз дар (°C)"
 msgid "System Settings"
 msgstr "Танзимоти низом"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "Танзимоти низом кушода нашуд."
@@ -505,7 +515,7 @@ msgstr "Ҳолати интихоби матн."
 msgid "The ASUS settings service is not running."
 msgstr "Хидмати танзимоти ASUS кор намекунад."
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "Тағйирот татбиқ карда нашуд."
@@ -531,10 +541,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорӣ шунавандаи имову ишора насб ва фаъол."
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Ҳангоми чоп накардан хомӯш кунед"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "Барои сарфаи барқ хомӯш карда шуд"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "Сенсори ҳарорати протсессорро истифода мебарад"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -555,7 +575,7 @@ msgstr "Чаро ин муколама?"
 msgid "XFCE shortcuts configured."
 msgstr "Миёнабурҳои XFCE танзим карда шудаанд."
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "Танзимоти ZenBook насб карда шуд."
 

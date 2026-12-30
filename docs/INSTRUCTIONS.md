@@ -94,7 +94,7 @@ This runs the interactive component wizard. Reconfigure with
 `.github/workflows/ppa-release.yml` (secrets `GPG_PRIVATE_KEY`,
 `GPG_PASSPHRASE`). The same workflow also builds RPM, Arch, AppImage, Flatpak,
 and Snap artifacts and attaches them to the GitHub Release (native `.deb` plus
-multi-distro packages). Current notes: [v1.1.2](releases/v1.1.2.md).
+multi-distro packages). Current notes: [v1.2.0](releases/v1.2.0.md).
 
 ## GitHub Release native packages
 
@@ -135,7 +135,7 @@ Use native packages for full systemd and udev integration.
 Human README quick-starts stay interactive. For CI or non-TTY automation only:
 
 ```bash
-TAG=v1.1.2
+TAG=v1.2.0
 git clone --depth 1 --branch "$TAG" \
   https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -177,6 +177,11 @@ The service starts at boot, and opening the window starts it if it is stopped. I
 ```bash
 sudo systemctl enable --now asus-settings.service
 ```
+
+Processor and graphics readings come from the kernel. NVIDIA cards need the NVIDIA driver and `nvidia-smi`.
+Intel graphics inside the processor have no temperature sensor of their own, so the window shows the
+processor's. A card the system has turned off to save power is not woken, and an idle NVIDIA or AMD card that
+can turn itself off is read less often, so its values may be up to 20 seconds old.
 
 To return the fan to automatic control without the window:
 

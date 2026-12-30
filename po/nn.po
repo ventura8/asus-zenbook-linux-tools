@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d kun ekstern skjerm"
 msgstr[1] "%d bare eksterne skjermer"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Ei lågare grense held batteriet friskt lenger."
@@ -75,17 +75,17 @@ msgstr ""
 "Legg til snøggtastane Display Toggle, MyASUS Settings og Share for GNOME, "
 "KDE Plasma, XFCE, LXQt, Cinnamon eller MATE."
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "Etter 1 minutt"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "Etter 30 sekund"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "Etter 5 minutt"
@@ -108,7 +108,7 @@ msgstr "Ved 95 °C går vifta alltid på full fart."
 msgid "Available components:"
 msgstr "Tilgjengelige komponenter:"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "Bakgrunnslys"
@@ -117,34 +117,34 @@ msgstr "Bakgrunnslys"
 msgid "Balanced"
 msgstr "Balansert"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "Batteri"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "Batterihelse"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "Kamera deaktivert"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "Kamera aktivert"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "Kameraets personvern"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Ladesyklusar: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "Ladegrense"
@@ -153,7 +153,7 @@ msgstr "Ladegrense"
 msgid "Choose components"
 msgstr "Velg komponenter"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Vel kjøling etter prosessortemperaturen"
@@ -196,7 +196,7 @@ msgstr "Konfigurer MATE-snarveier for %s..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Konfigurer XFCE-snarveier for %s..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "Kjøling"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "Gjeldende skjermoppsett"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "Tilpassa kurve"
@@ -221,7 +221,7 @@ msgstr "Visningsmodus"
 msgid "Displays, sound, network and everything else"
 msgstr "Skjermar, lyd, nettverk og alt anna"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "Rediger kurve"
@@ -234,7 +234,7 @@ msgstr "Skriv inn komponentnumre eller navn, atskilt med komma."
 msgid "Fan profile"
 msgstr "Fan profil"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "Viftefart"
@@ -244,7 +244,7 @@ msgstr "Viftefart"
 msgid "Full speed"
 msgstr "Full fart"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "Lad heilt opp éin gong"
@@ -261,7 +261,7 @@ msgstr "GNOME-snarveier konfigurert."
 msgid "Hardware features for your Linux desktop"
 msgstr "Maskinvarefunksjoner for Linux-skrivebordet"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "Høg"
@@ -282,7 +282,7 @@ msgstr "Installasjon kansellert av bruker."
 msgid "Installation complete."
 msgstr "Installasjonen er fullført."
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "Installerte komponentar er oppdaterte."
 
@@ -329,7 +329,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma-snarveier konfigurert."
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "Tastatur"
@@ -338,7 +338,12 @@ msgstr "Tastatur"
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys konfigurert."
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "Belasting: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "Låg"
@@ -356,17 +361,22 @@ msgstr "Hoveddisplay"
 msgid "Main display only"
 msgstr "Kun hoveddisplay"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "Middels"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "Minne: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Modus: %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "Aldri"
@@ -407,7 +417,7 @@ msgstr ""
 "Trykk Enter for å installere alle tilrådde komponentar, eller skriv 'all' "
 "eller 'none'."
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "Prosessortemperatur"
@@ -426,7 +436,7 @@ msgstr "Stille (stille)"
 msgid "Reset"
 msgstr "Nullstill"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Går tilbake til grensa når batteriet er fullt eller etter 24 timar."
@@ -487,7 +497,7 @@ msgstr "Startar ved (°C)"
 msgid "System Settings"
 msgstr "Systeminnstillingar"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "Klarte ikkje å opna systeminnstillingane."
@@ -501,7 +511,7 @@ msgstr "Tekstvalgmodus."
 msgid "The ASUS settings service is not running."
 msgstr "Tenesta for ASUS-innstillingar køyrer ikkje."
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "Klarte ikkje å ta i bruk endringa."
@@ -527,10 +537,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Berøringsplate Del bevegelseslytter installert og aktiv."
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Slå av når du ikkje skriv"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "Slått av for å spare straum"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "Brukar temperatursensoren til prosessoren"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -550,7 +570,7 @@ msgstr "Hvorfor denne dialogen?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE-snarveier konfigurert."
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "ZenBook-innstillingar er installerte."
 
