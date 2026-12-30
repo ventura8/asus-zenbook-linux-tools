@@ -30,7 +30,7 @@ class TestSettingsStore(unittest.TestCase):
     def test_round_trip(self):
         """Every field comes back as saved."""
         curve = {"quiet": 0, "performance": 70}
-        settings = store_module.SavedSettings(curve, True, 75, 123.5, 60)
+        settings = store_module.SavedSettings(curve, True, 75, 123.5, 60, 45, True)
         self.store.save(settings)
         self.assertEqual(self.store.load(), settings)
 
@@ -52,6 +52,9 @@ class TestSettingsStore(unittest.TestCase):
         bad = {"curve": 1, "battery_limit": True, "full_charge_until": "x", "keyboard_timeout": 7}
         self.store.path.write_text(json.dumps(bad), encoding="utf-8")
         self.assertEqual(self.store.load(), store_module.SavedSettings())
+        for percent in (True, "50", 29, 101):
+            self.store.path.write_text(json.dumps({"fan_percent": percent, "fan_percent_enabled": 1}), encoding="utf-8")
+            self.assertEqual(self.store.load(), store_module.SavedSettings())
 
     def test_failed_save_keeps_the_old_file_and_leaves_no_litter(self):
         """A full disk must not damage what is already saved."""

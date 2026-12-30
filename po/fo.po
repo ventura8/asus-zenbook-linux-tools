@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d bert uttandura skjálvta"
 msgstr[1] "%d bert uttanhýsis skjálvtar"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Eitt lægri mark heldur battaríið í góðum standi longur."
@@ -74,17 +74,17 @@ msgstr ""
 "Leggur Display Toggle-, MyASUS Settings- og Share-flýtivísingar afturat fyri "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ella MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Eftir 1 minutt"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Eftir 30 sekundir"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Eftir 5 minuttir"
@@ -107,7 +107,7 @@ msgstr "Við 95 °C koyrir viftan altíð við fullari ferð."
 msgid "Available components:"
 msgstr "Tøkir komponentir:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Baklýsi"
@@ -116,12 +116,12 @@ msgstr "Baklýsi"
 msgid "Balanced"
 msgstr "Javnað"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Battarí"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Støða á battaríi"
@@ -138,12 +138,12 @@ msgstr "Myndatól virkið"
 msgid "Camera privacy"
 msgstr "Persónligur myndatól"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Løðingarumfør: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Løðingarmark"
@@ -152,7 +152,7 @@ msgstr "Løðingarmark"
 msgid "Choose components"
 msgstr "Vel komponentir"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Vel køling eftir hitanum í viðgeranum"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "Núverandi skjálvta uppseting"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Sergjørd kurva"
@@ -220,7 +220,7 @@ msgstr "Sýnisstilling"
 msgid "Displays, sound, network and everything else"
 msgstr "Skíggjar, ljóð, netverk og alt annað"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Rætta kurvu"
@@ -233,17 +233,27 @@ msgstr "Skriva komponentnummur ella nøvn, skild við komma."
 msgid "Fan profile"
 msgstr "Fjepparaprofilur"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Viftuferð"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Føst viftuferð"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Full ferð"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Full ferð verður nýtt, meðan viðgerin er heitur"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Løð fult eina ferð"
@@ -260,7 +270,7 @@ msgstr "GNOME snarvegir uppsettir."
 msgid "Hardware features for your Linux desktop"
 msgstr "Hardware funktiónir til títt Linux skriviborð"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Høgt"
@@ -325,7 +335,7 @@ msgstr "Ógildugt val: %s. Skriva tøl (1,2,3,4), partanøvn ella all, ella none
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma snarvegir uppsettir."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Knappaborð"
@@ -339,7 +349,7 @@ msgstr "LXQt Alheimslyklar uppsettir."
 msgid "Load: %d%%"
 msgstr "Byrða: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Lágt"
@@ -357,7 +367,7 @@ msgstr "Høvuðsskjálvti"
 msgid "Main display only"
 msgstr "Einans høvuðsskjálvti"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Miðal"
@@ -372,7 +382,7 @@ msgstr "Minni: %s"
 msgid "Mode: %s"
 msgstr "Háttur: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Ongantíð"
@@ -391,7 +401,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Á"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Avrik"
@@ -420,7 +430,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Hiti í viðgera"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Stilt"
@@ -434,7 +444,7 @@ msgstr "Kvirt (Tøgn)"
 msgid "Reset"
 msgstr "Nullstilla"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Fer aftur til marksins, tá ið battaríið er fult, ella eftir 24 tímar."
@@ -538,7 +548,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Deil bendingarlurtari uppsettur og virkin."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Sløkk, tá ið ikki verður skrivað"
@@ -572,7 +582,7 @@ msgstr "Hví hesin dialogurin?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE snarvegir uppsettir."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook-stillingar eru innlagdar."
 

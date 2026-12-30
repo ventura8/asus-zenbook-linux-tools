@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d whakaatu waho anake"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Mā te tepe iti iho ka roa ake te ora pai o te pākahiko."
@@ -73,17 +73,17 @@ msgstr ""
 "Ka tāpiri i ngā pokatata papapātuhi Display Toggle, MyASUS Settings, me "
 "Share mō GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, pe MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "I muri i te 1 meneti"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "I muri i te 30 hēkona"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "I muri i te 5 meneti"
@@ -106,7 +106,7 @@ msgstr "I te 95 °C, ka rere tonu te kōwhiuwhiu i te tere katoa."
 msgid "Available components:"
 msgstr "Wāhanga wātea:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Tūrama muri"
@@ -115,12 +115,12 @@ msgstr "Tūrama muri"
 msgid "Balanced"
 msgstr "Taurite"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Pākahiko"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Hauora pākahiko"
@@ -137,12 +137,12 @@ msgstr "Kua whakahohea te kamera"
 msgid "Camera privacy"
 msgstr "Kaamera tūmataiti"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Hurihanga whakahiko: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Tepe whakahiko"
@@ -151,7 +151,7 @@ msgstr "Tepe whakahiko"
 msgid "Choose components"
 msgstr "Whiriwhiria nga waahanga"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Kōwhiria te whakamātao mā te pāmahana o te pūtukatuka"
@@ -205,7 +205,7 @@ msgid "Current display layout"
 msgstr "Tahora whakaatu o naianei"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Ānau ritenga"
@@ -219,7 +219,7 @@ msgstr "Aratau whakaatu"
 msgid "Displays, sound, network and everything else"
 msgstr "Ngā mata, te oro, te whatunga me ērā atu mea katoa"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Whakatika ānau"
@@ -232,17 +232,27 @@ msgstr "Whakauruhia nga nama waahanga, ingoa ranei, ka wehea e nga piko."
 msgid "Fan profile"
 msgstr "Kōtaha pā"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Tere kōwhiuwhiu"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Tere kōwhiuwhiu pūmau"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Tere katoa"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Ka huri ki te tere katoa i te wā e wera ana te pūtukatuka"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Whakakīia katoatia kia kotahi"
@@ -259,7 +269,7 @@ msgstr "Kua whirihorahia nga pokatata GNOME."
 msgid "Hardware features for your Linux desktop"
 msgstr "Nga waahanga taputapu mo to papamahi Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Teitei"
@@ -329,7 +339,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Kua whirihorahia nga pokatata KDE Plasma."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Papapātuhi"
@@ -343,7 +353,7 @@ msgstr "LXQt Global Keys kua whirihorahia."
 msgid "Load: %d%%"
 msgstr "Utanga: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Iti"
@@ -361,7 +371,7 @@ msgstr "Whakaaturanga matua"
 msgid "Main display only"
 msgstr "Whakaaturanga matua anake"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Waenga"
@@ -376,7 +386,7 @@ msgstr "Pūmahara: %s"
 msgid "Mode: %s"
 msgstr "Aratau: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Kaua rawa"
@@ -395,7 +405,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Kei runga"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Whakatutukinga"
@@ -424,7 +434,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Pāmahana pūtukatuka"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Ngū"
@@ -438,7 +448,7 @@ msgstr "Ata (Wahangu)"
 msgid "Reset"
 msgstr "Tautuhi anō"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Ka hoki ki te tepe ina kī, i muri rānei i te 24 hāora."
@@ -546,7 +556,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Kua whakauruhia te kaiwhakarongo tohu a Touchpad Share me te hohe."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Whakawetohia ina kore e patopato"
@@ -580,7 +590,7 @@ msgstr "He aha tenei korero?"
 msgid "XFCE shortcuts configured."
 msgstr "Kua whirihorahia nga pokatata XFCE."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Kua tāutahia ngā Tautuhinga ZenBook."
 

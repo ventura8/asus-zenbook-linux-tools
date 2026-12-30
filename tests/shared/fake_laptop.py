@@ -25,6 +25,7 @@ NODES = {
 }
 TEMPERATURE = "class/hwmon/hwmon3/temp1_input"
 FAN_OVERRIDE = "class/hwmon/hwmon7/pwm1_enable"
+FAN_DUTY = "class/hwmon/hwmon7/pwm1"
 FAN_PROFILE = "devices/platform/asus-nb-wmi/throttle_thermal_policy"
 BATTERY_LIMIT = "class/power_supply/BAT0/charge_control_end_threshold"
 KEYBOARD = "class/leds/asus::kbd_backlight/brightness"

@@ -16,6 +16,7 @@ _asus_settings_bin_basenames() {
         asus_settings_client.py \
         asus_settings_core.py \
         asus_settings_cpu.py \
+        asus_settings_fan_percent.py \
         asus_settings_follower.py \
         asus_settings_curve_model.py \
         asus_settings_curve_page.py \
@@ -25,11 +26,13 @@ _asus_settings_bin_basenames() {
         asus_settings_hardware.py \
         asus_settings_idle.py \
         asus_settings_pages.py \
+        asus_settings_percent_rows.py \
         asus_settings_rates.py \
         asus_settings_reading_rows.py \
         asus_settings_store.py \
         asus_settings_widgets.py \
-        asus_fan_curve.py
+        asus_fan_curve.py \
+        asus_fan_duty.py
     return $?
 }
 

@@ -4,8 +4,9 @@ from collections.abc import Callable
 
 from asus_i18n import gettext_message, pgettext_message
 from asus_settings_gtk import Adw, GLib, Gtk
+from asus_settings_percent_rows import PercentRows
 from asus_settings_reading_rows import ReadingRows
-from asus_settings_widgets import ChoiceButtons, DropDownRow, SwitchRow, choice_row, level_name
+from asus_settings_widgets import ChoiceButtons, DropDownRow, SliderRow, SwitchRow, choice_row, level_name
 
 Change = Callable[[str, GLib.Variant], None]
 
@@ -15,7 +16,6 @@ MODE_ICONS = {
     "performance": "power-profile-performance-symbolic",
     "full": "weather-windy-symbolic",
 }
-SLIDER_DELAY_MS = 150
 
 
 def _off() -> str:
@@ -31,8 +31,7 @@ class CoolingGroup(Adw.PreferencesGroup):
         super().__init__(title=gettext_message("Cooling"))
         self._change = change
         self._curve: dict[str, int] = {}
-        self._temperature = self._reading()
-        self._speed = self._reading()
+        self._readings = (self._reading(), self._reading())
         self._details = ReadingRows()
         self.modes = ChoiceButtons(self._on_mode)
         self.curve_row = SwitchRow(
@@ -44,15 +43,17 @@ class CoolingGroup(Adw.PreferencesGroup):
         edit.set_tooltip_text(gettext_message("Edit curve"))
         edit.connect("clicked", lambda _button: open_curve())
         self.curve_row.add_suffix(edit)
+        self._percent = PercentRows(self._on_percent)
         self._add_rows()
 
     def _add_rows(self) -> None:
         readings = Gtk.Box(homogeneous=True)
-        readings.append(self._labelled(self._temperature, gettext_message("Processor temperature")))
-        readings.append(self._labelled(self._speed, gettext_message("Fan speed")))
+        readings.append(self._labelled(self._readings[0], gettext_message("Processor temperature")))
+        readings.append(self._labelled(self._readings[1], gettext_message("Fan speed")))
         self._add_padded(readings, 18)
         self._details.add_to(self)
         self._add_padded(self.modes, 12)
+        self._percent.add_to(self)
         self.add(self.curve_row)
 
     def _add_padded(self, child: Gtk.Widget, vertical: int) -> None:
@@ -81,12 +82,23 @@ class CoolingGroup(Adw.PreferencesGroup):
         self._show_readings(state.get("temperature"), state.get("fan_rpm"))
         self._details.show_state(state)
         self._curve = state["curve"]
-        self.modes.select(None if state["curve_enabled"] else state.get("fan_mode"))
+        self._percent.show_state(state)
+        self.modes.select(self._chosen_mode(state))
         self.curve_row.show_active(state["curve_enabled"])
 
+    @staticmethod
+    def _chosen_mode(state: dict) -> str | None:
+        """The fixed mode in force; none while something else drives the fan."""
+        if state["curve_enabled"] or state.get("fan_percent_enabled"):
+            return None
+        return state.get("fan_mode")
+
     def _show_readings(self, temperature: float | None, speed: int | None) -> None:
-        self._temperature.set_label("–" if temperature is None else f"{temperature:.0f} °C")
-        self._speed.set_label("–" if speed is None else f"{speed} RPM")
+        self._readings[0].set_label("–" if temperature is None else f"{temperature:.0f} °C")
+        self._readings[1].set_label("–" if speed is None else f"{speed} RPM")
+
+    def _on_percent(self, enabled: bool, percent: int) -> None:
+        self._change("SetFanPercent", GLib.Variant("(bi)", (enabled, percent)))
 
     def _on_mode(self, mode: object) -> None:
         self._change("SetFanMode", GLib.Variant("(s)", (mode,)))
@@ -189,15 +201,8 @@ class ScreenpadGroup(Adw.PreferencesGroup):
     def __init__(self, change: Change) -> None:
         super().__init__(title="ScreenPad")
         self._change = change
-        self._timer = 0
-        self._last_level = 100
         self.power = SwitchRow(gettext_message("ScreenPad backlight"), "", self._on_power)
-        self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 1, 100, 1)
-        self.scale.set_size_request(220, -1)
-        self.scale.update_property([Gtk.AccessibleProperty.LABEL], [gettext_message("ScreenPad brightness")])
-        self.scale.connect("change-value", self._on_slide)
-        self.brightness = Adw.ActionRow(title=gettext_message("ScreenPad brightness"))
-        self.brightness.add_suffix(self.scale)
+        self.brightness = SliderRow(gettext_message("ScreenPad brightness"), 1, self._send)
         self.add(self.power)
         self.add(self.brightness)
 
@@ -205,27 +210,14 @@ class ScreenpadGroup(Adw.PreferencesGroup):
         """Display the current ScreenPad state."""
         level = state.get("screenpad")
         self.set_visible(level is not None)
-        if level is None or self._timer:
+        if level is None or self.brightness.moving:
             return
         self.power.show_active(level > 0)
         self.brightness.set_sensitive(level > 0)
-        if level > 0:
-            self._last_level = level
-        self.scale.set_value(self._last_level)
+        self.brightness.show_value(level or self.brightness.value)
 
     def _send(self, percent: int) -> None:
         self._change("SetScreenpad", GLib.Variant("(i)", (percent,)))
 
     def _on_power(self, enabled: bool) -> None:
-        self._send(self._last_level if enabled else 0)
-
-    def _on_slide(self, _scale: Gtk.Scale, _scroll: object, value: float) -> bool:
-        self._last_level = min(100, max(1, round(value)))
-        if not self._timer:
-            self._timer = GLib.timeout_add(SLIDER_DELAY_MS, self._apply_slide)
-        return False
-
-    def _apply_slide(self) -> bool:
-        self._timer = 0
-        self._send(self._last_level)
-        return GLib.SOURCE_REMOVE
+        self._send(self.brightness.value if enabled else 0)

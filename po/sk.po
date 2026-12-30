@@ -37,7 +37,7 @@ msgstr[1] "%d iba externé displeje"
 msgstr[2] "%d iba externé displeje"
 msgstr[3] "%d iba externé displeje"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Nižší limit udrží batériu dlhšie v dobrom stave."
@@ -80,17 +80,17 @@ msgstr ""
 "Pridá klávesové skratky Display Toggle, MyASUS Settings a Share pre GNOME, "
 "KDE Plasma, XFCE, LXQt, Cinnamon alebo MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Po 1 minúte"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Po 30 sekundách"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Po 5 minútach"
@@ -113,7 +113,7 @@ msgstr "Pri 95 °C beží ventilátor vždy na plné otáčky."
 msgid "Available components:"
 msgstr "Dostupné komponenty:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Podsvietenie"
@@ -122,12 +122,12 @@ msgstr "Podsvietenie"
 msgid "Balanced"
 msgstr "Vyvážený"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Batéria"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Stav batérie"
@@ -144,12 +144,12 @@ msgstr "Kamera je povolená"
 msgid "Camera privacy"
 msgstr "Súkromie fotoaparátu"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Nabíjacie cykly: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Limit nabíjania"
@@ -158,7 +158,7 @@ msgstr "Limit nabíjania"
 msgid "Choose components"
 msgstr "Vyberte komponenty"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Zvoľte chladenie podľa teploty procesora"
@@ -212,7 +212,7 @@ msgid "Current display layout"
 msgstr "Aktuálne rozloženie displeja"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Vlastná krivka"
@@ -226,7 +226,7 @@ msgstr "Režim zobrazenia"
 msgid "Displays, sound, network and everything else"
 msgstr "Displeje, zvuk, sieť a všetko ostatné"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Upraviť krivku"
@@ -239,17 +239,27 @@ msgstr "Zadajte čísla alebo názvy komponentov oddelené čiarkami."
 msgid "Fan profile"
 msgstr "Profil fanúšika"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Rýchlosť ventilátora"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Pevná rýchlosť ventilátora"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Plná rýchlosť"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Kým je procesor horúci, platí plná rýchlosť"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Raz úplne nabiť"
@@ -266,7 +276,7 @@ msgstr "Skratky GNOME sú nakonfigurované."
 msgid "Hardware features for your Linux desktop"
 msgstr "Hardvérové funkcie pre váš desktop Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Vysoká"
@@ -333,7 +343,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Plazmové skratky KDE sú nakonfigurované."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Klávesnica"
@@ -347,7 +357,7 @@ msgstr "Globálne kľúče LXQt sú nakonfigurované."
 msgid "Load: %d%%"
 msgstr "Zaťaženie: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Nízka"
@@ -365,7 +375,7 @@ msgstr "Hlavný displej"
 msgid "Main display only"
 msgstr "Len hlavný displej"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Stredná"
@@ -380,7 +390,7 @@ msgstr "Pamäť: %s"
 msgid "Mode: %s"
 msgstr "Režim: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Nikdy"
@@ -399,7 +409,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Zapnuté"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Výkon"
@@ -428,7 +438,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Teplota procesora"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Tichý"
@@ -442,7 +452,7 @@ msgstr "Tichý (Tichý)"
 msgid "Reset"
 msgstr "Obnoviť"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Vráti sa na limit po úplnom nabití alebo po 24 hodinách."
@@ -544,7 +554,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Poslucháč gest touchpad Share nainštalovaný a aktívny."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Vypnúť, keď sa nepíše"
@@ -578,7 +588,7 @@ msgstr "Prečo tento dialóg?"
 msgid "XFCE shortcuts configured."
 msgstr "Konfigurované skratky XFCE."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Nastavenia ZenBook boli nainštalované."
 

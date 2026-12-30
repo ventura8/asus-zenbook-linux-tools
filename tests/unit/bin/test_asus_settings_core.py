@@ -130,7 +130,7 @@ class TestFanCurve(SettingsTestCase):
     def test_refused_step_ends_the_curve(self):
         """A control that disappears must not leave the curve half running."""
         self.laptop.remove(nodes.FAN_PROFILE)
-        self.core.fan.release()
+        self.core.fan.curve.release()
         with self.assertLogs("asus_settings_follower", "WARNING"):
             self.core.resume()
         self.assertFalse(self.core.state()["curve_enabled"])
@@ -180,7 +180,7 @@ class TestFanCurve(SettingsTestCase):
     def test_idle_follower_ignores_ticks(self):
         """Nothing is driven once the curve is off."""
         self.core.set_fan_curve(False, CURVE)
-        self.assertFalse(self.core.fan.tick())
+        self.assertFalse(self.core.fan.curve.tick())
 
 
 class TestBattery(SettingsTestCase):

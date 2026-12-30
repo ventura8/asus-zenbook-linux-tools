@@ -27,6 +27,7 @@ _HELPER_FEATURES = {
 _SETTINGS_FEATURES = {
     "fan-mode",
     "fan-curve",
+    "fan-percent",
     "battery-limit",
     "battery-full-charge",
     "keyboard-backlight",

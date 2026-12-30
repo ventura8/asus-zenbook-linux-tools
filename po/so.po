@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d bandhig dibadda ah oo kaliya"
 msgstr[1] "%d bandhigyo dibadda ah oo kaliya"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Xad hoose wuxuu batariga ka dhigaa mid caafimaad qaba muddo dheer."
@@ -74,17 +74,17 @@ msgstr ""
 "Waxay ku dartaa furayaasha keyboard Display Toggle, MyASUS Settings, iyo "
 "Share ee GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, ama MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 daqiiqo ka dib"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 ilbiriqsi ka dib"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 daqiiqo ka dib"
@@ -109,7 +109,7 @@ msgstr ""
 msgid "Available components:"
 msgstr "Qaybaha la heli karo:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Iftiinka dambe"
@@ -118,12 +118,12 @@ msgstr "Iftiinka dambe"
 msgid "Balanced"
 msgstr "Isku dheeli tiran"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Batari"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Caafimaadka batariga"
@@ -140,12 +140,12 @@ msgstr "Kaamirada waa la furay"
 msgid "Camera privacy"
 msgstr "Qarsoonaanta kamarada"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Wareegyada dallacaadda: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Xadka dallacaadda"
@@ -154,7 +154,7 @@ msgstr "Xadka dallacaadda"
 msgid "Choose components"
 msgstr "Dooro qaybaha"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Dooro qaboojinta iyadoo la raacayo heerkulka processor-ka"
@@ -208,7 +208,7 @@ msgid "Current display layout"
 msgstr "Qaab dhismeedka hadda jira"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Qalooca gaarka ah"
@@ -222,7 +222,7 @@ msgstr "Qaabka muuqaalka"
 msgid "Displays, sound, network and everything else"
 msgstr "Shaashadaha, codka, shabakadda iyo wax kasta oo kale"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Wax ka beddel qalooca"
@@ -235,17 +235,27 @@ msgstr "Geli lambarada ama magacyada qaybaha, oo ay kala soocaan hakad."
 msgid "Fan profile"
 msgstr "profile taageer"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Xawaaraha marawaxadda"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Xawaaraha go'an ee marawaxadda"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Xawaare buuxa"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Wuxuu ku shaqeeyaa xawaare buuxa inta processor-ku kulul yahay"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Hal mar si buuxda u dallac"
@@ -262,7 +272,7 @@ msgstr "Jidadka gaaban ee GNOME waa la habeeyey."
 msgid "Hardware features for your Linux desktop"
 msgstr "Astaamaha Hardware ee desktop-kaaga Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Sare"
@@ -331,7 +341,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma-gaabyada gaaban waa la habeeyey."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Kiiboodh"
@@ -345,7 +355,7 @@ msgstr "Furayaasha caalamiga ah ee LXQt waa la habeeyey."
 msgid "Load: %d%%"
 msgstr "Culeys: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Hoose"
@@ -363,7 +373,7 @@ msgstr "Bandhiga ugu weyn"
 msgid "Main display only"
 msgstr "Bandhiga ugu weyn kaliya"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Dhexdhexaad"
@@ -378,7 +388,7 @@ msgstr "Xusuusta: %s"
 msgid "Mode: %s"
 msgstr "Qaabka: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Marnaba"
@@ -397,7 +407,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Daar"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Waxqabad"
@@ -426,7 +436,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Heerkulka processor-ka"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Aamusan"
@@ -440,7 +450,7 @@ msgstr "Deggan (Aamusan)"
 msgid "Reset"
 msgstr "Dib u deji"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Wuxuu ku noqdaa xadka marka uu buuxsamo ama 24 saacadood ka dib."
@@ -545,7 +555,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Tababbarka la wadaago dhegeystaha tilmaanta la rakibay oo firfircoon."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Dami marka aan wax la qorayn"
@@ -579,7 +589,7 @@ msgstr "Waa maxay sababta wada hadalkan?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE-gaabyada gaaban waa la habeeyey."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Dejinta ZenBook waa la rakibay."
 

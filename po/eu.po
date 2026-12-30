@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d kanpoko pantaila soilik"
 msgstr[1] "%d kanpoko pantailak soilik"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Muga baxuago batek bateria osasuntsu mantentzen du denbora luzeagoan."
@@ -75,17 +75,17 @@ msgstr ""
 "Display Toggle, MyASUS Settings eta Share teklatu-lasterbideak gehitzen ditu "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon edo MATE-rako."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Minutu 1 igarotakoan"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 segundo igarotakoan"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 minutu igarotakoan"
@@ -108,7 +108,7 @@ msgstr "95 °C-tan haizagailua beti abiadura osoan dabil."
 msgid "Available components:"
 msgstr "Eskuragarri dauden osagaiak:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Atzeko argia"
@@ -117,12 +117,12 @@ msgstr "Atzeko argia"
 msgid "Balanced"
 msgstr "Orekatua"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Bateria"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Bateriaren osasuna"
@@ -139,12 +139,12 @@ msgstr "Kamera gaituta"
 msgid "Camera privacy"
 msgstr "Kameraren pribatutasuna"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Karga-zikloak: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Karga-muga"
@@ -153,7 +153,7 @@ msgstr "Karga-muga"
 msgid "Choose components"
 msgstr "Aukeratu osagaiak"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Aukeratu hoztea prozesadorearen tenperaturaren arabera"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "Uneko pantaila-diseinua"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Kurba pertsonalizatua"
@@ -221,7 +221,7 @@ msgstr "Bistaratzeko modua"
 msgid "Displays, sound, network and everything else"
 msgstr "Pantailak, soinua, sarea eta gainerako guztia"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Editatu kurba"
@@ -234,17 +234,27 @@ msgstr "Sartu osagaien zenbakiak edo izenak, komaz bereizita."
 msgid "Fan profile"
 msgstr "Zaleen profila"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Haizagailuaren abiadura"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Haizagailuaren abiadura finkoa"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Abiadura osoa"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Abiadura osoan dabil prozesadorea bero dagoen bitartean"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Kargatu guztiz behin"
@@ -261,7 +271,7 @@ msgstr "GNOMEren lasterbideak konfiguratuta."
 msgid "Hardware features for your Linux desktop"
 msgstr "Zure Linux mahaigainerako hardware-eginbideak"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Altua"
@@ -330,7 +340,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma lasterbideak konfiguratuta."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Teklatua"
@@ -344,7 +354,7 @@ msgstr "LXQt gako globalak konfiguratuta."
 msgid "Load: %d%%"
 msgstr "Karga: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Baxua"
@@ -362,7 +372,7 @@ msgstr "Pantaila nagusia"
 msgid "Main display only"
 msgstr "Pantaila nagusia soilik"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Ertaina"
@@ -377,7 +387,7 @@ msgstr "Memoria: %s"
 msgid "Mode: %s"
 msgstr "Modua: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Inoiz ez"
@@ -396,7 +406,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Piztuta"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Errendimendua"
@@ -425,7 +435,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Prozesadorearen tenperatura"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Isila"
@@ -439,7 +449,7 @@ msgstr "Isilik (isil)"
 msgid "Reset"
 msgstr "Berrezarri"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Mugara itzultzen da betetakoan edo 24 ordu igarotakoan."
@@ -546,7 +556,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share keinu-entzulea instalatuta eta aktibo."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Itzali idazten ari ez zarenean"
@@ -580,7 +590,7 @@ msgstr "Zergatik elkarrizketa hau?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE lasterbideak konfiguratuta."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ezarpenak instalatu dira."
 

@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d صرف ٻاهرين ڊسپلي"
 msgstr[1] "%d صرف خارجي ڊسپلي"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "گهٽ حد بيٽري کي وڌيڪ عرصي تائين صحتمند رکي ٿي."
@@ -74,17 +74,17 @@ msgstr ""
 "GNOME، KDE Plasma، XFCE، LXQt، Cinnamon يا MATE لاءِ Display Toggle، MyASUS "
 "Settings ۽ Share ڪيبورڊ شارٽ ڪٽ شامل ڪري ٿو."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 منٽ کان پوءِ"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 سيڪنڊن کان پوءِ"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 منٽن کان پوءِ"
@@ -107,7 +107,7 @@ msgstr "95 °C تي پکو هميشه پوري رفتار سان هلندو آه
 msgid "Available components:"
 msgstr "موجود اجزاء:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "پس منظر روشني"
@@ -116,12 +116,12 @@ msgstr "پس منظر روشني"
 msgid "Balanced"
 msgstr "متوازن"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "بيٽري"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "بيٽري جي صحت"
@@ -138,12 +138,12 @@ msgstr "ڪئميرا فعال"
 msgid "Camera privacy"
 msgstr "ڪئميرا رازداري"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "چارج جا چڪر: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "چارج جي حد"
@@ -152,7 +152,7 @@ msgstr "چارج جي حد"
 msgid "Choose components"
 msgstr "اجزاء چونڊيو"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "پروسيسر جي گرمي پد مطابق ٿڌڪار چونڊيو"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "موجوده ڊسپلي ترتيب"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "پنهنجي مرضي جو وڪر"
@@ -220,7 +220,7 @@ msgstr "ڊسپلي موڊ"
 msgid "Displays, sound, network and everything else"
 msgstr "ڊسپلي، آواز، نيٽ ورڪ ۽ ٻيو سڀ ڪجهه"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "وڪر ۾ ترميم ڪريو"
@@ -233,17 +233,27 @@ msgstr "جزو نمبر يا نالا داخل ڪريو، ڪاما سان الڳ
 msgid "Fan profile"
 msgstr "فين پروفائل"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "پکي جي رفتار"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "پکي جي مقرر رفتار"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "پوري رفتار"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "پروسيسر گرم هجڻ وقت پکو پوري رفتار سان هلي ٿو"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "هڪ ڀيرو مڪمل چارج ڪريو"
@@ -260,7 +270,7 @@ msgstr "GNOME شارٽ ڪٽ ترتيب ڏنل."
 msgid "Hardware features for your Linux desktop"
 msgstr "توهان جي لينڪس ڊيسڪ ٽاپ لاءِ هارڊويئر خاصيتون"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "تيز"
@@ -325,7 +335,7 @@ msgstr "غلط چونڊ: %s. انگ (1,2,3,4)، جُز جا نالا يا all, �
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE پلازما شارٽ ڪٽ ترتيب ڏنل."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "ڪيبورڊ"
@@ -339,7 +349,7 @@ msgstr "LXQt گلوبل ڪيز ترتيب ڏنل."
 msgid "Load: %d%%"
 msgstr "لوڊ: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "گهٽ"
@@ -357,7 +367,7 @@ msgstr "مکيه ڊسپلي"
 msgid "Main display only"
 msgstr "صرف مکيه ڊسپلي"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "وچولي"
@@ -372,7 +382,7 @@ msgstr "ميموري: %s"
 msgid "Mode: %s"
 msgstr "موڊ: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "ڪڏهن به نه"
@@ -391,7 +401,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "تي"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "ڪارڪردگي"
@@ -418,7 +428,7 @@ msgstr "سڀ تجويز ڪيل جُز انسٽال ڪرڻ لاءِ Enter دٻا�
 msgid "Processor temperature"
 msgstr "پروسيسر جو گرمي پد"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "خاموش"
@@ -432,7 +442,7 @@ msgstr "خاموش (خاموش)"
 msgid "Reset"
 msgstr "ري سيٽ ڪريو"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "مڪمل چارج ٿيڻ تي يا 24 ڪلاڪن کان پوءِ حد تي واپس اچي ٿي."
@@ -533,7 +543,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ٽچ پيڊ شيئر اشارو ٻڌندڙ انسٽال ٿيل ۽ فعال."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "ٽائيپ نه ڪرڻ وقت بند ڪريو"
@@ -565,7 +575,7 @@ msgstr "هي ڊائلاگ ڇو؟"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE شارٽ ڪٽ ترتيب ڏنل."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook سيٽنگون انسٽال ٿي ويون."
 

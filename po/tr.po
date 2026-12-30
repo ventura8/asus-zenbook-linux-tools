@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d yalnızca harici ekran"
 msgstr[1] "%d yalnızca harici ekranlar"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Daha düşük bir sınır, pilin daha uzun süre sağlıklı kalmasını sağlar."
@@ -75,17 +75,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon veya MATE için Display Toggle, "
 "MyASUS Settings ve Share klavye kısayollarını ekler."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 dakika sonra"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 saniye sonra"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 dakika sonra"
@@ -108,7 +108,7 @@ msgstr "95 °C sıcaklıkta fan her zaman tam hızda çalışır."
 msgid "Available components:"
 msgstr "Mevcut bileşenler:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Arka ışık"
@@ -117,12 +117,12 @@ msgstr "Arka ışık"
 msgid "Balanced"
 msgstr "Dengeli"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Pil"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Pil sağlığı"
@@ -139,12 +139,12 @@ msgstr "Kamera etkin"
 msgid "Camera privacy"
 msgstr "Kamera gizliliği"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Şarj döngüsü: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Şarj sınırı"
@@ -153,7 +153,7 @@ msgstr "Şarj sınırı"
 msgid "Choose components"
 msgstr "Bileşenleri seçin"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Soğutmayı işlemci sıcaklığına göre seçin"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "Geçerli ekran düzeni"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Özel eğri"
@@ -221,7 +221,7 @@ msgstr "Ekran modu"
 msgid "Displays, sound, network and everything else"
 msgstr "Ekranlar, ses, ağ ve diğer her şey"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Eğriyi düzenle"
@@ -234,17 +234,27 @@ msgstr "Bileşen numaralarını veya adlarını virgülle ayırarak girin."
 msgid "Fan profile"
 msgstr "Hayran profili"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Fan hızı"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Sabit fan hızı"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Tam hız"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "İşlemci sıcakken tam hıza geçilir"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Bir kez tam şarj et"
@@ -261,7 +271,7 @@ msgstr "GNOME kısayolları yapılandırıldı."
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux masaüstünüz için donanım özellikleri"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Yüksek"
@@ -328,7 +338,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plazma kısayolları yapılandırıldı."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Klavye"
@@ -342,7 +352,7 @@ msgstr "LXQt Genel Anahtarları yapılandırıldı."
 msgid "Load: %d%%"
 msgstr "Yük: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Düşük"
@@ -360,7 +370,7 @@ msgstr "Ana ekran"
 msgid "Main display only"
 msgstr "Yalnızca ana ekran"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Orta"
@@ -375,7 +385,7 @@ msgstr "Bellek: %s"
 msgid "Mode: %s"
 msgstr "Mod: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Asla"
@@ -394,7 +404,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Açık"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Performans"
@@ -423,7 +433,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "İşlemci sıcaklığı"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Sessiz"
@@ -437,7 +447,7 @@ msgstr "Sessiz (Sessiz)"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Pil dolduğunda veya 24 saat sonra sınıra geri döner."
@@ -540,7 +550,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Dokunmatik Yüzey Paylaşımı jest dinleyicisi yüklü ve etkin."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Yazı yazılmadığında kapat"
@@ -574,7 +584,7 @@ msgstr "Neden bu diyalog?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE kısayolları yapılandırıldı."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook Ayarları kuruldu."
 

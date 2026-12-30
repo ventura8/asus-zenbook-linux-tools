@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d ifihan ita nikan"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Ààlà tó kéré máa ń jẹ́ kí bátìrì wà ní ìlera pẹ́."
@@ -72,17 +72,17 @@ msgstr ""
 "Ṣafikun awọn ọna abuja bọtini Display Toggle, MyASUS Settings ati Share fun "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon tabi MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Lẹ́yìn ìṣẹ́jú 1"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Lẹ́yìn ìṣẹ́jú àáyá 30"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Lẹ́yìn ìṣẹ́jú 5"
@@ -105,7 +105,7 @@ msgstr "Ní 95 °C, fáànù máa ń ṣiṣẹ́ ní eré kíkún nígbà gbogb
 msgid "Available components:"
 msgstr "Awọn eroja to wa:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Iná ẹ̀yìn"
@@ -114,12 +114,12 @@ msgstr "Iná ẹ̀yìn"
 msgid "Balanced"
 msgstr "Iwontunwonsi"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Bátìrì"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Ìlera bátìrì"
@@ -136,12 +136,12 @@ msgstr "Kamẹra ṣiṣẹ"
 msgid "Camera privacy"
 msgstr "Aṣiri kamẹra"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Iye ìgbà ìgbaná: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Ààlà ìgbaná"
@@ -150,7 +150,7 @@ msgstr "Ààlà ìgbaná"
 msgid "Choose components"
 msgstr "Yan irinše"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Yan ìtutù gẹ́gẹ́ bí ìwọ̀n ooru ẹ̀rọ ìṣiṣẹ́"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "Ifilelẹ ifihan lọwọlọwọ"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Ìlà àdáni"
@@ -218,7 +218,7 @@ msgstr "Ipo ifihan"
 msgid "Displays, sound, network and everything else"
 msgstr "Ojú ìbòjú, ohùn, nẹ́tíwọ́ọ̀kì àti gbogbo nǹkan yòókù"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Ṣàtúnṣe ìlà"
@@ -231,17 +231,27 @@ msgstr "Tẹ awọn nọmba paati tabi awọn orukọ, niya nipasẹ aami idẹs
 msgid "Fan profile"
 msgstr "Fan profaili"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Eré fáànù"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Eré fáànù tí kò yí padà"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Eré kíkún"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Ó ń lo eré kíkún nígbà tí ẹ̀rọ ìṣiṣẹ́ bá gbóná"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Gba agbára kún lẹ́ẹ̀kan"
@@ -258,7 +268,7 @@ msgstr "Awọn ọna abuja GNOME tunto."
 msgid "Hardware features for your Linux desktop"
 msgstr "Awọn ẹya ara ẹrọ fun tabili Linux rẹ"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Gíga"
@@ -324,7 +334,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Awọn ọna abuja Plasma KDE tunto."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Bọ́ọ̀dù ìtẹ̀wé"
@@ -338,7 +348,7 @@ msgstr "LXQt Global Keys tunto."
 msgid "Load: %d%%"
 msgstr "Ẹrù: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Kékeré"
@@ -356,7 +366,7 @@ msgstr "Ifihan akọkọ"
 msgid "Main display only"
 msgstr "Ifihan akọkọ nikan"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Àárín"
@@ -371,7 +381,7 @@ msgstr "Ìrántí: %s"
 msgid "Mode: %s"
 msgstr "Ipo: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Má ṣe é láé"
@@ -390,7 +400,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Lori"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Iṣẹ́ gíga"
@@ -419,7 +429,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Ìwọ̀n ooru ẹ̀rọ ìṣiṣẹ́"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Ìdákẹ́jẹ́ẹ́"
@@ -433,7 +443,7 @@ msgstr "Idakẹjẹ (Pakẹjẹẹ)"
 msgid "Reset"
 msgstr "Tún tò"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Yóò padà sí ààlà nígbà tó bá kún tàbí lẹ́yìn wákàtí 24."
@@ -535,7 +545,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Pin olutẹtisi afarajuwe ti fi sori ẹrọ ati lọwọ."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Pa á nígbà tí o kò bá tẹ̀wé"
@@ -569,7 +579,7 @@ msgstr "Kini idi ti ibaraẹnisọrọ yii?"
 msgid "XFCE shortcuts configured."
 msgstr "Awọn ọna abuja XFCE tunto."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "A ti fi Àwọn Ètò ZenBook sórí ẹ̀rọ."
 

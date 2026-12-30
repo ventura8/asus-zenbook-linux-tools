@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import ast
+import re
 import shlex
 import subprocess
 import sys
@@ -57,13 +59,24 @@ class TestSettingsInstall(SettingsInstallTestCase):
     def test_everything_needed_is_installed(self):
         """Every module, the bus and polkit policies, the launcher and the icon."""
         self._install()
-        for name in [*self._settings_modules(), "asus_fan_curve.py"]:
+        for name in [*self._settings_modules(), "asus_fan_curve.py", "asus_fan_duty.py"]:
             self.assertTrue((self.bin_dir / name).is_file(), name)
         for name in STATIC_FILES:
             self.assertTrue((self.dest_dir / name).is_file(), name)
         self.assertTrue((self.sys_dir / UNIT).is_file())
         for name in ("asus_settings_app.py", "asus_settings_service.py"):
             self.assertTrue((self.bin_dir / name).stat().st_mode & 0o111, name)
+
+    def test_smoke_check_knows_the_window_modules(self):
+        """Images without GTK skip exactly the modules that import it."""
+        smoke = (PROJECT_ROOT / "scripts/run_distro_install_smoke.sh").read_text(encoding="utf-8")
+        listed = ast.literal_eval(re.search(r"for part in (\(.*?\))", smoke)[1])
+        importing = [
+            path.stem.removeprefix("asus_settings_")
+            for path in (PROJECT_ROOT / "bin").glob("asus_settings_*.py")
+            if "from asus_settings_gtk import" in path.read_text(encoding="utf-8")
+        ]
+        self.assertEqual(sorted(listed), sorted([*importing, "gtk"]))
 
     def test_installed_modules_load_without_the_checkout(self):
         """No module of the service or the curve is missing from the list."""

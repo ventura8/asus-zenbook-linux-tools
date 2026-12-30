@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d 외부 디스플레이 전용"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "한도를 낮추면 배터리를 더 오래 건강하게 유지할 수 있습니다."
@@ -72,17 +72,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon 또는 MATE용 Display Toggle, MyASUS "
 "Settings, Share 키보드 단축키를 추가합니다."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1분 후"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30초 후"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5분 후"
@@ -105,7 +105,7 @@ msgstr "95 °C에서는 팬이 항상 최고 속도로 작동합니다."
 msgid "Available components:"
 msgstr "사용 가능한 구성 요소:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "백라이트"
@@ -114,12 +114,12 @@ msgstr "백라이트"
 msgid "Balanced"
 msgstr "균형 잡힌"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "배터리"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "배터리 상태"
@@ -136,12 +136,12 @@ msgstr "카메라 활성화됨"
 msgid "Camera privacy"
 msgstr "카메라 개인 정보 보호"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "충전 횟수: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "충전 한도"
@@ -150,7 +150,7 @@ msgstr "충전 한도"
 msgid "Choose components"
 msgstr "구성 요소 선택"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "프로세서 온도에 따라 냉각 방식을 선택합니다"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "현재 디스플레이 레이아웃"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "사용자 지정 곡선"
@@ -218,7 +218,7 @@ msgstr "디스플레이 모드"
 msgid "Displays, sound, network and everything else"
 msgstr "디스플레이, 소리, 네트워크 및 기타 모든 설정"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "곡선 편집"
@@ -231,17 +231,27 @@ msgstr "구성 요소 번호 또는 이름을 쉼표로 구분하여 입력합�
 msgid "Fan profile"
 msgstr "팬 프로필"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "팬 속도"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "고정 팬 속도"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "최고 속도"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "프로세서가 뜨거운 동안에는 최고 속도로 작동합니다"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "한 번 완전히 충전"
@@ -258,7 +268,7 @@ msgstr "그놈 단축키가 구성되었습니다."
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux 데스크탑을 위한 하드웨어 기능"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "높음"
@@ -324,7 +334,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE 플라즈마 바로가기가 구성되었습니다."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "키보드"
@@ -338,7 +348,7 @@ msgstr "LXQt 글로벌 키가 구성되었습니다."
 msgid "Load: %d%%"
 msgstr "부하: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "낮음"
@@ -356,7 +366,7 @@ msgstr "메인 디스플레이"
 msgid "Main display only"
 msgstr "메인 디스플레이만"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "중간"
@@ -371,7 +381,7 @@ msgstr "메모리: %s"
 msgid "Mode: %s"
 msgstr "모드: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "안 함"
@@ -390,7 +400,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "켜기"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "성능"
@@ -419,7 +429,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "프로세서 온도"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "저소음"
@@ -433,7 +443,7 @@ msgstr "조용한 (침묵)"
 msgid "Reset"
 msgstr "초기화"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "완전히 충전되거나 24시간이 지나면 한도로 돌아갑니다."
@@ -534,7 +544,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "터치패드 공유 제스처 리스너가 설치되어 활성화되었습니다."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "입력하지 않을 때 끄기"
@@ -567,7 +577,7 @@ msgstr "이 대화 상자가 왜 필요한가요?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE 단축키가 구성되었습니다."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook 설정을 설치했습니다."
 

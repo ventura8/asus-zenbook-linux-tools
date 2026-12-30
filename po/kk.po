@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d тек сыртқы дисплей"
 msgstr[1] "%d тек сыртқы дисплейлер"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Төменірек шек батареяны ұзағырақ жақсы күйде сақтайды."
@@ -76,17 +76,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon немесе MATE үшін Display Toggle, "
 "MyASUS Settings және Share пернетақта қысқа жолдарын қосады."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 минуттан кейін"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 секундтан кейін"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 минуттан кейін"
@@ -110,7 +110,7 @@ msgstr ""
 msgid "Available components:"
 msgstr "Қолжетімді компоненттер:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Артқы жарық"
@@ -119,12 +119,12 @@ msgstr "Артқы жарық"
 msgid "Balanced"
 msgstr "Теңдестірілген"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Батарея"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Батарея күйі"
@@ -141,12 +141,12 @@ msgstr "Камера қосылды"
 msgid "Camera privacy"
 msgstr "Камераның құпиялылығы"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Зарядтау циклдері: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Зарядтау шегі"
@@ -155,7 +155,7 @@ msgstr "Зарядтау шегі"
 msgid "Choose components"
 msgstr "Компоненттерді таңдаңыз"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Салқындатуды процессор температурасына қарай таңдаңыз"
@@ -209,7 +209,7 @@ msgid "Current display layout"
 msgstr "Ағымдағы дисплей орналасуы"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Өз қисығы"
@@ -223,7 +223,7 @@ msgstr "Көрсету режимі"
 msgid "Displays, sound, network and everything else"
 msgstr "Экрандар, дыбыс, желі және қалғанының барлығы"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Қисықты түзету"
@@ -236,17 +236,27 @@ msgstr "Компонент нөмірлерін немесе атауларын 
 msgid "Fan profile"
 msgstr "Жанкүйер профилі"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Желдеткіш жылдамдығы"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Желдеткіштің тұрақты жылдамдығы"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Толық жылдамдық"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Процессор ыстық кезде толық жылдамдыққа ауысады"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Бір рет толық зарядтау"
@@ -263,7 +273,7 @@ msgstr "GNOME таңбашалары конфигурацияланды."
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux жұмыс үстеліне арналған аппараттық мүмкіндіктер"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Жоғары"
@@ -331,7 +341,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE плазмалық пернелер тіркесімдері конфигурацияланды."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Пернетақта"
@@ -345,7 +355,7 @@ msgstr "LXQt жаһандық кілттері конфигурацияланд�
 msgid "Load: %d%%"
 msgstr "Жүктеме: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Төмен"
@@ -363,7 +373,7 @@ msgstr "Негізгі дисплей"
 msgid "Main display only"
 msgstr "Тек негізгі дисплей"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Орташа"
@@ -378,7 +388,7 @@ msgstr "Жад: %s"
 msgid "Mode: %s"
 msgstr "Режим: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Ешқашан"
@@ -397,7 +407,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Қосулы"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Өнімділік"
@@ -426,7 +436,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Процессор температурасы"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Тыныш"
@@ -440,7 +450,7 @@ msgstr "Тыныш (үнсіз)"
 msgid "Reset"
 msgstr "Тастау"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Толық зарядталғанда немесе 24 сағаттан кейін шекке қайтады."
@@ -543,7 +553,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Сенсорлы тақта Ортақ қимыл тыңдаушысы орнатылған және белсенді."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Мәтін терілмегенде сөндіру"
@@ -576,7 +586,7 @@ msgstr "Неліктен бұл диалог?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE таңбашалары конфигурацияланды."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook баптаулары орнатылды."
 

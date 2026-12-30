@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d ສະແດງພາຍນອກເທົ່ານັ້ນ"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "ຂີດຈຳກັດທີ່ຕ່ຳກວ່າຊ່ວຍຮັກສາແບັດເຕີຣີໃຫ້ມີສຸຂະພາບດີໄດ້ດົນຂຶ້ນ."
@@ -72,17 +72,17 @@ msgstr ""
 "ເພີ່ມທາງລັດແປ້ນພິມ Display Toggle, MyASUS Settings ແລະ Share ສຳລັບ GNOME, KDE "
 "Plasma, XFCE, LXQt, Cinnamon ຫຼື MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "ຫຼັງ 1 ນາທີ"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "ຫຼັງ 30 ວິນາທີ"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "ຫຼັງ 5 ນາທີ"
@@ -105,7 +105,7 @@ msgstr "ທີ່ 95 °C ພັດລົມຈະໝຸນເຕັມຄວາ�
 msgid "Available components:"
 msgstr "ອົງ​ປະ​ກອບ​ທີ່​ມີ​ຢູ່​:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "ໄຟພື້ນຫຼັງ"
@@ -114,12 +114,12 @@ msgstr "ໄຟພື້ນຫຼັງ"
 msgid "Balanced"
 msgstr "ດຸ່ນດ່ຽງ"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "ແບັດເຕີຣີ"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "ສຸຂະພາບແບັດເຕີຣີ"
@@ -136,12 +136,12 @@ msgstr "ເປີດກ້ອງແລ້ວ"
 msgid "Camera privacy"
 msgstr "ຄວາມເປັນສ່ວນຕົວກ້ອງຖ່າຍຮູບ"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "ຮອບການສາກ: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "ຂີດຈຳກັດການສາກ"
@@ -150,7 +150,7 @@ msgstr "ຂີດຈຳກັດການສາກ"
 msgid "Choose components"
 msgstr "ເລືອກອົງປະກອບ"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "ເລືອກການລະບາຍຄວາມຮ້ອນຕາມອຸນຫະພູມໂປຣເຊສເຊີ"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "ຮູບແບບການສະແດງໃນປະຈຸບັນ"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "ເສັ້ນໂຄ້ງກຳນົດເອງ"
@@ -218,7 +218,7 @@ msgstr "ໂໝດສະແດງຜົນ"
 msgid "Displays, sound, network and everything else"
 msgstr "ຈໍພາບ, ສຽງ, ເຄືອຂ່າຍ ແລະ ອື່ນໆທັງໝົດ"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "ແກ້ໄຂເສັ້ນໂຄ້ງ"
@@ -231,17 +231,27 @@ msgstr "ໃສ່ຕົວເລກ ຫຼືຊື່ອົງປະກອບ, 
 msgid "Fan profile"
 msgstr "ໂປຣໄຟລ໌ແຟນ"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "ຄວາມໄວພັດລົມ"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "ຄວາມໄວພັດລົມຄົງທີ່"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "ເຕັມຄວາມໄວ"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "ປ່ຽນເປັນເຕັມຄວາມໄວໃນຂະນະທີ່ໂປຣເຊສເຊີຮ້ອນ"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "ສາກເຕັມໜຶ່ງຄັ້ງ"
@@ -258,7 +268,7 @@ msgstr "ຕັ້ງຄ່າທາງລັດ GNOME ແລ້ວ."
 msgid "Hardware features for your Linux desktop"
 msgstr "ຄຸນສົມບັດຮາດແວສຳລັບເດັສທັອບ Linux ຂອງທ່ານ"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "ສູງ"
@@ -323,7 +333,7 @@ msgstr "ການເລືອກບໍ່ຖືກຕ້ອງ: %s. ໃສ່ຕ
 msgid "KDE Plasma shortcuts configured."
 msgstr "ຕັ້ງຄ່າທາງລັດ KDE Plasma."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "ແປ້ນພິມ"
@@ -337,7 +347,7 @@ msgstr "LXQt Global Keys ຖືກຕັ້ງຄ່າແລ້ວ."
 msgid "Load: %d%%"
 msgstr "ໂຫຼດ: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "ຕ່ຳ"
@@ -355,7 +365,7 @@ msgstr "ຈໍສະແດງຜົນຫຼັກ"
 msgid "Main display only"
 msgstr "ຈໍສະແດງຜົນຕົ້ນຕໍເທົ່ານັ້ນ"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "ປານກາງ"
@@ -370,7 +380,7 @@ msgstr "ໜ່ວຍຄວາມຈຳ: %s"
 msgid "Mode: %s"
 msgstr "ໂໝດ: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "ບໍ່ມີວັນ"
@@ -389,7 +399,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "ສຸດ"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "ປະສິດທິພາບ"
@@ -414,7 +424,7 @@ msgstr "ກົດ Enter ເພື່ອຕິດຕັ້ງສ່ວນປະ�
 msgid "Processor temperature"
 msgstr "ອຸນຫະພູມໂປຣເຊສເຊີ"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "ງຽບ"
@@ -428,7 +438,7 @@ msgstr "ງຽບ (ງຽບ)"
 msgid "Reset"
 msgstr "ຣີເຊັດ"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "ກັບຄືນສູ່ຂີດຈຳກັດເມື່ອເຕັມ ຫຼື ຫຼັງ 24 ຊົ່ວໂມງ."
@@ -527,7 +537,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener ຕິດຕັ້ງ ແລະເປີດໃຊ້ງານ."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "ປິດເມື່ອບໍ່ໄດ້ພິມ"
@@ -559,7 +569,7 @@ msgstr "ເປັນຫຍັງກ່ອງໂຕ້ຕອບນີ້?"
 msgid "XFCE shortcuts configured."
 msgstr "ຕັ້ງຄ່າທາງລັດ XFCE ແລ້ວ."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ຕິດຕັ້ງການຕັ້ງຄ່າ ZenBook ແລ້ວ."
 

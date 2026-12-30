@@ -16,6 +16,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tests.shared import fake_laptop as nodes
+from tests.shared.fake_acpi import FakeFirmware
 from tests.shared.fake_laptop import FakeLaptop
 from tests.shared.gtk_display import Screen, missing_tools, pointer, start_display
 from tests.shared.private_bus import BUS_NAME, PrivateBus, stop_process
@@ -107,6 +108,11 @@ class SettingsWindowTestCase(unittest.TestCase):
         row = screen.with_text(self.gtk.Adw.ActionRow, title)
         return screen.widgets(self.gtk.Gtk.Switch, row)[0]
 
+    def scale_of(self, screen, title):
+        """The slider at the end of a row."""
+        row = screen.with_text(self.gtk.Adw.ActionRow, title)
+        return screen.widgets(self.gtk.Gtk.Scale, row)[0]
+
     @staticmethod
     def toggle(screen, switch):
         """Click a switch and let its animation end, which is when it changes."""
@@ -120,6 +126,34 @@ class SettingsWindowTestCase(unittest.TestCase):
     def _saved(self):
         """What the service has stored."""
         return json.loads((self.laptop.state / "settings.json").read_text(encoding="utf-8"))
+
+
+class TestFanPercentage(SettingsWindowTestCase):
+    """The fixed fan speed, which only some laptops accept."""
+
+    def test_switch_and_slider(self):
+        """The slider appears with the switch, and a mode ends both."""
+        firmware = FakeFirmware(self, self.laptop)
+        self._start_service()
+        screen = self.open_window()
+        fixed = self.switch_of(screen, "Fixed fan speed")
+        self.toggle(screen, fixed)
+        screen.wait(lambda: firmware.duty == 153, "60%")
+        screen.spin(0.5)
+        scale = next(scale for scale in screen.widgets(self.gtk.Gtk.Scale) if scale.get_draw_value())
+        screen.wait(scale.is_visible, "the slider")
+        screen.drag(screen.point(scale, 0.6), screen.point(scale, 0.9))
+        screen.wait(lambda: firmware.duty > 190, "a faster fan")
+        balanced = screen.with_text(self.gtk.Gtk.ToggleButton, "Balanced")
+        self.assertFalse(balanced.get_active())
+        self.choose(screen, "Balanced")
+        screen.wait(lambda: balanced.get_active() and not fixed.get_active(), "the switch to go off")
+
+    def test_absent_without_a_control(self):
+        """Whole fan modes only: the row is hidden."""
+        self._start_service()
+        screen = self.open_window()
+        self.assertNotIn("Fixed fan speed", screen.texts())
 
 
 class TestMainPage(SettingsWindowTestCase):
@@ -233,7 +267,7 @@ class TestMainPage(SettingsWindowTestCase):
 
     def test_screenpad_slider_and_switch(self):
         """Dragging dims the panel; off and on return to the same level."""
-        scale = self.screen.widgets(self.gtk.Gtk.Scale)[0]
+        scale = self.scale_of(self.screen, "ScreenPad brightness")
         power = self.switch_of(self.screen, "ScreenPad backlight")
         self.screen.drag(self.screen.point(scale, 0.5), self.screen.point(scale, 0.25))
         self.screen.wait(lambda: self.laptop.number(nodes.SCREENPAD) < 90, "a dimmer ScreenPad")

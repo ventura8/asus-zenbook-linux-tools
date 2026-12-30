@@ -34,6 +34,9 @@ INTROSPECTION = f"""
     <method name="SetFanCurve">
       <arg type="b" direction="in"/><arg type="a{{si}}" direction="in"/>
     </method>
+    <method name="SetFanPercent">
+      <arg type="b" direction="in"/><arg type="i" direction="in"/>
+    </method>
     <method name="SetBatteryLimit"><arg type="i" direction="in"/></method>
     <method name="SetFullCharge"><arg type="b" direction="in"/></method>
     <method name="SetKeyboardBacklight"><arg type="i" direction="in"/></method>
@@ -52,6 +55,8 @@ STATE_TYPES = {
     "gpus": "aa{sv}",
     "curve": "a{si}",
     "curve_enabled": "b",
+    "fan_percent": "i",
+    "fan_percent_enabled": "b",
     "battery_limit": "i",
     "full_charge": "b",
     "battery_health": "i",
@@ -78,6 +83,7 @@ READING_TYPES = {
 FEATURES = {
     "SetFanMode": "fan-mode",
     "SetFanCurve": "fan-curve",
+    "SetFanPercent": "fan-percent",
     "SetBatteryLimit": "battery-limit",
     "SetFullCharge": "battery-full-charge",
     "SetKeyboardBacklight": "keyboard-backlight",
@@ -138,6 +144,7 @@ class SettingsService:
         self._methods: dict[str, Callable[..., None]] = {
             "SetFanMode": core.set_fan_mode,
             "SetFanCurve": core.set_fan_curve,
+            "SetFanPercent": core.set_fan_percent,
             "SetBatteryLimit": core.set_battery_limit,
             "SetFullCharge": core.set_full_charge,
             "SetKeyboardBacklight": core.set_keyboard_backlight,

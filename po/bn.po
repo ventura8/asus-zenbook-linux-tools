@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d শুধুমাত্র বাহ্যিক প্রদর্শন"
 msgstr[1] "%d শুধুমাত্র বাহ্যিক প্রদর্শন"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "কম সীমা ব্যাটারিকে বেশি দিন ভালো রাখে।"
@@ -74,17 +74,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon বা MATE-এর জন্য Display Toggle, "
 "MyASUS Settings এবং Share কীবোর্ড শর্টকাট যোগ করে।"
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 মিনিট পরে"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 সেকেন্ড পরে"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 মিনিট পরে"
@@ -107,7 +107,7 @@ msgstr "95 °C-এ ফ্যান সবসময় পূর্ণ গতি�
 msgid "Available components:"
 msgstr "উপলব্ধ উপাদান:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "ব্যাকলাইট"
@@ -116,12 +116,12 @@ msgstr "ব্যাকলাইট"
 msgid "Balanced"
 msgstr "সুষম"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "ব্যাটারি"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "ব্যাটারির স্বাস্থ্য"
@@ -138,12 +138,12 @@ msgstr "ক্যামেরা সক্ষম"
 msgid "Camera privacy"
 msgstr "ক্যামেরা গোপনীয়তা"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "চার্জ চক্র: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "চার্জের সীমা"
@@ -152,7 +152,7 @@ msgstr "চার্জের সীমা"
 msgid "Choose components"
 msgstr "উপাদান নির্বাচন করুন"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "প্রসেসরের তাপমাত্রা অনুযায়ী শীতলীকরণ বেছে নিন"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "বর্তমান প্রদর্শন বিন্যাস"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "নিজস্ব কার্ভ"
@@ -220,7 +220,7 @@ msgstr "প্রদর্শন মোড"
 msgid "Displays, sound, network and everything else"
 msgstr "ডিসপ্লে, শব্দ, নেটওয়ার্ক এবং বাকি সবকিছু"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "কার্ভ সম্পাদনা করুন"
@@ -233,17 +233,27 @@ msgstr "কমা দ্বারা পৃথক করা উপাদান �
 msgid "Fan profile"
 msgstr "ফ্যান প্রোফাইল"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "ফ্যানের গতি"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "ফ্যানের নির্দিষ্ট গতি"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "পূর্ণ গতি"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "প্রসেসর গরম থাকলে ফ্যান পূর্ণ গতিতে চলে"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "একবার সম্পূর্ণ চার্জ করুন"
@@ -260,7 +270,7 @@ msgstr "জিনোম শর্টকাট কনফিগার করা �
 msgid "Hardware features for your Linux desktop"
 msgstr "আপনার লিনাক্স ডেস্কটপের জন্য হার্ডওয়্যার বৈশিষ্ট্য"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "উচ্চ"
@@ -325,7 +335,7 @@ msgstr "অবৈধ নির্বাচন: %s। সংখ্যা (1,2,3,4
 msgid "KDE Plasma shortcuts configured."
 msgstr "কেডিই প্লাজমা শর্টকাট কনফিগার করা হয়েছে।"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "কীবোর্ড"
@@ -339,7 +349,7 @@ msgstr "LXQt গ্লোবাল কী কনফিগার করা হয
 msgid "Load: %d%%"
 msgstr "লোড: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "নিম্ন"
@@ -357,7 +367,7 @@ msgstr "প্রধান প্রদর্শন"
 msgid "Main display only"
 msgstr "শুধুমাত্র প্রধান প্রদর্শন"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "মাঝারি"
@@ -372,7 +382,7 @@ msgstr "মেমরি: %s"
 msgid "Mode: %s"
 msgstr "মোড: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "কখনও না"
@@ -391,7 +401,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "চালু"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "কর্মক্ষমতা"
@@ -417,7 +427,7 @@ msgstr "সব প্রস্তাবিত উপাদান ইনস্ট
 msgid "Processor temperature"
 msgstr "প্রসেসরের তাপমাত্রা"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "নীরব"
@@ -431,7 +441,7 @@ msgstr "শান্ত (নিরব)"
 msgid "Reset"
 msgstr "রিসেট করুন"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "পূর্ণ হলে বা 24 ঘণ্টা পরে সীমায় ফিরে যায়।"
@@ -532,7 +542,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "টাচপ্যাড শেয়ার অঙ্গভঙ্গি শ্রোতা ইনস্টল এবং সক্রিয়।"
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "টাইপ না করলে বন্ধ করুন"
@@ -564,7 +574,7 @@ msgstr "কেন এই ডায়ালগ?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE শর্টকাট কনফিগার করা হয়েছে।"
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook সেটিংস ইনস্টল হয়েছে।"
 

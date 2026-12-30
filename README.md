@@ -77,7 +77,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.2.0 && cd "$(mktemp -d)" &&
+TAG=v1.3.0 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -215,7 +215,8 @@ system's light or dark style, accent colour and language, and hides what your
 laptop does not have.
 
 * **Cooling:** live temperature and fan speed; Quiet, Balanced, Performance or
-  Full speed; or a **custom curve** that switches between them by CPU temperature.
+  Full speed; a **fixed fan speed** from 30 to 100 %, where the laptop accepts one; or
+  a **custom curve** that switches between the modes by CPU temperature.
 * **Processor and graphics:** live load, clock, power and memory of the processor
   and of each graphics card, with the cards' temperatures.
 * **Battery:** charge limit of 60, 80 or 100 %, a one-time full charge that ends
@@ -224,10 +225,15 @@ laptop does not have.
 * **ScreenPad:** on or off, and brightness.
 * **System Settings:** a link to your desktop's own Settings app.
 
-The curve is stepped because the tested firmware accepts whole fan modes, not
-percentages. The fan runs at full speed from 95 °C whatever the curve says, and
+The curve is stepped: it switches between whole fan modes. The fan runs at full speed from 95 °C whatever the curve says, and
 returns to automatic control if the service stops, crashes or loses the sensor.
-The fan key, or choosing a mode, turns the curve off.
+The fan key, or choosing a mode, turns the curve or the fixed speed off.
+
+The fixed speed is shown only where it can work: laptops whose driver offers a fan
+percentage, and laptops with the same ASUS fan command in their firmware as the UX582HS,
+the only model it was tested on. The second kind needs a kernel with the ACPI debugger
+(Ubuntu has it) and usually Secure Boot turned off. The fan goes to full speed at 90 °C
+and returns to your setting after 10 seconds below 80 °C.
 
 The window needs PyGObject, GTK 4 and libadwaita 1.4 or later. GNOME includes
 them. On other desktops install `gir1.2-gtk-4.0 gir1.2-adw-1` (Debian, Ubuntu),

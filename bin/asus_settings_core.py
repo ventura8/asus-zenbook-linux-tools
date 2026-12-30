@@ -5,9 +5,12 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable
+from typing import NamedTuple
 
 from asus_fan_curve import CurveError, validate_curve
+from asus_fan_duty import MAX_PERCENT, MIN_PERCENT
 from asus_settings_cpu import ProcessorMonitor
+from asus_settings_fan_percent import PercentHolder
 from asus_settings_follower import CurveFollower
 from asus_settings_gpu import GraphicsMonitor
 from asus_settings_hardware import Hardware, HardwareError
@@ -24,6 +27,13 @@ class InvalidRequest(ValueError):
     """The caller asked for a value outside the supported choices."""
 
 
+class FanDrivers(NamedTuple):
+    """Everything that can drive the fan; at most one is active."""
+
+    curve: CurveFollower
+    percent: PercentHolder
+
+
 class SettingsCore:
     """Validate requests, drive the hardware and remember the choices."""
 
@@ -38,7 +48,7 @@ class SettingsCore:
         self.store = store
         self.saved = store.load()
         self._wall = wall
-        self.fan = CurveFollower(hardware, monotonic)
+        self.fan = FanDrivers(CurveFollower(hardware, monotonic), PercentHolder(hardware, monotonic))
         self.live: dict[str, Callable[[], object]] = {
             "cpu": ProcessorMonitor(hardware, monotonic).reading,
             "gpus": GraphicsMonitor(hardware, monotonic).readings,
@@ -50,7 +60,7 @@ class SettingsCore:
 
     def start(self) -> None:
         """Re-apply saved choices after boot; one failure must not stop others."""
-        for restore in (self._restore_battery, self._restore_curve):
+        for restore in (self._restore_battery, self._restore_fan):
             try:
                 restore()
             except (HardwareError, OSError):
@@ -61,32 +71,42 @@ class SettingsCore:
         if wanted is not None and self.hardware.battery_limit() not in (None, wanted):
             self.hardware.set_battery_limit(wanted)
 
+    def _restore_fan(self) -> None:
+        self._restore_curve()
+        if self.saved.fan_percent_enabled and self.fan.percent.supported:
+            self.fan.percent.start(self.saved.fan_percent)
+
     def _restore_curve(self) -> None:
         if self.saved.curve_enabled:
-            self._end_curve_when(not self.fan.start(self.saved.curve))
+            self._end_curve_when(not self.fan.curve.start(self.saved.curve))
 
     def stop(self) -> None:
         """Give the fan back to the firmware before exiting."""
         self.keyboard.configure(0)
-        self.fan.release()
+        self._release_fan()
 
     def suspend(self) -> None:
         """Leave the firmware in charge while the laptop sleeps."""
-        self.fan.release()
+        self._release_fan()
+
+    def _release_fan(self) -> None:
+        self.fan.curve.release()
+        self.fan.percent.release()
 
     def resume(self) -> None:
-        """Start the curve afresh; temperatures changed during sleep."""
-        self._restore_curve()
+        """Drive the fan afresh; temperatures changed during sleep."""
+        self._restore_fan()
 
     @property
     def needs_ticks(self) -> bool:
         """Whether periodic work is pending."""
-        return self.fan.active or bool(self.keyboard.timeout) or self.saved.full_charge_until is not None
+        return self.fan.curve.active or self.fan.percent.active or bool(self.keyboard.timeout) or self.saved.full_charge_until is not None
 
     def tick(self) -> None:
         """Periodic work; failures end in the firmware's own fan control."""
-        if self.fan.active:
-            self._end_curve_when(not self.fan.tick())
+        if self.fan.curve.active:
+            self._end_curve_when(not self.fan.curve.tick())
+        self._check_percent()
         self.keyboard.tick()
         if self._full_charge_done():
             self._end_full_charge()
@@ -97,6 +117,16 @@ class SettingsCore:
         """Remember that the curve stopped, so it does not return after a restart."""
         if ended and self.saved.curve_enabled:
             self.saved.curve_enabled = False
+            self.store.save(self.saved)
+
+    def _check_percent(self) -> None:
+        if self.fan.percent.active and not self.fan.percent.tick():
+            self._forget_percent()
+
+    def _forget_percent(self) -> None:
+        """Remember that the fixed speed ended, so it does not return after a restart."""
+        if self.saved.fan_percent_enabled:
+            self.saved.fan_percent_enabled = False
             self.store.save(self.saved)
 
     # Requests ----------------------------------------------------------------
@@ -111,7 +141,9 @@ class SettingsCore:
             "fan_rpm": hardware.fan_rpm(),
             **{name: read() for name, read in self.live.items()},
             "curve": self.saved.curve,
-            "curve_enabled": self.fan.active,
+            "curve_enabled": self.fan.curve.active,
+            "fan_percent": self.saved.fan_percent if self.fan.percent.supported else None,
+            "fan_percent_enabled": self.fan.percent.active,
             "battery_limit": self._shown_battery_limit(),
             "full_charge": self.saved.full_charge_until is not None,
             "battery_health": hardware.battery_health(),
@@ -129,11 +161,12 @@ class SettingsCore:
         return self.hardware.battery_limit()
 
     def set_fan_mode(self, mode: str) -> None:
-        """A fixed mode replaces the curve."""
+        """A fixed mode replaces the curve and the fixed speed."""
         if mode not in self.hardware.fan_modes():
             raise InvalidRequest("fan mode")
-        self.fan.release()
+        self._release_fan()
         self._end_curve_when(True)
+        self._forget_percent()
         self.hardware.set_fan_mode(mode)
 
     def set_fan_curve(self, enabled: bool, raw: dict[str, int]) -> None:
@@ -144,11 +177,28 @@ class SettingsCore:
             raise InvalidRequest(str(error)) from error
         if not set(curve) <= set(self.hardware.fan_modes()):
             raise InvalidRequest("cooling level not available")
+        if enabled:
+            self.fan.percent.release()
+            self._forget_percent()
         self.saved.curve = curve
         self.saved.curve_enabled = enabled
         self.store.save(self.saved)
-        self.fan.release()
+        self.fan.curve.release()
         self._restore_curve()
+
+    def set_fan_percent(self, enabled: bool, percent: int) -> None:
+        """Save a fixed fan speed and start or stop holding it."""
+        if not self.fan.percent.supported or not MIN_PERCENT <= percent <= MAX_PERCENT:
+            raise InvalidRequest("fan percentage")
+        if enabled:
+            self.fan.curve.release()
+            self._end_curve_when(True)
+            self.fan.percent.start(percent)
+        else:
+            self.fan.percent.release()
+        self.saved.fan_percent = percent
+        self.saved.fan_percent_enabled = enabled
+        self.store.save(self.saved)
 
     def set_battery_limit(self, percent: int) -> None:
         """Save and apply a charge limit; ends a pending full charge."""

@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d 仅外接显示器"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "较低的上限可让电池更长久地保持健康。"
@@ -72,17 +72,17 @@ msgstr ""
 "为 GNOME、KDE Plasma、XFCE、LXQt、Cinnamon 或 MATE 添加 Display Toggle、"
 "MyASUS Settings 和 Share 键盘快捷键。"
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 分钟后"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 秒后"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 分钟后"
@@ -105,7 +105,7 @@ msgstr "达到 95 °C 时，风扇始终全速运转。"
 msgid "Available components:"
 msgstr "可用组件："
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "背光"
@@ -114,12 +114,12 @@ msgstr "背光"
 msgid "Balanced"
 msgstr "平衡"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "电池"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "电池健康"
@@ -136,12 +136,12 @@ msgstr "相机已启用"
 msgid "Camera privacy"
 msgstr "相机隐私"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "充电循环次数：%d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "充电上限"
@@ -150,7 +150,7 @@ msgstr "充电上限"
 msgid "Choose components"
 msgstr "选择组件"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "根据处理器温度选择散热强度"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "当前显示布局"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "自定义曲线"
@@ -218,7 +218,7 @@ msgstr "显示方式"
 msgid "Displays, sound, network and everything else"
 msgstr "显示器、声音、网络及其他所有设置"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "编辑曲线"
@@ -231,17 +231,27 @@ msgstr "输入组件编号或名称，以逗号分隔。"
 msgid "Fan profile"
 msgstr "粉丝简介"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "风扇转速"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "固定风扇转速"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "全速"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "处理器过热时自动切换到全速"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "充满一次"
@@ -258,7 +268,7 @@ msgstr "配置 GNOME 快捷方式。"
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux 桌面的硬件功能"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "高"
@@ -323,7 +333,7 @@ msgstr "无效选择：%s。请输入数字 (1,2,3,4)、组件名称或 all 或 
 msgid "KDE Plasma shortcuts configured."
 msgstr "配置 KDE Plasma 快捷方式。"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "键盘"
@@ -337,7 +347,7 @@ msgstr "LXQt 全局键已配置。"
 msgid "Load: %d%%"
 msgstr "负载：%d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "低"
@@ -355,7 +365,7 @@ msgstr "主显示"
 msgid "Main display only"
 msgstr "仅主显示屏"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "中"
@@ -370,7 +380,7 @@ msgstr "内存：%s"
 msgid "Mode: %s"
 msgstr "模式：%s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "从不"
@@ -389,7 +399,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "开"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "性能"
@@ -414,7 +424,7 @@ msgstr "按 Enter 安装所有推荐组件，或输入 'all' 或 'none' 。"
 msgid "Processor temperature"
 msgstr "处理器温度"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "安静"
@@ -428,7 +438,7 @@ msgstr "安静（安静）"
 msgid "Reset"
 msgstr "重置"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "充满后或 24 小时后恢复充电上限。"
@@ -525,7 +535,7 @@ msgstr "已安装触摸板共享手势侦听器（在此环境中未验证活动
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "触摸板共享手势侦听器已安装并处于活动状态。"
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "不打字时关闭"
@@ -557,7 +567,7 @@ msgstr "为什么会出现这个对话框？"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE 快捷方式已配置。"
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook 设置已安装。"
 

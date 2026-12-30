@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d Зөвхөн гадаад дэлгэц"
 msgstr[1] "%d зөвхөн гадаад дэлгэц"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Доод хязгаар нь батарейг илүү удаан сайн байлгана."
@@ -76,17 +76,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon эсвэл MATE-д Display Toggle, MyASUS "
 "Settings болон Share гарын товчлол нэмнэ."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 минутын дараа"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 секундийн дараа"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 минутын дараа"
@@ -109,7 +109,7 @@ msgstr "95 °C-д сэнс үргэлж бүрэн хурдаар ажиллан
 msgid "Available components:"
 msgstr "Боломжтой бүрэлдэхүүн хэсгүүд:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Арын гэрэл"
@@ -118,12 +118,12 @@ msgstr "Арын гэрэл"
 msgid "Balanced"
 msgstr "Тэнцвэртэй"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Батарей"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Батарейн төлөв байдал"
@@ -140,12 +140,12 @@ msgstr "Камерыг идэвхжүүлсэн"
 msgid "Camera privacy"
 msgstr "Камерын нууцлал"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Цэнэглэлтийн мөчлөг: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Цэнэглэх хязгаар"
@@ -154,7 +154,7 @@ msgstr "Цэнэглэх хязгаар"
 msgid "Choose components"
 msgstr "Бүрэлдэхүүн хэсгүүдийг сонгох"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Процессорын температураар хөргөлтийг сонгох"
@@ -208,7 +208,7 @@ msgid "Current display layout"
 msgstr "Одоогийн дэлгэцийн зохион байгуулалт"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Өөрийн муруй"
@@ -222,7 +222,7 @@ msgstr "Дэлгэцийн горим"
 msgid "Displays, sound, network and everything else"
 msgstr "Дэлгэц, дуу, сүлжээ болон бусад бүх зүйл"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Муруйг засах"
@@ -236,17 +236,27 @@ msgstr ""
 msgid "Fan profile"
 msgstr "Фен профайл"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Сэнсний хурд"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Сэнсний тогтмол хурд"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Бүрэн хурд"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Процессор халуун үед бүрэн хурдаар ажиллана"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Нэг удаа бүрэн цэнэглэх"
@@ -263,7 +273,7 @@ msgstr "GNOME товчлолуудыг тохируулсан."
 msgid "Hardware features for your Linux desktop"
 msgstr "Таны Linux ширээний компьютерт зориулсан техник хангамжийн онцлогууд"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Өндөр"
@@ -330,7 +340,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE плазмын товчлолыг тохируулсан."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Гар"
@@ -344,7 +354,7 @@ msgstr "LXQt Глобал Түлхүүрийг тохируулсан."
 msgid "Load: %d%%"
 msgstr "Ачаалал: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Бага"
@@ -362,7 +372,7 @@ msgstr "Үндсэн дэлгэц"
 msgid "Main display only"
 msgstr "Зөвхөн үндсэн дэлгэц"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Дунд"
@@ -377,7 +387,7 @@ msgstr "Санах ой: %s"
 msgid "Mode: %s"
 msgstr "Горим: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Хэзээ ч үгүй"
@@ -396,7 +406,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Асаалттай"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Гүйцэтгэл"
@@ -425,7 +435,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Процессорын температур"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Чимээгүй"
@@ -439,7 +449,7 @@ msgstr "Чимээгүй (чимээгүй)"
 msgid "Reset"
 msgstr "Сэргээх"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Дүүрсэн үед эсвэл 24 цагийн дараа хязгаартаа буцна."
@@ -543,7 +553,7 @@ msgid "Touchpad Share gesture listener installed and active."
 msgstr ""
 "Мэдрэгч самбар Хуваалцах дохио сонсогч суулгасан бөгөөд идэвхтэй байна."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Бичихгүй үед унтраах"
@@ -576,7 +586,7 @@ msgstr "Яагаад энэ харилцах цонх вэ?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE товчлолуудыг тохируулсан."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook тохиргоо суулгагдлаа."
 

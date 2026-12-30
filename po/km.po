@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d ការបង្ហាញខាងក្រៅតែប៉ុណ្ណោះ"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "ដែនកំណត់ទាបជាងជួយរក្សាថ្មឱ្យនៅល្អបានយូរជាង។"
@@ -72,17 +72,17 @@ msgstr ""
 "បន្ថែមផ្លូវកាត់ក្តារចុច Display Toggle, MyASUS Settings និង Share សម្រាប់ GNOME, KDE "
 "Plasma, XFCE, LXQt, Cinnamon ឬ MATE។"
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "បន្ទាប់ពី 1 នាទី"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "បន្ទាប់ពី 30 វិនាទី"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "បន្ទាប់ពី 5 នាទី"
@@ -105,7 +105,7 @@ msgstr "នៅ 95 °C កង្ហារតែងតែដំណើរការ�
 msgid "Available components:"
 msgstr "សមាសធាតុដែលអាចប្រើបាន៖"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "ភ្លើងក្រោយ"
@@ -114,12 +114,12 @@ msgstr "ភ្លើងក្រោយ"
 msgid "Balanced"
 msgstr "មានតុល្យភាព"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "ថ្ម"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "សុខភាពថ្ម"
@@ -136,12 +136,12 @@ msgstr "បានបើកកាមេរ៉ា"
 msgid "Camera privacy"
 msgstr "ឯកជនភាពកាមេរ៉ា"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "ចំនួនជុំសាក៖ %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "ដែនកំណត់ការសាក"
@@ -150,7 +150,7 @@ msgstr "ដែនកំណត់ការសាក"
 msgid "Choose components"
 msgstr "ជ្រើសរើសសមាសធាតុ"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "ជ្រើសរើសការធ្វើឱ្យត្រជាក់តាមសីតុណ្ហភាពអង្គដំណើរការ"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "ប្លង់បង្ហាញបច្ចុប្បន្ន"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "ខ្សែកោងផ្ទាល់ខ្លួន"
@@ -218,7 +218,7 @@ msgstr "របៀបបង្ហាញ"
 msgid "Displays, sound, network and everything else"
 msgstr "អេក្រង់ សំឡេង បណ្ដាញ និងអ្វីៗផ្សេងទៀតទាំងអស់"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "កែខ្សែកោង"
@@ -231,17 +231,27 @@ msgstr "បញ្ចូលលេខ ឬឈ្មោះសមាសភាគ ដ�
 msgid "Fan profile"
 msgstr "កម្រងព័ត៌មានអ្នកគាំទ្រ"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "ល្បឿនកង្ហារ"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "ល្បឿនកង្ហារថេរ"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "ល្បឿនពេញ"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "ប្តូរទៅល្បឿនពេញ ខណៈពេលអង្គដំណើរការក្តៅ"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "សាកពេញម្ដង"
@@ -258,7 +268,7 @@ msgstr "ផ្លូវកាត់ GNOME ត្រូវបានកំណត�
 msgid "Hardware features for your Linux desktop"
 msgstr "លក្ខណៈពិសេសផ្នែករឹងសម្រាប់កុំព្យូទ័រលើតុ Linux របស់អ្នក។"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "ខ្ពស់"
@@ -323,7 +333,7 @@ msgstr "ការជ្រើសមិនត្រឹមត្រូវ: %s។ �
 msgid "KDE Plasma shortcuts configured."
 msgstr "ផ្លូវកាត់ KDE Plasma បានកំណត់រចនាសម្ព័ន្ធ។"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "ក្ដារចុច"
@@ -337,7 +347,7 @@ msgstr "LXQt Global Keys បានកំណត់រចនាសម្ព័ន�
 msgid "Load: %d%%"
 msgstr "បន្ទុក៖ %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "ទាប"
@@ -355,7 +365,7 @@ msgstr "ការបង្ហាញសំខាន់"
 msgid "Main display only"
 msgstr "ការបង្ហាញសំខាន់តែប៉ុណ្ណោះ"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "មធ្យម"
@@ -370,7 +380,7 @@ msgstr "អង្គចងចាំ៖ %s"
 msgid "Mode: %s"
 msgstr "របៀប៖ %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "កុំបិទ"
@@ -389,7 +399,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "បើក"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "សមត្ថភាព"
@@ -414,7 +424,7 @@ msgstr "ចុច Enter ដើម្បីដំឡើងសមាសភាគ�
 msgid "Processor temperature"
 msgstr "សីតុណ្ហភាពអង្គដំណើរការ"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "ស្ងាត់"
@@ -428,7 +438,7 @@ msgstr "ស្ងាត់ (ស្ងាត់)"
 msgid "Reset"
 msgstr "កំណត់ឡើងវិញ"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "ត្រឡប់ទៅដែនកំណត់វិញពេលថ្មពេញ ឬបន្ទាប់ពី 24 ម៉ោង។"
@@ -528,7 +538,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture listener ត្រូវបានដំឡើង និងសកម្ម។"
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "បិទពេលមិនវាយអក្សរ"
@@ -560,7 +570,7 @@ msgstr "ហេតុអ្វីបានជាប្រអប់នេះ?"
 msgid "XFCE shortcuts configured."
 msgstr "ផ្លូវកាត់ XFCE ត្រូវបានកំណត់រចនាសម្ព័ន្ធ។"
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "បានដំឡើងការកំណត់ ZenBook។"
 

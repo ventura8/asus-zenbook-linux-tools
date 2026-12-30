@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d onyesho la nje pekee"
 msgstr[1] "%d maonyesho ya nje pekee"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Kikomo cha chini huweka betri katika hali nzuri kwa muda mrefu zaidi."
@@ -75,17 +75,17 @@ msgstr ""
 "Inaongeza njia za mkato za kibodi Display Toggle, MyASUS Settings na Share "
 "kwa GNOME, KDE Plasma, XFCE, LXQt, Cinnamon au MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Baada ya dakika 1"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Baada ya sekunde 30"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Baada ya dakika 5"
@@ -108,7 +108,7 @@ msgstr "Kwenye 95 °C feni huzunguka kwa kasi kamili kila wakati."
 msgid "Available components:"
 msgstr "Vipengele vinavyopatikana:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Taa ya nyuma"
@@ -117,12 +117,12 @@ msgstr "Taa ya nyuma"
 msgid "Balanced"
 msgstr "Imesawazishwa"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Betri"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Afya ya betri"
@@ -139,12 +139,12 @@ msgstr "Kamera imewashwa"
 msgid "Camera privacy"
 msgstr "Faragha ya kamera"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Mizunguko ya chaji: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Kikomo cha chaji"
@@ -153,7 +153,7 @@ msgstr "Kikomo cha chaji"
 msgid "Choose components"
 msgstr "Chagua vipengele"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Chagua upoezaji kulingana na halijoto ya kichakataji"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "Mpangilio wa maonyesho ya sasa"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Mkunjo maalum"
@@ -221,7 +221,7 @@ msgstr "Hali ya kuonyesha"
 msgid "Displays, sound, network and everything else"
 msgstr "Skrini, sauti, mtandao na mengine yote"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Hariri mkunjo"
@@ -234,17 +234,27 @@ msgstr "Weka nambari za vijenzi au majina, yakitenganishwa na koma."
 msgid "Fan profile"
 msgstr "Wasifu wa shabiki"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Kasi ya feni"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Kasi isiyobadilika ya feni"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Kasi kamili"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Hutumia kasi kamili wakati kichakataji kina joto kali"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Chaji kikamilifu mara moja"
@@ -261,7 +271,7 @@ msgstr "Njia za mkato za GNOME zimesanidiwa."
 msgid "Hardware features for your Linux desktop"
 msgstr "Vipengele vya maunzi kwa eneo-kazi lako la Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Juu"
@@ -330,7 +340,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Njia za mkato za Plasma za KDE zimesanidiwa."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Kibodi"
@@ -344,7 +354,7 @@ msgstr "Vifunguo vya LXQt Global vimesanidiwa."
 msgid "Load: %d%%"
 msgstr "Mzigo: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Chini"
@@ -362,7 +372,7 @@ msgstr "Onyesho kuu"
 msgid "Main display only"
 msgstr "Onyesho kuu pekee"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Wastani"
@@ -377,7 +387,7 @@ msgstr "Kumbukumbu: %s"
 msgid "Mode: %s"
 msgstr "Njia: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Kamwe"
@@ -396,7 +406,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Washa"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Utendaji"
@@ -425,7 +435,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Halijoto ya kichakataji"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Kimya"
@@ -439,7 +449,7 @@ msgstr "Kimya (Kimya)"
 msgid "Reset"
 msgstr "Weka upya"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Hurudi kwenye kikomo betri ikijaa au baada ya saa 24."
@@ -544,7 +554,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Shiriki kisikilizaji cha ishara imesakinishwa na inatumika."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Zima wakati huchapi"
@@ -578,7 +588,7 @@ msgstr "Kwa nini mazungumzo haya?"
 msgid "XFCE shortcuts configured."
 msgstr "Njia za mkato za XFCE zimesanidiwa."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Mipangilio ya ZenBook imesakinishwa."
 

@@ -35,7 +35,7 @@ msgstr[0] "%d תצוגה חיצונית בלבד"
 msgstr[1] "%d צגים חיצוניים בלבד"
 msgstr[2] "%d צגים חיצוניים בלבד"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "מגבלה נמוכה יותר שומרת על תקינות הסוללה לזמן רב יותר."
@@ -77,17 +77,17 @@ msgstr ""
 "מוסיף קיצורי מקלדת Display Toggle, MyASUS Settings ו-Share עבור GNOME, KDE "
 "Plasma, XFCE, LXQt, Cinnamon או MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "לאחר דקה אחת"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "לאחר 30 שניות"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "לאחר 5 דקות"
@@ -110,7 +110,7 @@ msgstr "ב־95 °C המאוורר פועל תמיד במהירות מלאה."
 msgid "Available components:"
 msgstr "רכיבים זמינים:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "תאורה אחורית"
@@ -119,12 +119,12 @@ msgstr "תאורה אחורית"
 msgid "Balanced"
 msgstr "מאוזן"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "סוללה"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "תקינות הסוללה"
@@ -141,12 +141,12 @@ msgstr "המצלמה מופעלת"
 msgid "Camera privacy"
 msgstr "פרטיות המצלמה"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "מחזורי טעינה: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "מגבלת טעינה"
@@ -155,7 +155,7 @@ msgstr "מגבלת טעינה"
 msgid "Choose components"
 msgstr "בחר רכיבים"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "בחירת הקירור לפי טמפרטורת המעבד"
@@ -209,7 +209,7 @@ msgid "Current display layout"
 msgstr "פריסת תצוגה נוכחית"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "עקומה מותאמת אישית"
@@ -223,7 +223,7 @@ msgstr "מצב תצוגה"
 msgid "Displays, sound, network and everything else"
 msgstr "תצוגות, שמע, רשת וכל השאר"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "עריכת העקומה"
@@ -236,17 +236,27 @@ msgstr "הזן מספרים או שמות של רכיבים, מופרדים בפ
 msgid "Fan profile"
 msgstr "פרופיל מעריצים"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "מהירות המאוורר"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "מהירות מאוורר קבועה"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "מהירות מלאה"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "עובר למהירות מלאה כל עוד המעבד חם"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "טעינה מלאה פעם אחת"
@@ -263,7 +273,7 @@ msgstr "קיצורי דרך של GNOME מוגדרים."
 msgid "Hardware features for your Linux desktop"
 msgstr "תכונות חומרה עבור שולחן העבודה של לינוקס שלך"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "גבוהה"
@@ -329,7 +339,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "קיצורי דרך של KDE Plasma מוגדרים."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "מקלדת"
@@ -343,7 +353,7 @@ msgstr "LXQt Global Keys מוגדרים."
 msgid "Load: %d%%"
 msgstr "עומס: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "נמוכה"
@@ -361,7 +371,7 @@ msgstr "תצוגה ראשית"
 msgid "Main display only"
 msgstr "תצוגה ראשית בלבד"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "בינונית"
@@ -376,7 +386,7 @@ msgstr "זיכרון: %s"
 msgid "Mode: %s"
 msgstr "מצב: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "אף פעם"
@@ -395,7 +405,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "פועל"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "ביצועים"
@@ -421,7 +431,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "טמפרטורת המעבד"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "שקט"
@@ -435,7 +445,7 @@ msgstr "שקט (שקט)"
 msgid "Reset"
 msgstr "איפוס"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "חוזר למגבלה כשהסוללה מלאה או לאחר 24 שעות."
@@ -533,7 +543,7 @@ msgstr "מותקן מאזין מחוות שיתוף לוח מגע (מצב פעי
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "מאזין מחוות שיתוף משטח מגע מותקן ופעיל."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "כיבוי כשלא מקלידים"
@@ -565,7 +575,7 @@ msgstr "למה הדיאלוג הזה?"
 msgid "XFCE shortcuts configured."
 msgstr "קיצורי דרך XFCE מוגדרים."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "הגדרות ZenBook הותקנו."
 
