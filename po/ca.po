@@ -36,7 +36,7 @@ msgstr[0] "%d només amb pantalla externa"
 msgstr[1] "%d només pantalles externes"
 msgstr[2] "%d només pantalles externes"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Un límit més baix manté la bateria en bon estat durant més temps."
@@ -80,17 +80,17 @@ msgstr ""
 "Afegeix les dreceres de teclat Display Toggle, MyASUS Settings i Share per a "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon o MATE."
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "Al cap d'1 minut"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "Al cap de 30 segons"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "Al cap de 5 minuts"
@@ -113,7 +113,7 @@ msgstr "A 95 °C el ventilador sempre funciona a màxima velocitat."
 msgid "Available components:"
 msgstr "Components disponibles:"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "Retroil·luminació"
@@ -122,34 +122,34 @@ msgstr "Retroil·luminació"
 msgid "Balanced"
 msgstr "Equilibrat"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "Bateria"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "Salut de la bateria"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "Càmera desactivada"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "Càmera activada"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "Privadesa de la càmera"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Cicles de càrrega: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "Límit de càrrega"
@@ -158,7 +158,7 @@ msgstr "Límit de càrrega"
 msgid "Choose components"
 msgstr "Trieu components"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Trieu la refrigeració segons la temperatura del processador"
@@ -201,7 +201,7 @@ msgstr "Configura les dreceres de MATE per a %s..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Configura les dreceres de XFCE per a %s..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "Refrigeració"
@@ -212,7 +212,7 @@ msgid "Current display layout"
 msgstr "Disposició actual de la pantalla"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "Corba personalitzada"
@@ -226,7 +226,7 @@ msgstr "Mode de visualització"
 msgid "Displays, sound, network and everything else"
 msgstr "Pantalles, so, xarxa i tota la resta"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "Edita la corba"
@@ -239,7 +239,7 @@ msgstr "Introduïu números o noms de components, separats per comes."
 msgid "Fan profile"
 msgstr "Perfil de fan"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "Velocitat del ventilador"
@@ -249,7 +249,7 @@ msgstr "Velocitat del ventilador"
 msgid "Full speed"
 msgstr "Velocitat màxima"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "Carrega completament una vegada"
@@ -266,7 +266,7 @@ msgstr "Dreceres de GNOME configurades."
 msgid "Hardware features for your Linux desktop"
 msgstr "Funcions de maquinari per al vostre escriptori Linux"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "Alta"
@@ -287,7 +287,7 @@ msgstr "Instal·lació cancel·lada per l'usuari."
 msgid "Installation complete."
 msgstr "Instal·lació completa."
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "S'han actualitzat els components instal·lats."
 
@@ -336,7 +336,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Dreceres de KDE Plasma configurades."
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "Teclat"
@@ -345,7 +345,12 @@ msgstr "Teclat"
 msgid "LXQt Global Keys configured."
 msgstr "Claus globals LXQt configurades."
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "Càrrega: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "Baixa"
@@ -363,17 +368,22 @@ msgstr "Pantalla principal"
 msgid "Main display only"
 msgstr "Només la pantalla principal"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "Mitjana"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "Memòria: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Mode: %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "Mai"
@@ -416,7 +426,7 @@ msgstr ""
 "Premeu Enter per instal·lar tots els components recomanats, o introduïu "
 "'all' o 'none'."
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "Temperatura del processador"
@@ -435,7 +445,7 @@ msgstr "Silenci (Silenci)"
 msgid "Reset"
 msgstr "Restableix"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Torna al límit quan està plena o al cap de 24 hores."
@@ -498,7 +508,7 @@ msgstr "Comença a (°C)"
 msgid "System Settings"
 msgstr "Paràmetres del sistema"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "No s'han pogut obrir els paràmetres del sistema."
@@ -512,7 +522,7 @@ msgstr "Mode de selecció de text."
 msgid "The ASUS settings service is not running."
 msgstr "El servei de paràmetres d'ASUS no s'està executant."
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "No s'ha pogut aplicar el canvi."
@@ -539,10 +549,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share oient de gestos instal·lat i actiu."
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Apaga quan no s'escriu"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "Apagada per estalviar energia"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "Utilitza el sensor de temperatura del processador"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -562,7 +582,7 @@ msgstr "Per què aquest diàleg?"
 msgid "XFCE shortcuts configured."
 msgstr "Dreceres XFCE configurades."
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "S'han instal·lat els paràmetres de ZenBook."
 

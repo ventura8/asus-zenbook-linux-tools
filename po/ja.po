@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d 外部ディスプレイのみ"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "上限を低くすると、バッテリーを長く良好な状態に保てます。"
@@ -74,17 +74,17 @@ msgstr ""
 "GNOME、KDE Plasma、XFCE、LXQt、Cinnamon、または MATE 向けに Display Toggle、"
 "MyASUS Settings、Share のキーボードショートカットを追加します。"
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "1 分後"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 秒後"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 分後"
@@ -107,7 +107,7 @@ msgstr "95 °C になると、ファンは常に最大速度で回転します�
 msgid "Available components:"
 msgstr "利用可能なコンポーネント:"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "バックライト"
@@ -116,34 +116,34 @@ msgstr "バックライト"
 msgid "Balanced"
 msgstr "バランスの取れた"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "バッテリー"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "バッテリーの状態"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "カメラが無効になっています"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "カメラが有効になっています"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "カメラのプライバシー"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "充電サイクル: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "充電の上限"
@@ -152,7 +152,7 @@ msgstr "充電の上限"
 msgid "Choose components"
 msgstr "コンポーネントの選択"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "プロセッサーの温度に応じて冷却を選択"
@@ -195,7 +195,7 @@ msgstr "%s の MATE ショートカットを構成する..."
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s の XFCE ショートカットを構成する..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "冷却"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "現在の表示レイアウト"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "カスタムカーブ"
@@ -220,7 +220,7 @@ msgstr "表示モード"
 msgid "Displays, sound, network and everything else"
 msgstr "ディスプレイ、サウンド、ネットワーク、その他すべて"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "カーブを編集"
@@ -233,7 +233,7 @@ msgstr "コンポーネントの番号または名前をカンマで区切って
 msgid "Fan profile"
 msgstr "ファンプロフィール"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "ファンの速度"
@@ -243,7 +243,7 @@ msgstr "ファンの速度"
 msgid "Full speed"
 msgstr "最大速度"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "一度だけ満充電にする"
@@ -260,7 +260,7 @@ msgstr "GNOME ショートカットが設定されました。"
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux デスクトップのハードウェア機能"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "高"
@@ -281,7 +281,7 @@ msgstr "ユーザーによってインストールがキャンセルされまし
 msgid "Installation complete."
 msgstr "インストールが完了しました。"
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "インストール済みのコンポーネントを更新しました。"
 
@@ -327,7 +327,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma ショートカットが構成されました。"
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "キーボード"
@@ -336,7 +336,12 @@ msgstr "キーボード"
 msgid "LXQt Global Keys configured."
 msgstr "LXQt グローバル キーが設定されました。"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "負荷: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "低"
@@ -354,17 +359,22 @@ msgstr "メインディスプレイ"
 msgid "Main display only"
 msgstr "メインディスプレイのみ"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "中"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "メモリ: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "モード: %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "しない"
@@ -407,7 +417,7 @@ msgstr ""
 "Enter を押して推奨コンポーネントをすべてインストールするか、 'all' または "
 "'none' と入力してください。"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "プロセッサーの温度"
@@ -426,7 +436,7 @@ msgstr "静か（静か）"
 msgid "Reset"
 msgstr "リセット"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "満充電になるか 24 時間経過すると上限に戻ります。"
@@ -491,7 +501,7 @@ msgstr "開始温度 (°C)"
 msgid "System Settings"
 msgstr "システム設定"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "システム設定を開けませんでした。"
@@ -505,7 +515,7 @@ msgstr "テキスト選択モード。"
 msgid "The ASUS settings service is not running."
 msgstr "ASUS 設定サービスが実行されていません。"
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "変更を適用できませんでした。"
@@ -533,10 +543,20 @@ msgstr ""
 "タッチパッド共有ジェスチャ リスナーがインストールされ、アクティブになっていま"
 "す。"
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "入力していないときは消灯"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "節電のためオフ"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "プロセッサーの温度センサーを使用"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -557,7 +577,7 @@ msgstr "なぜこのダイアログが表示されるのでしょうか?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ショートカットが設定されました。"
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "ZenBook 設定をインストールしました。"
 

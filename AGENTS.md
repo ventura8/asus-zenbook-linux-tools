@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.1.2`, displayed as `v1.1.2`). After bumping `VERSION`, run
+  (currently `1.2.0`, displayed as `v1.2.0`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -112,6 +112,11 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   --restore-auto`) and disabling the curve all return to automatic, and 95 °C always forces full speed. The fan key clears full speed
   first (`_clear_full_speed` in `asus-fan-toggle.sh`). Tests for it must set `SYS_CLASS_ROOT` to a temporary
   directory, or they change the real fan.
+- **Readings:** `asus_settings_cpu.py` and `asus_settings_gpu.py` only read. Query graphics drivers on the
+  `GraphicsMonitor` worker thread only: `nvidia-smi` can hang, and the fan curve shares the main loop. Never query a
+  card whose `runtime_status` is `suspended`, and keep `IDLE_PAUSE_SECONDS`: polling keeps an idle card powered.
+  Load and power are counter differences, so the first answer lacks them. Intel integrated graphics have no
+  sensor; say so in the row instead of implying one. RAPL energy is readable by root only.
 - **Launching:** `asus-control-center.sh` starts the window with `systemd-run --user`. `runuser` alone leaves it in
   `asus-hotkey-daemon.service`, where polkit finds no session and answers every change with `.Error.Denied`.
   Keep its `timeout` well under the daemon's 5 s helper limit, or a stalled user systemd leaves no time for the fallback.

@@ -7,7 +7,9 @@ import time
 from collections.abc import Callable
 
 from asus_fan_curve import CurveError, validate_curve
+from asus_settings_cpu import ProcessorMonitor
 from asus_settings_follower import CurveFollower
+from asus_settings_gpu import GraphicsMonitor
 from asus_settings_hardware import Hardware, HardwareError
 from asus_settings_idle import KeyboardIdle
 from asus_settings_store import KEYBOARD_TIMEOUTS, SettingsStore
@@ -37,6 +39,10 @@ class SettingsCore:
         self.saved = store.load()
         self._wall = wall
         self.fan = CurveFollower(hardware, monotonic)
+        self.live: dict[str, Callable[[], object]] = {
+            "cpu": ProcessorMonitor(hardware, monotonic).reading,
+            "gpus": GraphicsMonitor(hardware, monotonic).readings,
+        }
         self.keyboard = KeyboardIdle(hardware, monotonic)
         self.keyboard.configure(self.saved.keyboard_timeout)
 
@@ -103,6 +109,7 @@ class SettingsCore:
             "fan_mode": hardware.fan_mode(),
             "temperature": hardware.temperature(),
             "fan_rpm": hardware.fan_rpm(),
+            **{name: read() for name, read in self.live.items()},
             "curve": self.saved.curve,
             "curve_enabled": self.fan.active,
             "battery_limit": self._shown_battery_limit(),

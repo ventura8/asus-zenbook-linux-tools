@@ -1,3 +1,12 @@
+asus-zenbook-linux-tools (1.2.0) resolute; urgency=medium
+
+  * ZenBook Settings: show temperature, load, clock, power and memory of each
+    graphics card, without waking a card that is turned off.
+  * ZenBook Settings: show the processor's name, load, clock and power, and
+    the memory in use.
+
+ -- ventura8 <alexandrescu.sergiu@gmail.com>  Wed, 30 Dec 2026 15:45:17 +0200
+
 asus-zenbook-linux-tools (1.1.2) resolute; urgency=medium
 
   * Start ZenBook Settings in the user's session when the MyASUS key opens it,

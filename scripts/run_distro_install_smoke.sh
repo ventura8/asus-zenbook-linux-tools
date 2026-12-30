@@ -284,7 +284,7 @@ if not modules:
 try:
     importlib.import_module("asus_settings_gtk")
 except (ImportError, ValueError) as error:
-    window = {f"asus_settings_{part}" for part in ("app", "client", "curve_page", "curve_view", "gtk", "pages", "widgets")}
+    window = {f"asus_settings_{part}" for part in ("app", "client", "curve_page", "curve_view", "gtk", "pages", "reading_rows", "widgets")}
     modules = [name for name in modules if name not in window]
     print(f"skipping the settings window modules: {error}")
 for name in modules:

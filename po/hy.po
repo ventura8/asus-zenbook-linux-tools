@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d միայն արտաքին էկրան"
 msgstr[1] "%d միայն արտաքին էկրաններ"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Ավելի ցածր սահմանաչափն ավելի երկար է պահպանում մարտկոցի առողջությունը։"
@@ -76,17 +76,17 @@ msgstr ""
 "Ավելացնում է Display Toggle, MyASUS Settings և Share ստեղնաշարի "
 "դյուրանցումներ GNOME, KDE Plasma, XFCE, LXQt, Cinnamon կամ MATE-ի համար։"
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "1 րոպե անց"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 վայրկյան անց"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 րոպե անց"
@@ -109,7 +109,7 @@ msgstr "95 °C ջերմաստիճանում օդափոխիչը միշտ աշխա
 msgid "Available components:"
 msgstr "Հասանելի բաղադրիչներ."
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "Հետին լույս"
@@ -118,34 +118,34 @@ msgstr "Հետին լույս"
 msgid "Balanced"
 msgstr "Հավասարակշռված"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "Մարտկոց"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "Մարտկոցի վիճակը"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "Տեսախցիկը անջատված է"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "Տեսախցիկը միացված է"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "Տեսախցիկի գաղտնիություն"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Լիցքավորման ցիկլեր՝ %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "Լիցքավորման սահմանաչափ"
@@ -154,7 +154,7 @@ msgstr "Լիցքավորման սահմանաչափ"
 msgid "Choose components"
 msgstr "Ընտրեք բաղադրիչներ"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Ընտրեք հովացումն ըստ պրոցեսորի ջերմաստիճանի"
@@ -197,7 +197,7 @@ msgstr "Կարգավորեք MATE-ի դյուրանցումները %s համա�
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "Կարգավորեք XFCE-ի դյուրանցումները %s համար..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "Հովացում"
@@ -208,7 +208,7 @@ msgid "Current display layout"
 msgstr "Ցուցադրման ընթացիկ դասավորությունը"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "Հատուկ կոր"
@@ -222,7 +222,7 @@ msgstr "Ցուցադրման ռեժիմ"
 msgid "Displays, sound, network and everything else"
 msgstr "Էկրաններ, ձայն, ցանց և մնացած ամեն ինչ"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "Խմբագրել կորը"
@@ -236,7 +236,7 @@ msgstr ""
 msgid "Fan profile"
 msgstr "Երկրպագուի պրոֆիլը"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "Օդափոխիչի արագություն"
@@ -246,7 +246,7 @@ msgstr "Օդափոխիչի արագություն"
 msgid "Full speed"
 msgstr "Ամբողջ արագություն"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "Մեկ անգամ լրիվ լիցքավորել"
@@ -263,7 +263,7 @@ msgstr "GNOME-ի դյուրանցումները կազմաձևված են:"
 msgid "Hardware features for your Linux desktop"
 msgstr "Սարքավորումների առանձնահատկություններ ձեր Linux աշխատասեղանի համար"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "Բարձր"
@@ -284,7 +284,7 @@ msgstr "Տեղադրումը չեղարկվել է օգտագործողի կող
 msgid "Installation complete."
 msgstr "Տեղադրումն ավարտված է։"
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "Տեղադրված բաղադրիչները թարմացվել են։"
 
@@ -331,7 +331,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma դյուրանցումները կազմաձևվեցին:"
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "Ստեղնաշար"
@@ -340,7 +340,12 @@ msgstr "Ստեղնաշար"
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys-ը կազմաձևված է:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "Ծանրաբեռնվածություն՝ %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "Ցածր"
@@ -358,17 +363,22 @@ msgstr "Հիմնական ցուցադրում"
 msgid "Main display only"
 msgstr "Միայն հիմնական ցուցադրումը"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "Միջին"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "Հիշողություն՝ %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "Ռեժիմ՝ %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "Երբեք"
@@ -411,7 +421,7 @@ msgstr ""
 "Սեղմեք Enter՝ բոլոր առաջարկվող բաղադրիչները տեղադրելու համար, կամ մուտքագրեք "
 "'all' կամ 'none' ։"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "Պրոցեսորի ջերմաստիճան"
@@ -430,7 +440,7 @@ msgstr "Հանգիստ (Լուռ)"
 msgid "Reset"
 msgstr "Վերակայել"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Վերադառնում է սահմանաչափին լրիվ լիցքավորվելիս կամ 24 ժամ անց։"
@@ -493,7 +503,7 @@ msgstr "Սկսվում է (°C)"
 msgid "System Settings"
 msgstr "Համակարգի կարգավորումներ"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "Չհաջողվեց բացել համակարգի կարգավորումները։"
@@ -507,7 +517,7 @@ msgstr "Տեքստի ընտրության ռեժիմ:"
 msgid "The ASUS settings service is not running."
 msgstr "ASUS կարգավորումների ծառայությունը չի աշխատում։"
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "Չհաջողվեց կիրառել փոփոխությունը։"
@@ -534,10 +544,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share ժեստերի ունկնդիրը տեղադրված է և ակտիվ:"
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Անջատել, երբ չեք մուտքագրում"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "Անջատված է էներգիա խնայելու համար"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "Օգտագործում է պրոցեսորի ջերմաստիճանի տվիչը"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -557,7 +577,7 @@ msgstr "Ինչու՞ այս երկխոսությունը:"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE դյուրանցումները կազմաձևված են:"
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "ZenBook կարգավորումները տեղադրվել են։"
 

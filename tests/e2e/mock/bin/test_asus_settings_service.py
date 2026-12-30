@@ -112,6 +112,21 @@ class TestSettingsServiceRequests(ServiceTestCase):
 
         self.assertEqual(self.serve(client), 0)
 
+    def test_processor_and_graphics_are_reported(self):
+        """Readings cross the bus with their types; unknown hardware is simply empty."""
+
+        def client():
+            state = self.bus.call("GetState")[0]
+            self.assertEqual((state["cpu"], state["gpus"]), ({}, []))
+            self.laptop.add_processor()
+            self.laptop.add_graphics_cards()
+            self.assertEqual(self.bus.call("GetState")[0]["cpu"]["name"], "11th Gen Intel Core i9-11900H")
+            intel, nvidia = self.bus.call("GetState")[0]["gpus"]
+            self.assertEqual((intel["name"], intel["temperature"], intel["shared_sensor"]), ("Intel UHD Graphics", 50.0, True))
+            self.assertEqual((nvidia["temperature"], nvidia["load"], nvidia["memory_total"]), (55.34, 7, 8192))
+
+        self.assertEqual(self.serve(client), 0)
+
     def test_invalid_values_and_failing_hardware_are_told_apart(self):
         """The window can explain what happened."""
 

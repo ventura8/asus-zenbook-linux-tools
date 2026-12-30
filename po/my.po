@@ -30,7 +30,7 @@ msgid "%d external display only"
 msgid_plural "%d external displays only"
 msgstr[0] "%d ပြင်ပပြသမှုသာ"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:124
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "ကန့်သတ်ချက်နိမ့်လျှင် ဘက်ထရီ ပိုကြာရှည် ကောင်းမွန်နေမည်။"
@@ -72,17 +72,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon သို့မဟုတ် MATE အတွက် Display Toggle, MyASUS "
 "Settings နှင့် Share ကီးဘုတ်ရှော့ကတ်များ ထည့်သည်။"
 
-#: bin/asus_settings_pages.py:153
+#: bin/asus_settings_pages.py:159
 #, python-format
 msgid "After 1 minute"
 msgstr "1 မိနစ်အကြာ"
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:158
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 စက္ကန့်အကြာ"
 
-#: bin/asus_settings_pages.py:154
+#: bin/asus_settings_pages.py:160
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 မိနစ်အကြာ"
@@ -105,7 +105,7 @@ msgstr "95 °C တွင် ပန်ကာသည် အမြဲ အမြန�
 msgid "Available components:"
 msgstr "ရရှိနိုင်သော အစိတ်အပိုင်းများ-"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Backlight"
 msgstr "နောက်ခံမီး"
@@ -114,34 +114,34 @@ msgstr "နောက်ခံမီး"
 msgid "Balanced"
 msgstr "မျှမျှတတ"
 
-#: bin/asus_settings_pages.py:103
+#: bin/asus_settings_pages.py:109
 #, python-format
 msgid "Battery"
 msgstr "ဘက်ထရီ"
 
-#: bin/asus_settings_pages.py:112
+#: bin/asus_settings_pages.py:118
 #, python-format
 msgid "Battery health"
 msgstr "ဘက်ထရီ အခြေအနေ"
 
-#: bin/asus-camera-toggle.sh:263
+#: bin/asus-camera-toggle.sh:272
 msgid "Camera disabled"
 msgstr "ကင်မရာကို ပိတ်ထားသည်။"
 
-#: bin/asus-camera-toggle.sh:267
+#: bin/asus-camera-toggle.sh:276
 msgid "Camera enabled"
 msgstr "ကင်မရာဖွင့်ထားသည်။"
 
-#: bin/asus-camera-toggle.sh:271
+#: bin/asus-camera-toggle.sh:280
 msgid "Camera privacy"
 msgstr "ကင်မရာ သီးသန့်"
 
-#: bin/asus_settings_pages.py:137
+#: bin/asus_settings_pages.py:143
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "အားသွင်းစက်ဝန်း: %d"
 
-#: bin/asus_settings_pages.py:117
+#: bin/asus_settings_pages.py:123
 #, python-format
 msgid "Charge limit"
 msgstr "အားသွင်းကန့်သတ်ချက်"
@@ -150,7 +150,7 @@ msgstr "အားသွင်းကန့်သတ်ချက်"
 msgid "Choose components"
 msgstr "အစိတ်အပိုင်းများကိုရွေးချယ်ပါ။"
 
-#: bin/asus_settings_pages.py:38
+#: bin/asus_settings_pages.py:40
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "ပရိုဆက်ဆာ အပူချိန်အလိုက် အအေးပေးမှုကို ရွေးပါ"
@@ -193,7 +193,7 @@ msgstr "%s အတွက် MATE ဖြတ်လမ်းများကို �
 msgid "Configuring XFCE shortcuts for %s..."
 msgstr "%s အတွက် XFCE ဖြတ်လမ်းများကို ပြင်ဆင်သတ်မှတ်ပါ..."
 
-#: bin/asus_settings_pages.py:30
+#: bin/asus_settings_pages.py:31
 #, python-format
 msgid "Cooling"
 msgstr "အအေးပေးခြင်း"
@@ -204,7 +204,7 @@ msgid "Current display layout"
 msgstr "လက်ရှိပြသမှု အပြင်အဆင်"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:37
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Custom curve"
 msgstr "စိတ်ကြိုက်မျဉ်းကွေး"
@@ -218,7 +218,7 @@ msgstr "ပြသမှုမုဒ်"
 msgid "Displays, sound, network and everything else"
 msgstr "မျက်နှာပြင်များ၊ အသံ၊ ကွန်ရက်နှင့် အခြားအရာအားလုံး"
 
-#: bin/asus_settings_pages.py:42
+#: bin/asus_settings_pages.py:44
 #, python-format
 msgid "Edit curve"
 msgstr "မျဉ်းကွေးကို တည်းဖြတ်ရန်"
@@ -231,7 +231,7 @@ msgstr "ကော်မာများဖြင့် ပိုင်းခြ�
 msgid "Fan profile"
 msgstr "ပရိတ်သတ်နော်။"
 
-#: bin/asus_settings_pages.py:53
+#: bin/asus_settings_pages.py:52
 #, python-format
 msgid "Fan speed"
 msgstr "ပန်ကာအမြန်နှုန်း"
@@ -241,7 +241,7 @@ msgstr "ပန်ကာအမြန်နှုန်း"
 msgid "Full speed"
 msgstr "အမြန်နှုန်းအပြည့်"
 
-#: bin/asus_settings_pages.py:108
+#: bin/asus_settings_pages.py:114
 #, python-format
 msgid "Fully charge once"
 msgstr "တစ်ကြိမ် အပြည့်အားသွင်းရန်"
@@ -258,7 +258,7 @@ msgstr "GNOME ဖြတ်လမ်းများ ပြင်ဆင်သတ�
 msgid "Hardware features for your Linux desktop"
 msgstr "သင်၏ Linux ဒက်စ်တော့အတွက် ဟာ့ဒ်ဝဲအင်္ဂါရပ်များ"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "High"
 msgstr "မြင့်"
@@ -279,7 +279,7 @@ msgstr "အသုံးပြုသူမှ ထည့်သွင်းမှ�
 msgid "Installation complete."
 msgstr "တပ်ဆင်မှု ပြီးပါပြီ။"
 
-#: lib/install-refresh.sh:147
+#: lib/install-refresh.sh:160
 msgid "Installed components updated."
 msgstr "ထည့်သွင်းထားသော အစိတ်အပိုင်းများကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။"
 
@@ -325,7 +325,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma ဖြတ်လမ်းများကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
 
-#: bin/asus_settings_pages.py:146
+#: bin/asus_settings_pages.py:152
 #, python-format
 msgid "Keyboard"
 msgstr "ကီးဘုတ်"
@@ -334,7 +334,12 @@ msgstr "ကီးဘုတ်"
 msgid "LXQt Global Keys configured."
 msgstr "LXQt Global Keys ကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_reading_rows.py:21
+#, python-format
+msgid "Load: %d%%"
+msgstr "ဝန်: %d%%"
+
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Low"
 msgstr "နိမ့်"
@@ -352,17 +357,22 @@ msgstr "အဓိကပြသမှု"
 msgid "Main display only"
 msgstr "အဓိကပြသမှုသာ"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "Medium"
 msgstr "အလယ်အလတ်"
+
+#: bin/asus_settings_reading_rows.py:16
+#, python-format
+msgid "Memory: %s"
+msgstr "မှတ်ဉာဏ်: %s"
 
 #: bin/asus-fan-toggle.sh:273
 #, sh-format
 msgid "Mode: %s"
 msgstr "မုဒ်- %s"
 
-#: bin/asus_settings_pages.py:151
+#: bin/asus_settings_pages.py:157
 #, python-format
 msgid "Never"
 msgstr "ဘယ်တော့မှ"
@@ -402,7 +412,7 @@ msgid ""
 msgstr ""
 "အကြံပြုထားသော ကွန်ပိုနန့်အားလုံး တပ်ဆင်ရန် Enter နှိပ်ပါ၊ သို့မဟုတ် 'all' သို့မဟုတ် 'none' ရိုက်ထည့်ပါ။"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:51
 #, python-format
 msgid "Processor temperature"
 msgstr "ပရိုဆက်ဆာ အပူချိန်"
@@ -421,7 +431,7 @@ msgstr "တိတ်တိတ်ဆိတ်ဆိတ် (Silent)"
 msgid "Reset"
 msgstr "ပြန်လည်သတ်မှတ်ရန်"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:115
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "အားပြည့်လျှင် သို့မဟုတ် 24 နာရီအကြာတွင် ကန့်သတ်ချက်သို့ ပြန်သွားမည်။"
@@ -483,7 +493,7 @@ msgstr "စတင်မည့်အပူချိန် (°C)"
 msgid "System Settings"
 msgstr "စနစ်ဆက်တင်များ"
 
-#: bin/asus_settings_app.py:133 bin/asus_settings_app.py:141
+#: bin/asus_settings_app.py:145 bin/asus_settings_app.py:153
 #, python-format
 msgid "System Settings could not be opened."
 msgstr "စနစ်ဆက်တင်များကို ဖွင့်၍မရပါ။"
@@ -497,7 +507,7 @@ msgstr "စာသားရွေးချယ်မှုမုဒ်။"
 msgid "The ASUS settings service is not running."
 msgstr "ASUS ဆက်တင်ဝန်ဆောင်မှု အလုပ်မလုပ်နေပါ။"
 
-#: bin/asus_settings_app.py:103
+#: bin/asus_settings_app.py:113
 #, python-format
 msgid "The change could not be applied."
 msgstr "ပြောင်းလဲမှုကို အသုံးချ၍မရပါ။"
@@ -522,10 +532,20 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share gesture နားဆင်သူကို ထည့်သွင်းပြီး အသက်ဝင်ပါသည်။"
 
-#: bin/asus_settings_pages.py:149
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Turn off when not typing"
 msgstr "စာမရိုက်သည့်အခါ ပိတ်ရန်"
+
+#: bin/asus_settings_reading_rows.py:36
+#, python-format
+msgid "Turned off to save power"
+msgstr "ပါဝါချွေတာရန် ပိတ်ထားသည်"
+
+#: bin/asus_settings_reading_rows.py:39
+#, python-format
+msgid "Uses the processor's temperature sensor"
+msgstr "ပရိုဆက်ဆာ၏ အပူချိန် အာရုံခံကိရိယာကို အသုံးပြုသည်"
 
 #: lib/install-components.sh:98
 msgid ""
@@ -544,7 +564,7 @@ msgstr "အဘယ်ကြောင့် ဤဒိုင်ယာလော့�
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ဖြတ်လမ်းလင့်ခ်များကို ပြင်ဆင်သတ်မှတ်ထားသည်။"
 
-#: lib/install-settings-app.sh:75
+#: lib/install-settings-app.sh:94
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ဆက်တင်များ ထည့်သွင်းပြီးပါပြီ။"
 
