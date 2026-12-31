@@ -94,7 +94,7 @@ This runs the interactive component wizard. Reconfigure with
 `.github/workflows/ppa-release.yml` (secrets `GPG_PRIVATE_KEY`,
 `GPG_PASSPHRASE`). The same workflow also builds RPM, Arch, AppImage, Flatpak,
 and Snap artifacts and attaches them to the GitHub Release (native `.deb` plus
-multi-distro packages). Current notes: [v1.3.0](releases/v1.3.0.md).
+multi-distro packages). Current notes: [v1.3.1](releases/v1.3.1.md).
 
 ## GitHub Release native packages
 
@@ -135,7 +135,7 @@ Use native packages for full systemd and udev integration.
 Human README quick-starts stay interactive. For CI or non-TTY automation only:
 
 ```bash
-TAG=v1.3.0
+TAG=v1.3.1
 git clone --depth 1 --branch "$TAG" \
   https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -191,9 +191,10 @@ ls /sys/class/hwmon/hwmon*/pwm1; sudo ls /sys/kernel/debug/acpi/acpidbg
 ```
 
 The second way also needs the ASUS firmware methods `ST83` and `ST84`, and a kernel that is not locked down
-(Secure Boot usually locks it). It repeats the speed ten times a second, because the firmware takes the fan back
-within seconds; on the UX582HS that costs about 1.4 % of processor time. The percentage is the power given to
-the fan, so 50 % is not exactly half of the highest speed. While it is on, `acpidbg` is not available to other programs.
+(Secure Boot usually locks it). It repeats the speed ten times a second, because the firmware puts in its own
+once a second. Full speed stays switched on meanwhile (`pwm1_enable` is 0), so that the firmware never puts in
+zero; on the UX582HS that costs about 1.4 % of processor time. The percentage is the power given to the fan, so
+50 % is not exactly half of the highest speed. While it is on, `acpidbg` is not available to other programs.
 
 To return the fan to automatic control without the window:
 

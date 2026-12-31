@@ -10,6 +10,8 @@ import select
 import threading
 import tty
 
+from tests.shared.fake_laptop import FAN_OVERRIDE
+
 READ_METHOD = b"\x14\x3cST83\x09\xa0\x33ECAV[#MU4T\xff\xffp\x0a\xffCMD_p\x0a\x83EDA1phEDA2ECACpEDA1`['MU4T\xa4`"
 WRITE_METHOD = b"\x14\x3cST84\x0a\xa0\x33ECAV[#MU4T\xff\xffp\x0a\xffCMD_p\x0a\x84EDA1phEDA2piEDA3ECAC['MU4T\xa4\x00"
 DSDT = b"DSDT\x00\x01" + READ_METHOD + b"\xa4\xff" + WRITE_METHOD
@@ -24,15 +26,15 @@ class FakeFirmware:
     def __init__(self, test_case, laptop):
         self.duty = 0
         self.commands = []
+        self._laptop = laptop
         self.fault = ""  # "silent", or "deaf" to ignore writes
         self._master, slave = os.openpty()
         tty.setraw(slave)
         name = os.ttyname(slave)
         self._others = (self._watch(name), slave)
-        self._end = threading.Event()
         self._describe(laptop, name)
-        self._thread = threading.Thread(target=self._serve, daemon=True)
-        self._thread.start()
+        self._worker = (threading.Event(), threading.Thread(target=self._serve, daemon=True))
+        self._worker[1].start()
         test_case.addCleanup(self.close)
 
     @staticmethod
@@ -59,17 +61,22 @@ class FakeFirmware:
         """Arguments of every call of one method."""
         return [words[2:] for words in self.commands if words[1] == f"{CONTROLLER}.{method}"]
 
+    def step(self):
+        """What the firmware does once a second: 100% at full speed, else its own plan of 0."""
+        self.duty = 0 if self._laptop.number(FAN_OVERRIDE) else 255
+        return self.duty
+
     def close(self):
         """Hang up."""
-        if self._end.is_set():
+        if self._worker[0].is_set():
             return
-        self._end.set()
-        self._thread.join(5)
+        self._worker[0].set()
+        self._worker[1].join(5)
         for descriptor in (self._master, *self._others):
             os.close(descriptor)
 
     def _serve(self):
-        while not self._end.is_set():
+        while not self._worker[0].is_set():
             ready = select.select([self._others[0], self._master], [], [], 0.02)[0]
             if self._others[0] in ready:
                 os.read(self._others[0], 4096)

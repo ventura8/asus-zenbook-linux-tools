@@ -265,7 +265,8 @@ flowchart LR
   returns the fan to firmware control.
 - A fixed fan percentage is offered when `find_duty_control` finds `pwm1`, or the exact ST83/ST84
   firmware methods behind the kernel's ACPI debugger. One worker thread both repeats the value and
-  checks the temperature: full speed from 90 °C, back after 10 s below 80 °C.
+  checks the temperature: full speed from a 10 s average of 95 °C or two samples of 98 °C, back after
+  10 s below 88 °C. The full-speed override stays on while a value is held through the firmware.
 - Graphics readings run on a worker thread; the main loop waits at most 0.3 s for them,
   because a stuck driver must not delay the fan curve. A suspended card is never queried.
 - Hardware the laptop lacks is absent from the state, and the window hides it.

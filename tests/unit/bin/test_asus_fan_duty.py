@@ -70,14 +70,13 @@ class TestFirmwareControl(DutyTestCase):
 
     def test_duty_is_sent_as_a_decimal_number(self):
         """The debugger would read a hexadecimal number as zero."""
-        self.laptop.write(nodes.FAN_OVERRIDE, 0)
         control = self.find()
         control.open()
         self.addCleanup(control.close)
         control.take()
         control.verify(70)
         self.assertEqual(self.firmware.duty, 178)
-        self.assertEqual(self.laptop.number(nodes.FAN_OVERRIDE), 2)
+        self.assertEqual(self.laptop.number(nodes.FAN_OVERRIDE), 0)
         self.assertIn(["0", "178"], self.firmware.calls("ST84"))
 
     def test_ignored_duty_is_an_error(self):
@@ -125,11 +124,12 @@ class TestFirmwareControl(DutyTestCase):
         """An interface that ends instead of answering."""
         plain = self.laptop.root / "empty"
         plain.touch()
+        debugger = duty.AcpiDebugger(plain)
         with (
             patch.object(duty.select, "select", return_value=([0], [], [])),
             self.assertRaisesRegex(HardwareError, "not available"),
         ):
-            duty.AcpiDebugger(plain).open()
+            debugger.open()
 
     def test_missing_permission_hides_the_control(self):
         """A locked-down kernel refuses to open the debugger."""

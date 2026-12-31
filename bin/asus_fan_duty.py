@@ -115,11 +115,13 @@ class AcpiDebugger:
 
 
 class FirmwareDuty:
-    """The firmware moves back to its own speed within seconds, so keep writing.
+    """The firmware puts in its own speed once a second, so keep writing.
 
-    That also means a stopped or crashed service cannot leave a slow fan behind.
-    On the UX582HS five times a second left audible dips; ten times holds within 9%
-    and costs about 1.4% of processor time, because each call pauses the processor.
+    Full speed stays switched on meanwhile, which makes that speed 100%. In automatic
+    mode it can be 0, and the UX582HS fan cuts out when it sees that for 0.03 seconds.
+    It also means that a program that hangs leaves full speed behind, not a slow fan.
+    Ten writes a second hold within 100 RPM and cost about 1.4% of processor time,
+    because each call pauses the processor.
     """
 
     interval = 0.1
@@ -138,15 +140,15 @@ class FirmwareDuty:
         self._debugger.close()
 
     def take(self) -> None:
-        """End full speed, which overrides every duty."""
-        self._hardware.set_automatic_fan()
+        """Make the firmware's own steps go up instead of down to zero."""
+        self._hardware.set_full_fan()
 
     def read(self) -> int:
         """Current duty of the processor fan."""
         return self._debugger.evaluate(f"{self._controller}.ST83", 0)
 
     def write(self, percent: int) -> None:
-        """Set the speed until the firmware's next step."""
+        """Set the speed until the firmware's next step, up to a second away."""
         self._debugger.evaluate(f"{self._controller}.ST84", 0, duty_of(percent))
 
     def verify(self, percent: int) -> None:
