@@ -11,12 +11,14 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from asus_fan_curve import DEFAULT_CURVE, CurveError, validate_curve
+from asus_fan_duty import MAX_PERCENT, MIN_PERCENT
 
 _logger = logging.getLogger("asus_settings_store")
 
 STATE_DIR = "/var/lib/asus-zenbook-linux-tools"
 STATE_FILE = "settings.json"
 KEYBOARD_TIMEOUTS = (0, 30, 60, 300)
+DEFAULT_FAN_PERCENT = 60
 
 
 @dataclass
@@ -28,6 +30,8 @@ class SavedSettings:
     battery_limit: int | None = None
     full_charge_until: float | None = None
     keyboard_timeout: int = 0
+    fan_percent: int = DEFAULT_FAN_PERCENT
+    fan_percent_enabled: bool = False
 
 
 def _read_curve(raw: object) -> dict[str, int]:
@@ -46,6 +50,12 @@ def _read_limit(raw: object) -> int | None:
     return raw if 20 <= raw <= 100 else None
 
 
+def _read_percent(raw: object) -> int:
+    if isinstance(raw, bool) or not isinstance(raw, int):
+        return DEFAULT_FAN_PERCENT
+    return raw if MIN_PERCENT <= raw <= MAX_PERCENT else DEFAULT_FAN_PERCENT
+
+
 def _read_deadline(raw: object) -> float | None:
     if isinstance(raw, bool) or not isinstance(raw, (int, float)):
         return None
@@ -58,6 +68,8 @@ _READERS: dict[str, Callable[[object], object]] = {
     "battery_limit": _read_limit,
     "full_charge_until": _read_deadline,
     "keyboard_timeout": lambda raw: raw if raw in KEYBOARD_TIMEOUTS else 0,
+    "fan_percent": _read_percent,
+    "fan_percent_enabled": lambda raw: raw is True,
 }
 
 

@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.2.0`, displayed as `v1.2.0`). After bumping `VERSION`, run
+  (currently `1.3.0`, displayed as `v1.3.0`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -107,11 +107,18 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 - **Bus activation:** `assets/dbus/*.service` starts the unit through its `Alias=`, which exists only while the unit is
   enabled, so a disabled service stays off. Only opening the window, pressing the key again or making a change may start
   it. The refresh timer must keep `NO_AUTO_START`, or it undoes `systemctl stop` and uninstall.
-- **Fan safety:** firmware here has whole modes only (`pwm1_enable` `0` full, `2` automatic; ASUS curve calls
+- **Fan safety:** the driver here has whole modes only (`pwm1_enable` `0` full, `2` automatic; ASUS curve calls
   return `-19`). Never leave a mode the service cannot undo: sensor error, stop, crash (`ExecStopPost
   --restore-auto`) and disabling the curve all return to automatic, and 95 °C always forces full speed. The fan key clears full speed
   first (`_clear_full_speed` in `asus-fan-toggle.sh`). Tests for it must set `SYS_CLASS_ROOT` to a temporary
   directory, or they change the real fan.
+- **Fan percentage:** `asus_fan_duty.py` finds the control, `asus_settings_fan_percent.py` holds it. Detect by capability,
+  never by model name: `pwm1`, else ST83/ST84 through `/sys/kernel/debug/acpi/acpidbg`, and only when their bytecode in
+  the DSDT matches exactly. The debugger reads plain digits as decimal and `B3` as **0**, which stops the fan: send
+  decimal and read back. The firmware overwrites the duty within a second; 5 writes per second dip audibly, 10 hold.
+  Keep the heat check in the same thread as the writes. Below 30 % is untested and may stall the fan.
+  Switching `pwm1_enable` quickly to imitate a percentage does not work: the fan surges or stops.
+  Tests use `tests/shared/fake_acpi.py`; never point them at the real debugger.
 - **Readings:** `asus_settings_cpu.py` and `asus_settings_gpu.py` only read. Query graphics drivers on the
   `GraphicsMonitor` worker thread only: `nvidia-smi` can hang, and the fan curve shares the main loop. Never query a
   card whose `runtime_status` is `suspended`, and keep `IDLE_PAUSE_SECONDS`: polling keeps an idle card powered.
@@ -128,6 +135,7 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
   defaults let gnome-settings-daemon take the key before the daemon's helper.
 - **Files:** `lib/install-settings-app.sh` lists every module and static file for install and uninstall. Add new
   modules there; `tests/unit/shell/test_install_settings_app.py` compares it with `bin/asus_settings_*.py`.
+  A module that imports GTK also goes in the skip list of `scripts/run_distro_install_smoke.sh` (same test).
 - **Upgrades:** `install.sh --refresh` (`lib/install-refresh.sh`, `asus-zenbook-configure --refresh`) redeploys
   installed components from package upgrade scripts. It must ask nothing, install no new component, and never re-enable
   a service the user disabled. Before 1.1.0, upgrades left the old files in `/usr/local`.

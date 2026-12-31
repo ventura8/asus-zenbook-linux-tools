@@ -55,6 +55,7 @@
 │   ├── asus-camera-toggle.sh
 │   ├── asus-control-center.sh
 │   ├── asus_fan_curve.py
+│   ├── asus_fan_duty.py         # fan percentage: pwm1, or ST83/ST84 through acpidbg
 │   ├── asus_settings_app.py      # window; pages, curve editor, widgets, client
 │   ├── asus_settings_service.py  # root service; core, hardware, store, idle, follower
 │   ├── asus_display_mode.py
@@ -262,6 +263,9 @@ flowchart LR
   samples every 2 s, steps up at once, and steps down after 10 s and 4 °C.
   Full speed is forced at 95 °C. A sensor error, stop or crash (`ExecStopPost`)
   returns the fan to firmware control.
+- A fixed fan percentage is offered when `find_duty_control` finds `pwm1`, or the exact ST83/ST84
+  firmware methods behind the kernel's ACPI debugger. One worker thread both repeats the value and
+  checks the temperature: full speed from 90 °C, back after 10 s below 80 °C.
 - Graphics readings run on a worker thread; the main loop waits at most 0.3 s for them,
   because a stuck driver must not delay the fan curve. A suspended card is never queried.
 - Hardware the laptop lacks is absent from the state, and the window hides it.

@@ -14,6 +14,7 @@ from unittest.mock import patch
 from gi.repository import Gio, GLib
 
 from tests.shared import fake_laptop as nodes
+from tests.shared.fake_acpi import FakeFirmware
 from tests.shared.fake_laptop import FakeLaptop
 from tests.shared.private_bus import BUS_NAME, PrivateBus, stop_process
 
@@ -111,6 +112,23 @@ class TestSettingsServiceRequests(ServiceTestCase):
             self.assertEqual((state["keyboard_timeout"], state["screenpad"], state["battery_limit"]), (30, 100, 60))
 
         self.assertEqual(self.serve(client), 0)
+
+    def test_fan_percentage(self):
+        """Held through the firmware, full speed when hot, automatic after stopping."""
+        firmware = FakeFirmware(self, self.laptop)
+
+        def client():
+            self.assertFalse(self.bus.call("GetState")[0]["fan_percent_enabled"])
+            self.bus.call("SetFanPercent", "(bi)", True, 50)
+            self.assertEqual(firmware.duty, 128)
+            state = self.bus.call("GetState")[0]
+            self.assertEqual((state["fan_percent"], state["fan_percent_enabled"]), (50, True))
+            self.assertEqual(self.bus.refusal("SetFanPercent", "(bi)", True, 10), f"{BUS_NAME}.Error.Invalid")
+            self.laptop.set_temperature(96)
+            self.wait_until(lambda: not self.laptop.number(nodes.FAN_OVERRIDE))
+
+        self.assertEqual(self.serve(client), 0)
+        self.assertEqual(self.laptop.number(nodes.FAN_OVERRIDE), 2)
 
     def test_processor_and_graphics_are_reported(self):
         """Readings cross the bus with their types; unknown hardware is simply empty."""

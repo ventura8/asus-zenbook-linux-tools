@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d diňe daşarky displeý"
 msgstr[1] "%d diňe daşarky displeýler"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Pesräk çäk batareýany has uzak wagtlap sagdyn saklaýar."
@@ -75,17 +75,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ýa-da MATE üçin Display Toggle, "
 "MyASUS Settings we Share klawiatura gysgaýollaryny goşýar."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 minutdan soň"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 sekuntdan soň"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 minutdan soň"
@@ -108,7 +108,7 @@ msgstr "95 °C-de wentilýator elmydama doly tizlikde işleýär."
 msgid "Available components:"
 msgstr "Elýeterli komponentler:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Yşyklandyryş"
@@ -117,12 +117,12 @@ msgstr "Yşyklandyryş"
 msgid "Balanced"
 msgstr "Deňagramly"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Batareýa"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Batareýanyň ýagdaýy"
@@ -139,12 +139,12 @@ msgstr "Kamera açyk"
 msgid "Camera privacy"
 msgstr "Kameranyň gizlinligi"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Zarýad aýlawlary: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Zarýad çägi"
@@ -153,7 +153,7 @@ msgstr "Zarýad çägi"
 msgid "Choose components"
 msgstr "Komponentleri saýlaň"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Sowadyşy prosessoryň temperaturasyna görä saýlaň"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "Häzirki görkeziş tertibi"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Özboluşly egri"
@@ -221,7 +221,7 @@ msgstr "Ekran tertibi"
 msgid "Displays, sound, network and everything else"
 msgstr "Ekranlar, ses, tor we galan ähli zat"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Egrini düzet"
@@ -234,17 +234,27 @@ msgstr "Komponent sanlaryny ýa-da atlary giriziň."
 msgid "Fan profile"
 msgstr "Janköýerleriň tertibi"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Wentilýatoryň tizligi"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Wentilýatoryň hemişelik tizligi"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Doly tizlik"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Prosessor gyzgyn wagty doly tizlikde işleýär"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Bir gezek doly zarýadla"
@@ -261,7 +271,7 @@ msgstr "GNOME gysga ýollary düzüldi."
 msgid "Hardware features for your Linux desktop"
 msgstr "Linux iş stolyňyz üçin enjam aýratynlyklary"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Ýokary"
@@ -329,7 +339,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plazma gysga ýollary düzüldi."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Klawiatura"
@@ -343,7 +353,7 @@ msgstr "LXQt Global açarlar düzüldi."
 msgid "Load: %d%%"
 msgstr "Ýük: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Pes"
@@ -361,7 +371,7 @@ msgstr "Esasy ekran"
 msgid "Main display only"
 msgstr "Diňe esasy displeý"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Orta"
@@ -376,7 +386,7 @@ msgstr "Ýat: %s"
 msgid "Mode: %s"
 msgstr "Reodeim: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Hiç haçan"
@@ -395,7 +405,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Işlediň"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Öndürijilik"
@@ -424,7 +434,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Prosessoryň temperaturasy"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Ýuwaş"
@@ -438,7 +448,7 @@ msgstr "Ietuwaş (dymmak)"
 msgid "Reset"
 msgstr "Başky ýagdaýa getir"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Doly zarýadlananda ýa-da 24 sagatdan soň çäge gaýdyp gelýär."
@@ -541,7 +551,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "“Touchpad” jest diňleýjisi gurnalan we işjeň."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Ýazylmaýan wagty öçür"
@@ -573,7 +583,7 @@ msgstr "Näme üçin bu gepleşik?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE gysga ýollary düzüldi."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook sazlamalary guruldy."
 

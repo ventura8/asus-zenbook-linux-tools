@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d ಬಾಹ್ಯ ಪ್ರದರ್ಶನ ಮಾತ್ರ"
 msgstr[1] "%d ಬಾಹ್ಯ ಪ್ರದರ್ಶನಗಳು ಮಾತ್ರ"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "ಕಡಿಮೆ ಮಿತಿಯು ಬ್ಯಾಟರಿಯನ್ನು ಹೆಚ್ಚು ಕಾಲ ಉತ್ತಮ ಸ್ಥಿತಿಯಲ್ಲಿಡುತ್ತದೆ."
@@ -74,17 +74,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ಅಥವಾ MATE ಗಾಗಿ Display Toggle, "
 "MyASUS Settings ಮತ್ತು Share ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 ನಿಮಿಷದ ನಂತರ"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 ಸೆಕೆಂಡುಗಳ ನಂತರ"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 ನಿಮಿಷಗಳ ನಂತರ"
@@ -107,7 +107,7 @@ msgstr "95 °C ನಲ್ಲಿ ಫ್ಯಾನ್ ಯಾವಾಗಲೂ ಪೂ�
 msgid "Available components:"
 msgstr "ಲಭ್ಯವಿರುವ ಘಟಕಗಳು:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "ಹಿಂಬೆಳಕು"
@@ -116,12 +116,12 @@ msgstr "ಹಿಂಬೆಳಕು"
 msgid "Balanced"
 msgstr "ಸಮತೋಲಿತ"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "ಬ್ಯಾಟರಿ"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "ಬ್ಯಾಟರಿಯ ಆರೋಗ್ಯ"
@@ -138,12 +138,12 @@ msgstr "ಕ್ಯಾಮರಾ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದ�
 msgid "Camera privacy"
 msgstr "ಕ್ಯಾಮರಾ ಗೌಪ್ಯತೆ"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "ಚಾರ್ಜ್ ಆವರ್ತಗಳು: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "ಚಾರ್ಜ್ ಮಿತಿ"
@@ -152,7 +152,7 @@ msgstr "ಚಾರ್ಜ್ ಮಿತಿ"
 msgid "Choose components"
 msgstr "ಘಟಕಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "ಪ್ರೊಸೆಸರ್ ತಾಪಮಾನಕ್ಕೆ ಅನುಗುಣವಾಗಿ ತಂಪಾಗಿಸುವಿಕೆಯನ್ನು ಆರಿಸಿ"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "ಪ್ರಸ್ತುತ ಪ್ರದರ್ಶನ ವಿನ್ಯಾಸ"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "ಕಸ್ಟಮ್ ವಕ್ರರೇಖೆ"
@@ -220,7 +220,7 @@ msgstr "ಪ್ರದರ್ಶನ ಮೋಡ್"
 msgid "Displays, sound, network and everything else"
 msgstr "ಪ್ರದರ್ಶಕಗಳು, ಧ್ವನಿ, ನೆಟ್‌ವರ್ಕ್ ಮತ್ತು ಉಳಿದೆಲ್ಲವೂ"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "ವಕ್ರರೇಖೆಯನ್ನು ಸಂಪಾದಿಸಿ"
@@ -233,17 +233,27 @@ msgstr "ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಲಾ�
 msgid "Fan profile"
 msgstr "ಅಭಿಮಾನಿಗಳ ಪ್ರೊಫೈಲ್"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "ಫ್ಯಾನ್ ವೇಗ"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "ಸ್ಥಿರ ಫ್ಯಾನ್ ವೇಗ"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "ಪೂರ್ಣ ವೇಗ"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "ಪ್ರೊಸೆಸರ್ ಬಿಸಿಯಾಗಿರುವಾಗ ಪೂರ್ಣ ವೇಗದಲ್ಲಿ ಚಲಿಸುತ್ತದೆ"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "ಒಮ್ಮೆ ಪೂರ್ಣವಾಗಿ ಚಾರ್ಜ್ ಮಾಡಿ"
@@ -260,7 +270,7 @@ msgstr "GNOME ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಾನ್�
 msgid "Hardware features for your Linux desktop"
 msgstr "ನಿಮ್ಮ ಲಿನಕ್ಸ್ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಾಗಿ ಹಾರ್ಡ್‌ವೇರ್ ವೈಶಿಷ್ಟ್ಯಗಳು"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "ಹೆಚ್ಚು"
@@ -326,7 +336,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "ಕೆಡಿಇ ಪ್ಲಾಸ್ಮಾ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "ಕೀಬೋರ್ಡ್"
@@ -340,7 +350,7 @@ msgstr "LXQt ಗ್ಲೋಬಲ್ ಕೀಗಳನ್ನು ಕಾನ್ಫಿ�
 msgid "Load: %d%%"
 msgstr "ಲೋಡ್: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "ಕಡಿಮೆ"
@@ -358,7 +368,7 @@ msgstr "ಮುಖ್ಯ ಪ್ರದರ್ಶನ"
 msgid "Main display only"
 msgstr "ಮುಖ್ಯ ಪ್ರದರ್ಶನ ಮಾತ್ರ"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "ಮಧ್ಯಮ"
@@ -373,7 +383,7 @@ msgstr "ಮೆಮೊರಿ: %s"
 msgid "Mode: %s"
 msgstr "ಮೋಡ್: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "ಎಂದಿಗೂ ಇಲ್ಲ"
@@ -392,7 +402,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "ಆನ್"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "ಕಾರ್ಯಕ್ಷಮತೆ"
@@ -421,7 +431,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "ಪ್ರೊಸೆಸರ್ ತಾಪಮಾನ"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "ನಿಶ್ಶಬ್ದ"
@@ -435,7 +445,7 @@ msgstr "ಶಾಂತ (ಮೌನ)"
 msgid "Reset"
 msgstr "ಮರುಹೊಂದಿಸಿ"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "ಪೂರ್ಣಗೊಂಡಾಗ ಅಥವಾ 24 ಗಂಟೆಗಳ ನಂತರ ಮಿತಿಗೆ ಮರಳುತ್ತದೆ."
@@ -536,7 +546,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "ಟಚ್‌ಪ್ಯಾಡ್ ಹಂಚಿಕೆ ಗೆಸ್ಚರ್ ಕೇಳುಗವನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ ಮತ್ತು ಸಕ್ರಿಯವಾಗಿದೆ."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "ಟೈಪ್ ಮಾಡದಿದ್ದಾಗ ಆಫ್ ಮಾಡಿ"
@@ -569,7 +579,7 @@ msgstr "ಯಾಕೆ ಈ ಡೈಲಾಗ್?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನುಸ್ಥಾಪಿಸಲಾಗಿದೆ."
 

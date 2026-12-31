@@ -39,7 +39,7 @@ msgstr[1] "%d толькі знешнія дысплеі"
 msgstr[2] "%d толькі знешнія дысплеі"
 msgstr[3] "%d толькі знешнія дысплеі"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Ніжэйшы ліміт даўжэй захоўвае акумулятар у добрым стане."
@@ -82,17 +82,17 @@ msgstr ""
 "Дадае спалучэнні клавіш Display Toggle, MyASUS Settings і Share для GNOME, "
 "KDE Plasma, XFCE, LXQt, Cinnamon або MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Праз 1 хвіліну"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Праз 30 секунд"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Праз 5 хвілін"
@@ -115,7 +115,7 @@ msgstr "Пры 95 °C вентылятар заўсёды працуе на по
 msgid "Available components:"
 msgstr "Даступныя кампаненты:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Падсвятленне"
@@ -124,12 +124,12 @@ msgstr "Падсвятленне"
 msgid "Balanced"
 msgstr "Ураўнаважаны"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Акумулятар"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Стан акумулятара"
@@ -146,12 +146,12 @@ msgstr "Камера ўключана"
 msgid "Camera privacy"
 msgstr "Прыватнасць камеры"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Цыклы зарадкі: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Ліміт зарадкі"
@@ -160,7 +160,7 @@ msgstr "Ліміт зарадкі"
 msgid "Choose components"
 msgstr "Выберыце кампаненты"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Выберыце ахаладжэнне паводле тэмпературы працэсара"
@@ -214,7 +214,7 @@ msgid "Current display layout"
 msgstr "Бягучы макет дысплея"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Уласная крывая"
@@ -228,7 +228,7 @@ msgstr "Рэжым адлюстравання"
 msgid "Displays, sound, network and everything else"
 msgstr "Дысплэі, гук, сетка і ўсё астатняе"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Рэдагаваць крывую"
@@ -241,17 +241,27 @@ msgstr "Увядзіце нумары або назвы кампанентаў �
 msgid "Fan profile"
 msgstr "Профіль фаната"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Хуткасць вентылятара"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Пастаянная хуткасць вентылятара"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Поўная хуткасць"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Пакуль працэсар гарачы, дзейнічае поўная хуткасць"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Зарадзіць цалкам адзін раз"
@@ -268,7 +278,7 @@ msgstr "Ярлыкі GNOME настроены."
 msgid "Hardware features for your Linux desktop"
 msgstr "Апаратныя функцыі для працоўнага стала Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Высокая"
@@ -336,7 +346,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Ярлыкі KDE Plasma настроены."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Клавіятура"
@@ -350,7 +360,7 @@ msgstr "Глабальныя ключы LXQt настроены."
 msgid "Load: %d%%"
 msgstr "Нагрузка: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Нізкая"
@@ -368,7 +378,7 @@ msgstr "Галоўны дысплей"
 msgid "Main display only"
 msgstr "Толькі галоўны дысплей"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Сярэдняя"
@@ -383,7 +393,7 @@ msgstr "Памяць: %s"
 msgid "Mode: %s"
 msgstr "Рэжым: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Ніколі"
@@ -402,7 +412,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Укл"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Прадукцыйнасць"
@@ -431,7 +441,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Тэмпература працэсара"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Ціхі"
@@ -445,7 +455,7 @@ msgstr "Ціха (ціха)"
 msgid "Reset"
 msgstr "Скінуць"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Вяртаецца да ліміту пасля поўнай зарадкі або праз 24 гадзіны."
@@ -549,7 +559,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Праслухоўвальнік жэстаў Touchpad Share усталяваны і актыўны."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Выключаць, калі не ідзе набор"
@@ -583,7 +593,7 @@ msgstr "Чаму гэты дыялог?"
 msgid "XFCE shortcuts configured."
 msgstr "Ярлыкі XFCE настроены."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Налады ZenBook усталяваны."
 

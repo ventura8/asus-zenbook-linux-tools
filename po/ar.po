@@ -42,7 +42,7 @@ msgstr[3] "%d شاشات خارجية فقط"
 msgstr[4] "%d شاشات خارجية فقط"
 msgstr[5] "%d شاشات خارجية فقط"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "خفض حد الشحن يحافظ على سلامة البطارية لمدة أطول."
@@ -84,17 +84,17 @@ msgstr ""
 "يضيف اختصارات لوحة المفاتيح Display Toggle وMyASUS Settings وShare لـ GNOME "
 "أو KDE Plasma أو XFCE أو LXQt أو Cinnamon أو MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "بعد دقيقة واحدة"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "بعد 30 ثانية"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "بعد 5 دقائق"
@@ -117,7 +117,7 @@ msgstr "عند 95 °C تعمل المروحة دائمًا بأقصى سرعة."
 msgid "Available components:"
 msgstr "المكونات المتاحة:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "الإضاءة الخلفية"
@@ -126,12 +126,12 @@ msgstr "الإضاءة الخلفية"
 msgid "Balanced"
 msgstr "متوازن"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "البطارية"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "صحة البطارية"
@@ -148,12 +148,12 @@ msgstr "تم تمكين الكاميرا"
 msgid "Camera privacy"
 msgstr "خصوصية الكاميرا"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "دورات الشحن: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "حد الشحن"
@@ -162,7 +162,7 @@ msgstr "حد الشحن"
 msgid "Choose components"
 msgstr "اختر المكونات"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "اختر التبريد حسب درجة حرارة المعالج"
@@ -216,7 +216,7 @@ msgid "Current display layout"
 msgstr "تخطيط العرض الحالي"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "منحنى مخصص"
@@ -230,7 +230,7 @@ msgstr "وضع العرض"
 msgid "Displays, sound, network and everything else"
 msgstr "الشاشات والصوت والشبكة وكل شيء آخر"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "تحرير المنحنى"
@@ -243,17 +243,27 @@ msgstr "أدخل أرقام المكونات أو أسمائها، مفصولة 
 msgid "Fan profile"
 msgstr "ملف تعريف المروحة"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "سرعة المروحة"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "سرعة ثابتة للمروحة"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "السرعة القصوى"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "تعمل بالسرعة القصوى ما دام المعالج ساخنًا"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "شحن كامل لمرة واحدة"
@@ -270,7 +280,7 @@ msgstr "تم تكوين اختصارات جنوم."
 msgid "Hardware features for your Linux desktop"
 msgstr "ميزات الأجهزة لسطح مكتب Linux الخاص بك"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "عالية"
@@ -336,7 +346,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "تم تكوين اختصارات KDE Plasma."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "لوحة المفاتيح"
@@ -350,7 +360,7 @@ msgstr "تم تكوين مفاتيح LXQt العمومية."
 msgid "Load: %d%%"
 msgstr "الحِمل: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "منخفضة"
@@ -368,7 +378,7 @@ msgstr "العرض الرئيسي"
 msgid "Main display only"
 msgstr "العرض الرئيسي فقط"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "متوسطة"
@@ -383,7 +393,7 @@ msgstr "الذاكرة: %s"
 msgid "Mode: %s"
 msgstr "الوضع: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "أبدًا"
@@ -402,7 +412,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "على"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "الأداء"
@@ -428,7 +438,7 @@ msgstr "اضغط Enter لتثبيت كل المكوّنات الموصى بها�
 msgid "Processor temperature"
 msgstr "درجة حرارة المعالج"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "هادئ"
@@ -442,7 +452,7 @@ msgstr "هادئ (صامت)"
 msgid "Reset"
 msgstr "إعادة الضبط"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "يعود إلى الحد عند اكتمال الشحن أو بعد 24 ساعة."
@@ -542,7 +552,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "تم تثبيت مستمع إيماءات Touchpad Share ونشط."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "الإطفاء عند عدم الكتابة"
@@ -576,7 +586,7 @@ msgstr "لماذا هذا الحوار؟"
 msgid "XFCE shortcuts configured."
 msgstr "تم تكوين اختصارات XFCE."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ثُبِّتت إعدادات ZenBook."
 

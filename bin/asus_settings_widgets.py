@@ -3,7 +3,9 @@
 from collections.abc import Callable, Sequence
 
 from asus_i18n import gettext_message
-from asus_settings_gtk import Adw, Gtk
+from asus_settings_gtk import Adw, GLib, Gtk
+
+SLIDER_DELAY_MS = 150
 
 
 def level_name(level: str) -> str:
@@ -109,6 +111,53 @@ class SwitchRow(Adw.ActionRow):
     def _on_notify(self, *_change: object) -> None:
         if not self._updating:
             self._on_switched(self.switch.get_active())
+
+
+class SliderRow(Adw.ActionRow):
+    """A slider that reports a pause in the movement, not every step of it."""
+
+    __gtype_name__ = "AsusSliderRow"
+
+    def __init__(self, title: str, lowest: int, on_chosen: Callable[[int], None]) -> None:
+        super().__init__(title=title)
+        self._on_chosen = on_chosen
+        self._range = (lowest, 100)
+        self._timer = 0
+        self.value = 100
+        self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, lowest, 100, 1)
+        self.scale.set_size_request(220, -1)
+        self.scale.update_property([Gtk.AccessibleProperty.LABEL], [title])
+        self.scale.connect("change-value", self._on_slide)
+        self.add_suffix(self.scale)
+
+    @property
+    def moving(self) -> bool:
+        """Whether a movement has not been reported yet."""
+        return bool(self._timer)
+
+    def show_percentage(self) -> None:
+        """Print the value beside the slider."""
+        self.scale.set_draw_value(True)
+        self.scale.set_value_pos(Gtk.PositionType.LEFT)
+        self.scale.set_format_value_func(lambda _scale, value: f"{value:.0f}%")
+
+    def show_value(self, value: int) -> None:
+        """Display the current value, unless the user is changing it."""
+        if not self._timer:
+            self.value = value
+            self.scale.set_value(value)
+
+    def _on_slide(self, _scale: Gtk.Scale, _scroll: object, value: float) -> bool:
+        lowest, highest = self._range
+        self.value = min(highest, max(lowest, round(value)))
+        if not self._timer:
+            self._timer = GLib.timeout_add(SLIDER_DELAY_MS, self._apply)
+        return False
+
+    def _apply(self) -> bool:
+        self._timer = 0
+        self._on_chosen(self.value)
+        return GLib.SOURCE_REMOVE
 
 
 class DropDownRow(Adw.ComboRow):

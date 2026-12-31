@@ -40,7 +40,7 @@ msgstr[1] "%d только внешние дисплеи"
 msgstr[2] "%d только внешние дисплеи"
 msgstr[3] "%d только внешние дисплеи"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Более низкий предел дольше сохраняет батарею исправной."
@@ -84,17 +84,17 @@ msgstr ""
 "Добавляет сочетания клавиш Display Toggle, MyASUS Settings и Share для "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon или MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Через 1 минуту"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Через 30 секунд"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Через 5 минут"
@@ -117,7 +117,7 @@ msgstr "При 95 °C вентилятор всегда работает на п
 msgid "Available components:"
 msgstr "Доступные компоненты:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Подсветка"
@@ -126,12 +126,12 @@ msgstr "Подсветка"
 msgid "Balanced"
 msgstr "Сбалансированный"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Батарея"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Состояние батареи"
@@ -148,12 +148,12 @@ msgstr "Камера включена"
 msgid "Camera privacy"
 msgstr "Конфиденциальность камеры"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Циклы зарядки: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Предел зарядки"
@@ -162,7 +162,7 @@ msgstr "Предел зарядки"
 msgid "Choose components"
 msgstr "Выберите компоненты"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Выбор охлаждения по температуре процессора"
@@ -216,7 +216,7 @@ msgid "Current display layout"
 msgstr "Текущая компоновка дисплея"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Своя кривая"
@@ -230,7 +230,7 @@ msgstr "Режим отображения"
 msgid "Displays, sound, network and everything else"
 msgstr "Дисплеи, звук, сеть и всё остальное"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Изменить кривую"
@@ -243,17 +243,27 @@ msgstr "Введите номера или названия компоненто
 msgid "Fan profile"
 msgstr "Профиль фаната"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Скорость вентилятора"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Постоянная скорость вентилятора"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Полная скорость"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Пока процессор горячий, включается полная скорость"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Зарядить полностью один раз"
@@ -270,7 +280,7 @@ msgstr "Ярлыки GNOME настроены."
 msgid "Hardware features for your Linux desktop"
 msgstr "Аппаратные возможности вашего рабочего стола Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Высокая"
@@ -340,7 +350,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Настроены ярлыки KDE Plasma."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Клавиатура"
@@ -354,7 +364,7 @@ msgstr "Глобальные ключи LXQt настроены."
 msgid "Load: %d%%"
 msgstr "Нагрузка: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Низкая"
@@ -372,7 +382,7 @@ msgstr "Главный дисплей"
 msgid "Main display only"
 msgstr "Только основной дисплей"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Средняя"
@@ -387,7 +397,7 @@ msgstr "Память: %s"
 msgid "Mode: %s"
 msgstr "Режим: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Никогда"
@@ -406,7 +416,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Вкл."
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Производительность"
@@ -435,7 +445,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Температура процессора"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Тихий"
@@ -449,7 +459,7 @@ msgstr "Тихий (Тихий)"
 msgid "Reset"
 msgstr "Сбросить"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Возвращается к пределу после полной зарядки или через 24 часа."
@@ -553,7 +563,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Прослушиватель жестов Touchpad Share установлен и активен."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Выключать, когда не идёт набор текста"
@@ -587,7 +597,7 @@ msgstr "Почему этот диалог?"
 msgid "XFCE shortcuts configured."
 msgstr "Ярлыки XFCE настроены."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Настройки ZenBook установлены."
 

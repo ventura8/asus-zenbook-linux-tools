@@ -36,7 +36,7 @@ msgstr[0] "%d somente display externo"
 msgstr[1] "%d somente monitores externos"
 msgstr[2] "%d somente monitores externos"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Um limite mais baixo mantém a bateria saudável durante mais tempo."
@@ -80,17 +80,17 @@ msgstr ""
 "Adiciona atalhos de teclado Display Toggle, MyASUS Settings e Share para "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon ou MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Após 1 minuto"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Após 30 segundos"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Após 5 minutos"
@@ -113,7 +113,7 @@ msgstr "A 95 °C, a ventoinha funciona sempre à velocidade máxima."
 msgid "Available components:"
 msgstr "Componentes disponíveis:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Retroiluminação"
@@ -122,12 +122,12 @@ msgstr "Retroiluminação"
 msgid "Balanced"
 msgstr "Equilibrado"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Bateria"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Saúde da bateria"
@@ -144,12 +144,12 @@ msgstr "Câmera ativada"
 msgid "Camera privacy"
 msgstr "Privacidade da câmera"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Ciclos de carga: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Limite de carga"
@@ -158,7 +158,7 @@ msgstr "Limite de carga"
 msgid "Choose components"
 msgstr "Escolha os componentes"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Escolher o arrefecimento pela temperatura do processador"
@@ -212,7 +212,7 @@ msgid "Current display layout"
 msgstr "Layout de exibição atual"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Curva personalizada"
@@ -226,7 +226,7 @@ msgstr "Modo de exibição"
 msgid "Displays, sound, network and everything else"
 msgstr "Ecrãs, som, rede e tudo o resto"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Editar curva"
@@ -239,17 +239,27 @@ msgstr "Insira os números ou nomes dos componentes, separados por vírgulas."
 msgid "Fan profile"
 msgstr "Perfil de fã"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Velocidade da ventoinha"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Velocidade fixa da ventoinha"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Velocidade máxima"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Passa à velocidade máxima enquanto o processador estiver quente"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Carregar totalmente uma vez"
@@ -266,7 +276,7 @@ msgstr "Atalhos do GNOME configurados."
 msgid "Hardware features for your Linux desktop"
 msgstr "Recursos de hardware para seu desktop Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Alto"
@@ -336,7 +346,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Atalhos do KDE Plasma configurados."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Teclado"
@@ -350,7 +360,7 @@ msgstr "Chaves globais LXQt configuradas."
 msgid "Load: %d%%"
 msgstr "Carga: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Baixo"
@@ -368,7 +378,7 @@ msgstr "Tela principal"
 msgid "Main display only"
 msgstr "Somente display principal"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Médio"
@@ -383,7 +393,7 @@ msgstr "Memória: %s"
 msgid "Mode: %s"
 msgstr "Modo: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Nunca"
@@ -402,7 +412,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Ligado"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Desempenho"
@@ -431,7 +441,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Temperatura do processador"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Silencioso"
@@ -445,7 +455,7 @@ msgstr "Silencioso (silencioso)"
 msgid "Reset"
 msgstr "Repor"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Volta ao limite quando estiver cheia ou após 24 horas."
@@ -550,7 +560,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Touchpad Share ouvinte de gestos instalado e ativo."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Desligar quando não estiver a escrever"
@@ -583,7 +593,7 @@ msgstr "Por que esse diálogo?"
 msgid "XFCE shortcuts configured."
 msgstr "Atalhos XFCE configurados."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Definições do ZenBook instaladas."
 

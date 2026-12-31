@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d hōʻike waho wale nō"
 msgstr[1] "%d hōʻike waho wale nō"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr ""
@@ -76,17 +76,17 @@ msgstr ""
 "Hoʻohui i nā pōkole kīpapa Display Toggle, MyASUS Settings, a me Share no "
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon, a i ʻole MATE."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "Ma hope o 1 minuke"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "Ma hope o 30 kekona"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "Ma hope o 5 minuke"
@@ -109,7 +109,7 @@ msgstr "Ma 95 °C, holo mau ka peʻahi i ka wikiwiki piha."
 msgid "Available components:"
 msgstr "Nā ʻāpana i loaʻa:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Kukui hope"
@@ -118,12 +118,12 @@ msgstr "Kukui hope"
 msgid "Balanced"
 msgstr "Kaulike"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Pila"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Olakino pila"
@@ -140,12 +140,12 @@ msgstr "Hoʻohana ʻia ka pahupaʻikiʻi"
 msgid "Camera privacy"
 msgstr "Palekana pahupaʻikiʻi"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Nā pōʻaiapuni hoʻopiha: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Palena hoʻopiha"
@@ -154,7 +154,7 @@ msgstr "Palena hoʻopiha"
 msgid "Choose components"
 msgstr "E koho i nā ʻāpana"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "E koho i ka hoʻomaʻalili ma ka mahana o ka mea hana helu"
@@ -208,7 +208,7 @@ msgid "Current display layout"
 msgstr "Hoʻolālā hōʻike o kēia manawa"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Piʻo pilikino"
@@ -222,7 +222,7 @@ msgstr "ʻano hōʻike"
 msgid "Displays, sound, network and everything else"
 msgstr "Nā pale, ke kani, ka pūnaewele a me nā mea ʻē aʻe a pau"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Hoʻoponopono i ka piʻo"
@@ -235,17 +235,27 @@ msgstr "E hoʻokomo i nā helu a i ʻole nā inoa, i hoʻokaʻawale ʻia e nā k
 msgid "Fan profile"
 msgstr "Hōʻike pā"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Wikiwiki o ka peʻahi"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Wikiwiki paʻa o ka peʻahi"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Wikiwiki piha"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Holo me ka wikiwiki piha i ka wā e wela ana ka mea hana helu"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Hoʻopiha piha hoʻokahi manawa"
@@ -262,7 +272,7 @@ msgstr "Hoʻonohonoho ʻia nā pōkole GNOME."
 msgid "Hardware features for your Linux desktop"
 msgstr "Nā hiʻohiʻona paʻa no kāu papapihi Linux"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Kiʻekiʻe"
@@ -332,7 +342,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā pōkole KDE Plasma."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Papa pihi"
@@ -346,7 +356,7 @@ msgstr "LXQt Global Keys i hoʻonohonoho ʻia."
 msgid "Load: %d%%"
 msgstr "Hoʻouka: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Haʻahaʻa"
@@ -364,7 +374,7 @@ msgstr "Hōʻike nui"
 msgid "Main display only"
 msgstr "Hōʻike nui wale nō"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Waena"
@@ -379,7 +389,7 @@ msgstr "Hoʻomanaʻo: %s"
 msgid "Mode: %s"
 msgstr "Ke ano: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "ʻAʻole loa"
@@ -398,7 +408,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Ma ka"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Hana ikaika"
@@ -427,7 +437,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Mahana o ka mea hana helu"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Mālie"
@@ -441,7 +451,7 @@ msgstr "Hamau (Silent)"
 msgid "Reset"
 msgstr "Hoʻihoʻi"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Hoʻi i ka palena ke piha a i ʻole ma hope o 24 hola."
@@ -545,7 +555,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Hoʻokomo ʻia ʻo Touchpad Share gesture listener a paʻa."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Hoʻopio ke ʻole e kikokiko ana"
@@ -579,7 +589,7 @@ msgstr "No ke aha kēia kamaʻilio?"
 msgid "XFCE shortcuts configured."
 msgstr "Hoʻonohonoho ʻia nā pōkole XFCE."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "Ua hoʻokomo ʻia Nā Hoʻonohonoho ZenBook."
 

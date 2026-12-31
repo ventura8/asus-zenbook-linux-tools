@@ -81,6 +81,7 @@ class Hardware:
 
     def __init__(self, sysfs_root: str | None = None, helper_dir: str | None = None) -> None:
         root = Path(sysfs_root or os.environ.get("ASUS_SETTINGS_SYSFS_ROOT") or "/sys")
+        self.sysfs_root = root
         self._class = root / "class"
         self.sysfs_class = self._class
         self._platform = root / "devices" / "platform"
@@ -93,7 +94,8 @@ class Hardware:
                 return directory
         return None
 
-    def _asus_fan_file(self, name: str) -> Path | None:
+    def fan_file(self, name: str) -> Path | None:
+        """One file of the ASUS fan driver, or None when it does not exist."""
         directory = self._hwmon("asus")
         return _first_existing([directory / name]) if directory else None
 
@@ -113,16 +115,16 @@ class Hardware:
 
     def fan_rpm(self) -> int | None:
         """CPU fan speed; the only fan this firmware reports."""
-        return read_int(self._asus_fan_file("fan1_input"))
+        return read_int(self.fan_file("fan1_input"))
 
     def fan_signature(self) -> tuple[int | None, int | None]:
         """Raw (profile, fan override) pair, to notice changes made elsewhere."""
-        return read_int(self._profile_file()), read_int(self._asus_fan_file("pwm1_enable"))
+        return read_int(self._profile_file()), read_int(self.fan_file("pwm1_enable"))
 
     def fan_modes(self) -> list[str]:
         """Modes this laptop supports, mildest first."""
         modes = ["quiet", "balanced", "performance"] if self._profile_file() else []
-        if self._asus_fan_file("pwm1_enable"):
+        if self.fan_file("pwm1_enable"):
             modes.append("full")
         return modes
 
@@ -135,9 +137,13 @@ class Hardware:
 
     def set_automatic_fan(self) -> None:
         """Hand the fan back to the firmware."""
-        path = self._asus_fan_file("pwm1_enable")
+        path = self.fan_file("pwm1_enable")
         if path is not None and read_int(path) != PWM_AUTO:
             write_verified(path, PWM_AUTO)
+
+    def set_full_fan(self) -> None:
+        """Run the fan at full speed whatever the profile says."""
+        write_verified(self.fan_file("pwm1_enable"), PWM_FULL)
 
     def _set_profile(self, mode: str) -> None:
         # Prefer power-profiles-daemon so the desktop power menu stays in sync.
@@ -152,7 +158,7 @@ class Hardware:
         if mode not in self.fan_modes():
             raise HardwareError("fan mode not available")
         if mode == "full":
-            write_verified(self._asus_fan_file("pwm1_enable"), PWM_FULL)
+            self.set_full_fan()
             return
         self.set_automatic_fan()
         self._set_profile(mode)

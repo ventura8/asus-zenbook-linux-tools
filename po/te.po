@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d బాహ్య ప్రదర్శన మాత్రమే"
 msgstr[1] "%d బాహ్య ప్రదర్శనలు మాత్రమే"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "తక్కువ పరిమితి బ్యాటరీని ఎక్కువ కాలం ఆరోగ్యంగా ఉంచుతుంది."
@@ -74,17 +74,17 @@ msgstr ""
 "GNOME, KDE Plasma, XFCE, LXQt, Cinnamon లేదా MATE కోసం Display Toggle, MyASUS "
 "Settings మరియు Share కీబోర్డ్ షార్ట్‌కట్‌లను జోడిస్తుంది."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 నిమిషం తర్వాత"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 సెకన్ల తర్వాత"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 నిమిషాల తర్వాత"
@@ -107,7 +107,7 @@ msgstr "95 °C వద్ద ఫ్యాన్ ఎల్లప్పుడూ �
 msgid "Available components:"
 msgstr "అందుబాటులో ఉన్న భాగాలు:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "బ్యాక్‌లైట్"
@@ -116,12 +116,12 @@ msgstr "బ్యాక్‌లైట్"
 msgid "Balanced"
 msgstr "సమతుల్యం"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "బ్యాటరీ"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "బ్యాటరీ ఆరోగ్యం"
@@ -138,12 +138,12 @@ msgstr "కెమెరా ప్రారంభించబడింది"
 msgid "Camera privacy"
 msgstr "కెమెరా గోప్యత"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "ఛార్జ్ సైకిళ్లు: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "ఛార్జ్ పరిమితి"
@@ -152,7 +152,7 @@ msgstr "ఛార్జ్ పరిమితి"
 msgid "Choose components"
 msgstr "భాగాలను ఎంచుకోండి"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "ప్రాసెసర్ ఉష్ణోగ్రత ఆధారంగా శీతలీకరణను ఎంచుకోండి"
@@ -206,7 +206,7 @@ msgid "Current display layout"
 msgstr "ప్రస్తుత ప్రదర్శన లేఅవుట్"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "అనుకూల వక్రరేఖ"
@@ -220,7 +220,7 @@ msgstr "ప్రదర్శన మోడ్"
 msgid "Displays, sound, network and everything else"
 msgstr "డిస్‌ప్లేలు, ధ్వని, నెట్‌వర్క్ మరియు మిగతావన్నీ"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "వక్రరేఖను సవరించు"
@@ -233,17 +233,27 @@ msgstr "కామాలతో వేరు చేయబడిన భాగాల
 msgid "Fan profile"
 msgstr "అభిమాని ప్రొఫైల్"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "ఫ్యాన్ వేగం"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "స్థిర ఫ్యాన్ వేగం"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "పూర్తి వేగం"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "ప్రాసెసర్ వేడిగా ఉన్నప్పుడు పూర్తి వేగంతో నడుస్తుంది"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "ఒకసారి పూర్తిగా ఛార్జ్ చేయండి"
@@ -260,7 +270,7 @@ msgstr "గ్నోమ్ సత్వరమార్గాలు కాన్�
 msgid "Hardware features for your Linux desktop"
 msgstr "మీ Linux డెస్క్‌టాప్ కోసం హార్డ్‌వేర్ లక్షణాలు"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "ఎక్కువ"
@@ -325,7 +335,7 @@ msgstr "చెల్లని ఎంపిక: %s. సంఖ్యలు (1,2,3,
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE ప్లాస్మా షార్ట్‌కట్‌లు కాన్ఫిగర్ చేయబడ్డాయి."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "కీబోర్డు"
@@ -339,7 +349,7 @@ msgstr "LXQt గ్లోబల్ కీలు కాన్ఫిగర్ చ�
 msgid "Load: %d%%"
 msgstr "లోడ్: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "తక్కువ"
@@ -357,7 +367,7 @@ msgstr "ప్రధాన ప్రదర్శన"
 msgid "Main display only"
 msgstr "ప్రధాన ప్రదర్శన మాత్రమే"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "మధ్యస్థం"
@@ -372,7 +382,7 @@ msgstr "మెమరీ: %s"
 msgid "Mode: %s"
 msgstr "మోడ్: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "ఎప్పుడూ వద్దు"
@@ -391,7 +401,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "ఆన్"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "పనితీరు"
@@ -417,7 +427,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "ప్రాసెసర్ ఉష్ణోగ్రత"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "నిశ్శబ్దం"
@@ -431,7 +441,7 @@ msgstr "నిశ్శబ్దం (నిశ్శబ్దం)"
 msgid "Reset"
 msgstr "రీసెట్ చేయి"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "పూర్తిగా ఛార్జ్ అయినప్పుడు లేదా 24 గంటల తర్వాత పరిమితికి తిరిగి వస్తుంది."
@@ -529,7 +539,7 @@ msgstr "టచ్‌ప్యాడ్ షేర్ సంజ్ఞ లిజన
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "టచ్‌ప్యాడ్ షేర్ సంజ్ఞ వినేవారు ఇన్‌స్టాల్ చేయబడి, సక్రియంగా ఉన్నారు."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "టైప్ చేయనప్పుడు ఆపివేయి"
@@ -561,7 +571,7 @@ msgstr "ఈ డైలాగ్ ఎందుకు?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE సత్వరమార్గాలు కాన్ఫిగర్ చేయబడ్డాయి."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook అమరికలు స్థాపించబడ్డాయి."
 

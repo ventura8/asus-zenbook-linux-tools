@@ -32,7 +32,7 @@ msgid_plural "%d external displays only"
 msgstr[0] "%d vain ulkoinen näyttö"
 msgstr[1] "%d vain ulkoiset näytöt"
 
-#: bin/asus_settings_pages.py:124
+#: bin/asus_settings_pages.py:136
 #, python-format
 msgid "A lower limit keeps the battery healthy for longer."
 msgstr "Matalampi raja pitää akun kunnossa pidempään."
@@ -75,17 +75,17 @@ msgstr ""
 "Lisää Display Toggle-, MyASUS Settings- ja Share-pikanäppäimet GNOME-, KDE "
 "Plasma-, XFCE-, LXQt-, Cinnamon- tai MATE-työpöydälle."
 
-#: bin/asus_settings_pages.py:159
+#: bin/asus_settings_pages.py:171
 #, python-format
 msgid "After 1 minute"
 msgstr "1 minuutin kuluttua"
 
-#: bin/asus_settings_pages.py:158
+#: bin/asus_settings_pages.py:170
 #, python-format
 msgid "After 30 seconds"
 msgstr "30 sekunnin kuluttua"
 
-#: bin/asus_settings_pages.py:160
+#: bin/asus_settings_pages.py:172
 #, python-format
 msgid "After 5 minutes"
 msgstr "5 minuutin kuluttua"
@@ -108,7 +108,7 @@ msgstr "95 °C:n lämpötilassa tuuletin pyörii aina täydellä nopeudella."
 msgid "Available components:"
 msgstr "Saatavilla olevat komponentit:"
 
-#: bin/asus_settings_pages.py:164
+#: bin/asus_settings_pages.py:176
 #, python-format
 msgid "Backlight"
 msgstr "Taustavalo"
@@ -117,12 +117,12 @@ msgstr "Taustavalo"
 msgid "Balanced"
 msgstr "Tasapainoinen"
 
-#: bin/asus_settings_pages.py:109
+#: bin/asus_settings_pages.py:121
 #, python-format
 msgid "Battery"
 msgstr "Akku"
 
-#: bin/asus_settings_pages.py:118
+#: bin/asus_settings_pages.py:130
 #, python-format
 msgid "Battery health"
 msgstr "Akun kunto"
@@ -139,12 +139,12 @@ msgstr "Kamera käytössä"
 msgid "Camera privacy"
 msgstr "Kameran yksityisyys"
 
-#: bin/asus_settings_pages.py:143
+#: bin/asus_settings_pages.py:155
 #, python-format
 msgid "Charge cycles: %d"
 msgstr "Lataussyklit: %d"
 
-#: bin/asus_settings_pages.py:123
+#: bin/asus_settings_pages.py:135
 #, python-format
 msgid "Charge limit"
 msgstr "Latausraja"
@@ -153,7 +153,7 @@ msgstr "Latausraja"
 msgid "Choose components"
 msgstr "Valitse komponentit"
 
-#: bin/asus_settings_pages.py:40
+#: bin/asus_settings_pages.py:39
 #, python-format
 msgid "Choose the cooling by processor temperature"
 msgstr "Valitse jäähdytys suorittimen lämpötilan mukaan"
@@ -207,7 +207,7 @@ msgid "Current display layout"
 msgstr "Nykyinen näytön asettelu"
 
 #: bin/asus_settings_curve_page.py:66 bin/asus_settings_curve_page.py:78
-#: bin/asus_settings_pages.py:39
+#: bin/asus_settings_pages.py:38
 #, python-format
 msgid "Custom curve"
 msgstr "Mukautettu käyrä"
@@ -221,7 +221,7 @@ msgstr "Näyttötila"
 msgid "Displays, sound, network and everything else"
 msgstr "Näytöt, ääni, verkko ja kaikki muu"
 
-#: bin/asus_settings_pages.py:44
+#: bin/asus_settings_pages.py:43
 #, python-format
 msgid "Edit curve"
 msgstr "Muokkaa käyrää"
@@ -234,17 +234,27 @@ msgstr "Syötä komponenttien numerot tai nimet pilkuilla erotettuina."
 msgid "Fan profile"
 msgstr "Faniprofiili"
 
-#: bin/asus_settings_pages.py:52
+#: bin/asus_settings_pages.py:52 bin/asus_settings_percent_rows.py:20
 #, python-format
 msgid "Fan speed"
 msgstr "Tuulettimen nopeus"
 
-#: bin/asus_settings_widgets.py:15
+#: bin/asus_settings_percent_rows.py:16
+#, python-format
+msgid "Fixed fan speed"
+msgstr "Kiinteä tuulettimen nopeus"
+
+#: bin/asus_settings_widgets.py:17
 #, python-format
 msgid "Full speed"
 msgstr "Täysi nopeus"
 
-#: bin/asus_settings_pages.py:114
+#: bin/asus_settings_percent_rows.py:17
+#, python-format
+msgid "Full speed takes over while the processor is hot"
+msgstr "Täysi nopeus on käytössä, kun suoritin on kuuma"
+
+#: bin/asus_settings_pages.py:126
 #, python-format
 msgid "Fully charge once"
 msgstr "Lataa kerran täyteen"
@@ -261,7 +271,7 @@ msgstr "GNOME-pikakuvakkeet määritetty."
 msgid "Hardware features for your Linux desktop"
 msgstr "Laitteistoominaisuudet Linux-työpöydällesi"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "High"
 msgstr "Korkea"
@@ -330,7 +340,7 @@ msgstr ""
 msgid "KDE Plasma shortcuts configured."
 msgstr "KDE Plasma -pikakuvakkeet määritetty."
 
-#: bin/asus_settings_pages.py:152
+#: bin/asus_settings_pages.py:164
 #, python-format
 msgid "Keyboard"
 msgstr "Näppäimistö"
@@ -344,7 +354,7 @@ msgstr "LXQt Global Keys määritetty."
 msgid "Load: %d%%"
 msgstr "Kuormitus: %d%%"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Low"
 msgstr "Matala"
@@ -362,7 +372,7 @@ msgstr "Päänäyttö"
 msgid "Main display only"
 msgstr "Vain päänäyttö"
 
-#: bin/asus_settings_pages.py:170
+#: bin/asus_settings_pages.py:182
 #, python-format
 msgid "Medium"
 msgstr "Keskitaso"
@@ -377,7 +387,7 @@ msgstr "Muisti: %s"
 msgid "Mode: %s"
 msgstr "Tila: %s"
 
-#: bin/asus_settings_pages.py:157
+#: bin/asus_settings_pages.py:169
 #, python-format
 msgid "Never"
 msgstr "Ei koskaan"
@@ -396,7 +406,7 @@ msgctxt "ScreenPad backlight state"
 msgid "On"
 msgstr "Päällä"
 
-#: bin/asus_settings_widgets.py:14
+#: bin/asus_settings_widgets.py:16
 #, python-format
 msgid "Performance"
 msgstr "Suorituskyky"
@@ -425,7 +435,7 @@ msgstr ""
 msgid "Processor temperature"
 msgstr "Suorittimen lämpötila"
 
-#: bin/asus_settings_widgets.py:12
+#: bin/asus_settings_widgets.py:14
 #, python-format
 msgid "Quiet"
 msgstr "Hiljainen"
@@ -439,7 +449,7 @@ msgstr "Hiljainen (hiljainen)"
 msgid "Reset"
 msgstr "Palauta"
 
-#: bin/asus_settings_pages.py:115
+#: bin/asus_settings_pages.py:127
 #, python-format
 msgid "Returns to the limit when full or after 24 hours."
 msgstr "Palaa rajaan, kun akku on täynnä tai 24 tunnin kuluttua."
@@ -542,7 +552,7 @@ msgstr ""
 msgid "Touchpad Share gesture listener installed and active."
 msgstr "Kosketuslevy Jaa-elekuuntelija asennettu ja aktiivinen."
 
-#: bin/asus_settings_pages.py:155
+#: bin/asus_settings_pages.py:167
 #, python-format
 msgid "Turn off when not typing"
 msgstr "Sammuta, kun et kirjoita"
@@ -576,7 +586,7 @@ msgstr "Miksi tämä dialogi?"
 msgid "XFCE shortcuts configured."
 msgstr "XFCE-pikakuvakkeet määritetty."
 
-#: lib/install-settings-app.sh:94
+#: lib/install-settings-app.sh:97
 msgid "ZenBook Settings installed."
 msgstr "ZenBook-asetukset asennettu."
 
