@@ -77,7 +77,7 @@ via `/run/host` (`--filesystem=host`); native packages are recommended.
 ### One-Liner (any supported distro)
 
 ```bash
-TAG=v1.3.0 && cd "$(mktemp -d)" &&
+TAG=v1.3.1 && cd "$(mktemp -d)" &&
   git clone --depth 1 --branch "$TAG" \
     https://github.com/ventura8/asus-zenbook-linux-tools.git &&
   cd asus-zenbook-linux-tools &&
@@ -232,8 +232,9 @@ The fan key, or choosing a mode, turns the curve or the fixed speed off.
 The fixed speed is shown only where it can work: laptops whose driver offers a fan
 percentage, and laptops with the same ASUS fan command in their firmware as the UX582HS,
 the only model it was tested on. The second kind needs a kernel with the ACPI debugger
-(Ubuntu has it) and usually Secure Boot turned off. The fan goes to full speed at 90 °C
-and returns to your setting after 10 seconds below 80 °C.
+(Ubuntu has it) and usually Secure Boot turned off. The fan goes to full speed when
+the processor averages 95 °C for 10 seconds, or reaches 98 °C twice in a row, and returns to
+your setting after 10 seconds below 88 °C.
 
 The window needs PyGObject, GTK 4 and libadwaita 1.4 or later. GNOME includes
 them. On other desktops install `gir1.2-gtk-4.0 gir1.2-adw-1` (Debian, Ubuntu),

@@ -113,6 +113,13 @@ class TestSettingsServiceRequests(ServiceTestCase):
 
         self.assertEqual(self.serve(client), 0)
 
+    @staticmethod
+    def _stays_full(firmware):
+        """Whether the service leaves the firmware's full speed alone."""
+        firmware.step()
+        threading.Event().wait(0.4)
+        return firmware.duty == 255
+
     def test_fan_percentage(self):
         """Held through the firmware, full speed when hot, automatic after stopping."""
         firmware = FakeFirmware(self, self.laptop)
@@ -124,8 +131,10 @@ class TestSettingsServiceRequests(ServiceTestCase):
             state = self.bus.call("GetState")[0]
             self.assertEqual((state["fan_percent"], state["fan_percent_enabled"]), (50, True))
             self.assertEqual(self.bus.refusal("SetFanPercent", "(bi)", True, 10), f"{BUS_NAME}.Error.Invalid")
-            self.laptop.set_temperature(96)
-            self.wait_until(lambda: not self.laptop.number(nodes.FAN_OVERRIDE))
+            self.assertEqual(firmware.step(), 255)
+            self.wait_until(lambda: firmware.duty == 128)
+            self.laptop.set_temperature(99)
+            self.wait_until(lambda: self._stays_full(firmware))
 
         self.assertEqual(self.serve(client), 0)
         self.assertEqual(self.laptop.number(nodes.FAN_OVERRIDE), 2)

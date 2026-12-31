@@ -6,7 +6,7 @@
 features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, and touchpad corner gestures).
 
 - **Version single source of truth**: The release number lives only in the root `VERSION` file
-  (currently `1.3.0`, displayed as `v1.3.0`). After bumping `VERSION`, run
+  (currently `1.3.1`, displayed as `v1.3.1`). After bumping `VERSION`, run
   `scripts/sync_poetry_version.sh` (also invoked from `step_version_sync` and
   `install-poetry-deps.sh`) so `pyproject.toml` `tool.poetry.version` matches; do not hand-edit
   the poetry version. PKGBUILD, RPM `%version`, and Snap `adopt-info` read `VERSION` at build time
@@ -115,7 +115,10 @@ features under Linux (WMI hotkeys, ScreenPad window swapping, audio amp fixes, a
 - **Fan percentage:** `asus_fan_duty.py` finds the control, `asus_settings_fan_percent.py` holds it. Detect by capability,
   never by model name: `pwm1`, else ST83/ST84 through `/sys/kernel/debug/acpi/acpidbg`, and only when their bytecode in
   the DSDT matches exactly. The debugger reads plain digits as decimal and `B3` as **0**, which stops the fan: send
-  decimal and read back. The firmware overwrites the duty within a second; 5 writes per second dip audibly, 10 hold.
+  decimal and read back. The firmware puts in its own duty once a second. Keep `pwm1_enable=0` while
+  holding: its value is then 255. In automatic mode it can be 0, and 0.03 s of that makes the fan cut out (100-500 RPM)
+  however fast we write (true in 1.3.0). 5 writes per second dip audibly, 10 hold.
+  Heat limits are higher than the curve's: these processors work at 85-95 °C, so a 90 °C limit kept jumping to full.
   Keep the heat check in the same thread as the writes. Below 30 % is untested and may stall the fan.
   Switching `pwm1_enable` quickly to imitate a percentage does not work: the fan surges or stops.
   Tests use `tests/shared/fake_acpi.py`; never point them at the real debugger.

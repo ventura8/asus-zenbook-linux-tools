@@ -40,18 +40,20 @@ class TestHeatGuard(unittest.TestCase):
         return self.guard.sample(temperature)
 
     def test_short_spikes_are_ignored(self):
-        """One hot sample is normal under load; two in a row are not."""
-        self.assertEqual([self.sample(value) for value in (92, 70, 92, 91)], [False, False, False, True])
+        """One critical sample is normal under load; two in a row are not."""
+        self.assertEqual([self.sample(value) for value in (99, 90, 99, 98)], [False, False, False, True])
 
-    def test_critical_heat_counts_at_once(self):
-        """No second sample at 95 °C."""
-        self.assertTrue(self.sample(95))
+    def test_average_counts(self):
+        """Ten seconds around 95 °C are too much, around 94 °C are not."""
+        self.assertFalse(any(self.sample(value) for value in (97, 91) * 10))
+        self.guard.reset()
+        self.assertEqual([self.sample(value) for value in (97, 93) * 5], [False] * 9 + [True])
 
     def test_fixed_speed_returns_after_staying_cool(self):
-        """Ten seconds below 80 °C without a break."""
-        self.sample(96)
-        samples = ((79, 1), (81, 5), (79, 6), (79, 15), (79, 16))
-        self.assertEqual([self.sample(*sample) for sample in samples], [True, True, True, True, False])
+        """Ten seconds below 88 °C without a break."""
+        self.sample(99)
+        samples = ((99, 0), (87, 1), (89, 5), (87, 6), (87, 15), (87, 16))
+        self.assertEqual([self.sample(*sample) for sample in samples], [True, True, True, True, True, False])
 
 
 class PercentTestCase(unittest.TestCase):
@@ -107,7 +109,7 @@ class TestFirmwarePercent(PercentTestCase):
         """The firmware's own steps are overwritten."""
         self.core.set_fan_percent(True, 70)
         self.assertEqual(self.firmware.duty, 178)
-        self.firmware.duty = 0
+        self.assertEqual(self.firmware.step(), 255, "a step towards zero stops the fan")
         self.wait(lambda: self.firmware.duty == 178, "repeated write")
         self.core.set_fan_percent(True, 40)
         self.wait(lambda: self.firmware.duty == 102, "new speed")
@@ -120,18 +122,25 @@ class TestFirmwarePercent(PercentTestCase):
     def test_heat_brings_full_speed_until_it_has_cooled(self):
         """The heat check needs no help from the service's timer."""
         self.core.set_fan_percent(True, 40)
-        self.laptop.set_temperature(92)
-        self.wait(lambda: self.override() == 0, "full speed")
+        self.laptop.set_temperature(99)
+        self.wait(self._quiet, "end of the writes")
+        self.assertEqual(self.firmware.step(), 255)
         self.laptop.set_temperature(60)
-        checks = len(self.firmware.commands)
-        self.assertEqual(self.override(), 0)
 
         def cooled():
             self.now += 6
-            return self.override() == 2
+            return self.firmware.duty == 102
 
         self.wait(cooled, "return to the fixed speed")
-        self.wait(lambda: len(self.firmware.commands) > checks, "further writes")
+        self.assertEqual(self.firmware.step(), 255)
+
+    def test_usual_working_heat_keeps_the_fixed_speed(self):
+        """85-95 °C is normal for these processors."""
+        self.core.set_fan_percent(True, 40)
+        self.laptop.set_temperature(94)
+        threading.Event().wait(0.8)
+        self.firmware.step()
+        self.wait(lambda: self.firmware.duty == 102, "repeated write")
 
     def test_lost_sensor_leaves_the_fan_to_the_firmware(self):
         """Without a temperature nothing may be held."""
@@ -159,10 +168,18 @@ class TestFirmwarePercent(PercentTestCase):
             return not self.core.state()["fan_percent_enabled"]
 
         self.wait(ended, "end of the fixed speed")
+        self.assertEqual(self.override(), 2)
         self.assertFalse(self.saved().fan_percent_enabled)
         self.assertFalse(follower.curve_marker().exists())
         self.core.set_fan_percent(True, 50)
         self.assertEqual(self.firmware.duty, 128)
+
+    def test_change_of_full_speed_elsewhere_is_kept(self):
+        """The fan key switches full speed off by itself."""
+        self.core.set_fan_percent(True, 40)
+        self.laptop.write(nodes.FAN_OVERRIDE, 2)
+        self.wait(lambda: not self.core.fan.percent.tick(), "end of the fixed speed")
+        self.assertEqual(self.override(), 2)
 
     def test_lost_control_is_reported_and_ends(self):
         """A firmware that stops obeying gets its fan back."""
